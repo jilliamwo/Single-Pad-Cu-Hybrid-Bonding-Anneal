@@ -1,0 +1,49 @@
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+Energy normalization: physical_v1; planar surface energy 1.7 J/m²
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00025 s | total benchmark energy=1.067192129e-12 J | mass drift=1.776e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.000625 s | total benchmark energy=1.067163734e-12 J | mass drift=-4.217e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0011875 s | total benchmark energy=1.067129050e-12 J | mass drift=1.776e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00203125 s | total benchmark energy=1.067087960e-12 J | mass drift=8.878e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00329688 s | total benchmark energy=1.067041416e-12 J | mass drift=6.658e-16
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00519531 s | total benchmark energy=1.066990896e-12 J | mass drift=6.214e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00804297 s | total benchmark energy=1.066937764e-12 J | mass drift=1.221e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0123145 s | total benchmark energy=1.066882813e-12 J | mass drift=1.598e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0187217 s | total benchmark energy=1.066826084e-12 J | mass drift=4.439e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0283325 s | total benchmark energy=1.066767060e-12 J | mass drift=5.992e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0427488 s | total benchmark energy=1.066705030e-12 J | mass drift=1.243e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0643732 s | total benchmark energy=1.066639367e-12 J | mass drift=5.992e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0968098 s | total benchmark energy=1.066569432e-12 J | mass drift=1.554e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.145465 s | total benchmark energy=1.066494488e-12 J | mass drift=1.554e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.218447 s | total benchmark energy=1.066413832e-12 J | mass drift=1.154e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.318447 s | total benchmark energy=1.066333317e-12 J | mass drift=-9.322e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.418447 s | total benchmark energy=1.066271003e-12 J | mass drift=2.441e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.518447 s | total benchmark energy=1.066219887e-12 J | mass drift=1.021e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.618447 s | total benchmark energy=1.066176314e-12 J | mass drift=8.656e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.718447 s | total benchmark energy=1.066138169e-12 J | mass drift=1.110e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.818447 s | total benchmark energy=1.066104128e-12 J | mass drift=2.663e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.918447 s | total benchmark energy=1.066073304e-12 J | mass drift=6.658e-16
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=1 s | total benchmark energy=1.066050038e-12 J | mass drift=-1.776e-15

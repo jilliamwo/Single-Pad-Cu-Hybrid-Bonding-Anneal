@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "recess_nm": 1.0,
+      "volume_relative_error": 6.661338147750939e-16,
+      "energy_support_checked": true
+    },
+    {
+      "recess_nm": 3.5,
+      "volume_relative_error": -9.992007221626409e-16,
+      "energy_support_checked": true
+    },
+    {
+      "recess_nm": 7.0,
+      "volume_relative_error": 1.7763568394002505e-15,
+      "energy_support_checked": true
+    }
+  ],
+  "checks": [
+    "Cu volume matches cylinder height minus recess",
+    "static phase initialization follows requested Cu top",
+    "native energy transfer respects varying Cu support",
+    "zero-recess coupled case completes with headroom"
+  ]
+}

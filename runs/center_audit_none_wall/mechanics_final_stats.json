@@ -1,0 +1,33 @@
+{
+  "solve_time_s": 0.5417733329813927,
+  "W_max_J_m3": 1127828.876286838,
+  "W_mean_J_m3": 466083.0674151506,
+  "UY_center_nm": 2.5475429370392337,
+  "UY_edge_nm": 1.5202537093154067,
+  "dielectric_edge_UY_nm": 1.5249906921234597,
+  "relative_edge_height_nm": -3.504736982807996,
+  "residual_void_E_Pa": 1000.0,
+  "Cu_volume_m3": 9.748754703170816e-20,
+  "Cu_stored_elastic_energy_J": 4.54372949553173e-14,
+  "total_stored_elastic_energy_J": 1.561769400560154e-13,
+  "plasticity_enabled": true,
+  "history_continued": true,
+  "fractional_cu_occupancy": true,
+  "explicit_cu_occupancy": true,
+  "plastic_load_history": [
+    {
+      "load_factor": 1.0,
+      "newton_iterations": 3,
+      "snes_reason": 2,
+      "normalized_residual_norm": 9.00930379268107e-18,
+      "max_equivalent_plastic_strain": 0.0028532539843598255,
+      "max_yield_violation_Pa": 1.1056545190513134e-07,
+      "cohort_count": 2
+    }
+  ],
+  "max_equivalent_plastic_strain": 0.0028532539843598255,
+  "hardening_energy_J": 5.5117446487448994e-17,
+  "plastic_dissipation_J": 1.294358308974654e-19,
+  "stored_benchmark_energy_J": 1.5623205750250284e-13,
+  "incremental_potential_J": 1.5623218693833374e-13
+}

@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "case": "baseline_physical",
+      "status": "completed"
+    }
+  ],
+  "metrics": [
+    {
+      "case": "baseline_physical",
+      "energy_normalization": "physical_v1",
+      "recess_nm": 3.5,
+      "temperature_C": 250,
+      "diffusivity_factor": 0.1,
+      "wall_energy_J_m2": -0.651,
+      "duration_s": 100.0,
+      "kinetic_rate_per_s": 0.0008279515180271653,
+      "initial_center_thermomechanical_uz_nm": 2.547261241364072,
+      "initial_max_thermomechanical_uz_nm": 2.547261241364072,
+      "final_phase_contour_center_z_nm": 498.30372482936957,
+      "final_phase_contour_max_z_nm": 500.5109967403928,
+      "phase_contour_change_min_nm": -6.495646634997909,
+      "phase_contour_change_max_nm": 1.869334814969481,
+      "reference_graph_change_min_nm": -6.669887031268158,
+      "reference_graph_change_max_nm": 1.8966745097586912,
+      "maximum_mass_drift": 1.0353883853239922e-14,
+      "accepted_steps": 217,
+      "rejected_steps": 0
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "native_yield_audit": {
+    "max_original_yield_excess_Pa": 1.414446160197258e-07,
+    "active_cohort_quadrature_points": 384,
+    "cohort_quadrature_points_above_yield_plus_1Pa": 0,
+    "interpretation": "Frozen elastic benchmark checked against original Cu J2 law; not a return-map consistency diagnostic or volume fraction."
+  },
+  "cases": [
+    {
+      "half_width_nm": 0.1,
+      "directional_derivative_J": -2.590364683863551e-14,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "relative_error": 0.010286903135474134
+        },
+        {
+          "step": 1e-05,
+          "relative_error": 0.00010523559814022454
+        },
+        {
+          "step": 1e-06,
+          "relative_error": 1.0556182208022396e-06
+        }
+      ],
+      "initial_smoothed_FEA_energy_J": 1.561616359852341e-13,
+      "original_yield_audit": {
+        "max_original_yield_excess_Pa": 321522751.218628,
+        "active_cohort_quadrature_points": 432,
+        "cohort_quadrature_points_above_yield_plus_1Pa": 184,
+        "interpretation": "Frozen elastic benchmark checked against original Cu J2 law; not a return-map consistency diagnostic or volume fraction."
+      }
+    },
+    {
+      "half_width_nm": 0.2,
+      "directional_derivative_J": -2.3978125617845623e-14,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "relative_error": 0.004549721244841053
+        },
+        {
+          "step": 1e-05,
+          "relative_error": 4.58298021158199e-05
+        },
+        {
+          "step": 1e-06,
+          "relative_error": 4.6545148244766015e-07
+        }
+      ],
+      "initial_smoothed_FEA_energy_J": 1.5616469225191552e-13,
+      "original_yield_audit": {
+        "max_original_yield_excess_Pa": 313320634.39231485,
+        "active_cohort_quadrature_points": 432,
+        "cohort_quadrature_points_above_yield_plus_1Pa": 186,
+        "interpretation": "Frozen elastic benchmark checked against original Cu J2 law; not a return-map consistency diagnostic or volume fraction."
+      }
+    },
+    {
+      "half_width_nm": 0.4,
+      "directional_derivative_J": -2.084685257770014e-14,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "relative_error": 0.001750758192786188
+        },
+        {
+          "step": 1e-05,
+          "relative_error": 1.7547179880253803e-05
+        },
+        {
+          "step": 1e-06,
+          "relative_error": 1.846247646338416e-07
+        }
+      ],
+      "initial_smoothed_FEA_energy_J": 1.5617008021797503e-13,
+      "original_yield_audit": {
+        "max_original_yield_excess_Pa": 297263441.4171553,
+        "active_cohort_quadrature_points": 432,
+        "cohort_quadrature_points_above_yield_plus_1Pa": 187,
+        "interpretation": "Frozen elastic benchmark checked against original Cu J2 law; not a return-map consistency diagnostic or volume fraction."
+      }
+    }
+  ],
+  "checks": [
+    "original graph accepted at cell edge",
+    "mass-conserving full-chain finite differences",
+    "consistent chemical potential virtual work",
+    "initially empty cells use zero reference/plastic histories",
+    "crossing and returning preserves frozen state"
+  ],
+  "scope": "Conservative C1 smoothing with explicit virgin-history elastic spatial extension. Width sensitivity is not physical calibration or convergence."
+}

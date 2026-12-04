@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/run_coupled.py", line 30, in run
+    simulate(out,step_s=args.dt_s,duration_s=args.duration_s,max_dt_s=args.max_dt_s,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             save_interval_s=args.save_interval_s,max_steps=args.max_steps,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             regularized=True,plastic_evolution=True,half_width_nm=args.half_width_nm,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             adaptive=not args.fixed_dt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/run_variational_demo.py", line 130, in run
+    candidate,candidate_gradient=model.evaluate(phi.x.array)
+                                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/new/regularized_plastic_force.py", line 19, in evaluate
+    result,gradient=super().evaluate(phase_values)
+                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/new/frozen_history_force.py", line 51, in evaluate
+    occupancy,J=self._geometry(height)
+                ~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/new/regularized_history_force.py", line 42, in _geometry
+    return smooth_occupancy(self.engine.mesh,self.engine.g,self.projector.radii,height,self.half_width_nm)
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/new/smooth_occupancy.py", line 70, in smooth_occupancy
+    values,volumes,J=smooth_triangle_fractions(triangles,radii,height,
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        radius=g.pad_radius_nm/g.L0_nm,base=g.base_thickness_nm/g.L0_nm,top=g.top,half_width=half_width_nm/g.L0_nm)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/new/smooth_occupancy.py", line 30, in smooth_triangle_fractions
+    raise ValueError('Entire smoothing band must stay inside the Cu-column vertical domain')
+ValueError: Entire smoothing band must stay inside the Cu-column vertical domain

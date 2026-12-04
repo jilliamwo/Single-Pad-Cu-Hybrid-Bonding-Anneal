@@ -1,0 +1,29 @@
+"""Explicitly separated mechanics, phase and material metadata for research runs."""
+import json
+from pathlib import Path
+import numpy as np
+
+
+def initialize_research_outputs(out,config,static):
+    from phase_field_solver import kinetic_rate
+    out=Path(out)
+    r=static.radii*500;uz=static.uz*500
+    np.savetxt(out/'initial_thermomechanical_surface.csv',np.column_stack((r,uz)),delimiter=',',header='reference_r_nm,uz_nm',comments='')
+    data={'recess_nm':config.recess_nm,'reference_Cu_top_nm':1000-config.recess_nm,'temperature_C':config.temperature_C,'reference_C':config.reference_C,
+          'kinetic_rate_per_s':kinetic_rate(config),'diffusivity_factor':config.diffusivity_factor,
+          'wall_energy_J_m2':config.wall_energy_J_m2,'surface_energy_J_m2':1.7,
+          'initial_center_uz_nm':float(uz[0]),'initial_max_uz_nm':float(max(uz)),
+          'material_assumption':'Cu/SiO2 E, nu, CTE, J2 yield and hardening remain constant across temperature; no temperature-dependent constitutive data are implied.',
+          'mechanics':static.metadata,
+          'coordinates':'FEA reference z is phase z + 500 nm. Mechanical XDMF coordinates normalized by 500 nm; displacement fields in metres, stresses in Pa, energy density in J/m³.',
+          'interpretation':'Initial uz is constrained thermoelastoplastic response, not free thermal expansion. Phase contour change and mass-equivalent reference graph change are separate diagnostics; do not add them to uz as a physical contact surface.'}
+    (out/'research_metadata.json').write_text(json.dumps(data,indent=2)+'\n')
+
+
+def export_mechanics(out,stage,result):
+    from dolfinx import io
+    mesh=result.u_field.function_space.mesh
+    with io.XDMFFile(mesh.comm,str(Path(out)/f'mechanics_{stage}.xdmf'),'w') as x:
+        x.write_mesh(mesh)
+        for field in (result.u_field,*result.sigma_components.values(),result.W_full_field):x.write_function(field,0.)
+    (Path(out)/f'mechanics_{stage}_stats.json').write_text(json.dumps(result.stats,indent=2,default=float)+'\n')

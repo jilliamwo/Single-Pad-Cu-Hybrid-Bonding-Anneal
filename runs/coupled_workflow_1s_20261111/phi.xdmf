@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="mesh" GridType="Uniform">
+      <Topology TopologyType="Triangle" NumberOfElements="1760" NodesPerElement="3">
+        <DataItem Dimensions="1760 3" NumberType="Int" Format="HDF">phi.h5:/Mesh/mesh/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XY">
+        <DataItem Dimensions="945 2" Format="HDF">phi.h5:/Mesh/mesh/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="phi" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.064373168945312503" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_064373168945312503</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.14546463012695313" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_14546463012695313</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.21844694519042968" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_21844694519042968</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.31844694519042971" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_31844694519042971</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.41844694519042969" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_41844694519042969</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.51844694519042966" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_51844694519042966</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.61844694519042964" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_61844694519042964</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.71844694519042962" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_71844694519042962</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.8184469451904296" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_8184469451904296</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.91844694519042958" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/0_91844694519042958</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="phi" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="1" />
+        <Attribute Name="phi" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="945 1" Format="HDF">phi.h5:/Function/phi/1</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>

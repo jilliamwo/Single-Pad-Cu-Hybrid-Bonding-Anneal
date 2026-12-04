@@ -1,0 +1,54 @@
+{
+  "source": "runs/history_policy_10s_20261102_225436",
+  "cases": [
+    "history_virgin",
+    "history_local"
+  ],
+  "initial_surface_and_energy_equal": true,
+  "surface_rms_difference_nm": 6.849432188800594e-13,
+  "surface_max_difference_nm": 1.8758328224066645e-12,
+  "maximum_difference_radius_nm": 165.0,
+  "evolution": {
+    "history_virgin": {
+      "center_change_nm": -0.1907128562691014,
+      "edge_change_nm": -3.881998972659858,
+      "max_absolute_phase_mass_drift": 1.2351038351056367e-14
+    },
+    "history_local": {
+      "center_change_nm": -0.19071285626944245,
+      "edge_change_nm": -3.8819989726596305,
+      "max_absolute_phase_mass_drift": 1.2351038351056367e-14
+    }
+  },
+  "scope": "Verification and plotting of saved results; no simulation or physical validation",
+  "history_policy_audit": {
+    "cases": {
+      "history_virgin": {
+        "policy": "virgin_at_reference",
+        "sums_divided_by_initial_Cu_volume": {
+          "gained_Cu_volume_m3": 0.0005455977587429195,
+          "lost_Cu_volume_m3": 0.0005455977587429056,
+          "removed_Cu_weighted_p_m3": 1.242242611241212e-05,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "mechanical_loading_increment_m3": 4.889378449481211e-05
+        },
+        "positive_history_assignment_updates": 0,
+        "max_transfer_balance_residual_divided_by_volume": 3.012353544434758e-18
+      },
+      "history_local": {
+        "policy": "local_inherit",
+        "sums_divided_by_initial_Cu_volume": {
+          "gained_Cu_volume_m3": 0.0005455977587427544,
+          "lost_Cu_volume_m3": 0.0005455977587427552,
+          "removed_Cu_weighted_p_m3": 1.242242611243842e-05,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "mechanical_loading_increment_m3": 4.889378448163959e-05
+        },
+        "positive_history_assignment_updates": 0,
+        "max_transfer_balance_residual_divided_by_volume": 3.012353544434758e-18
+      }
+    },
+    "local_history_assignment_exercised": false,
+    "interpretation": "No positive accumulated plastic history was assigned to gained Cu. This trajectory does not exercise the distinguishing closure; near-equal outputs do not validate policy equivalence."
+  }
+}

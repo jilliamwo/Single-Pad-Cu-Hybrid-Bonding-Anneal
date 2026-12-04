@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "directional_derivative_from_chemical_equation": 0.012883113554476824,
+  "finite_difference_absolute_errors": [
+    1.0299771799338053e-10,
+    1.516396383460794e-12,
+    8.458265338129323e-12
+  ],
+  "W_refresh_potential_change": -0.00023029245347151207,
+  "checks": [
+    "bulk, gradient, wall and mechanical signs match existing weak form",
+    "finite W refresh matches exact linear potential change"
+  ],
+  "interpretation": "Normalized phase potential contains -b*h(phi)*W; it is not positive FEA elastic energy."
+}

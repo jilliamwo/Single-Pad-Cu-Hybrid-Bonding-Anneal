@@ -1,0 +1,23 @@
+{
+  "source": "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/coupled_1000s_dt2_20261123",
+  "duration_s": 1000.0,
+  "accepted_steps": 521,
+  "rejected_steps": 0,
+  "elapsed_s": 279.04466866700386,
+  "max_mass_drift": 1.3805172346852888e-14,
+  "energy_check_passed": true,
+  "phi_range": [
+    -6.421897470725663e-05,
+    1.0002684304429317
+  ],
+  "sampled_center_minimum_time_s": 501.6108707320094,
+  "minimum_center_change_nm": -1.3779247445390164,
+  "sampled_thermal_height_recovery_time_s": 1000.0,
+  "sampled_peak_within_central_5nm_time_s": null,
+  "final_center_change_nm": 0.15181340349512684,
+  "final_center_global_z_nm": 999.1933140009578,
+  "final_center_above_original_top_nm": 2.693314000957855,
+  "final_peak_radius_nm": 133.75,
+  "final_contour_rms_vs_nonlinear_reference_nm": 0.226134108332622,
+  "scope": "Isothermal isolated free pad with effective Ta/TaN wall energy. No opposing pad/contact, no thermal ramp or creep. Event times are sampled-output estimates. Numerical success is not experimental validation; mesh/time and material uncertainty remain."
+}

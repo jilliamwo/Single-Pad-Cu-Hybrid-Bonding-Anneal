@@ -1,0 +1,9 @@
+{
+  "cell": "crossed",
+  "degree": 1,
+  "shape": "thermal",
+  "time_s": 10.0,
+  "center_change_nm": -3.790659758307058e-05,
+  "radial_height_range_nm": 0.9082083621265724,
+  "mass_drift": 8.906562804421219e-15
+}

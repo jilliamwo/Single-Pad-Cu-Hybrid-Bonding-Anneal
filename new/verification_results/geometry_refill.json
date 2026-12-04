@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "uniform refill analytic integral",
+    "no refill for growth above initial graph",
+    "no refill on erosion or no change",
+    "interior crossing clips exactly",
+    "subdivision invariance"
+  ]
+}

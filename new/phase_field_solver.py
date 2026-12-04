@@ -21,17 +21,25 @@ def kinetic_rate(config):
     return 3/(2*math.sqrt(2))*1.18e-29*mobility*(1.7*1.18e-29/eps)/(eps*(500e-9)**2)
 
 
-def residual(config,u,u_old,W,dt,ds):
+def phase_flux(config,old_phi,chemical_potential):
+    """Existing discrete diffusion flux in normalized coordinates per second.
+
+    This is phase-content transport, not a prescribed lattice velocity or a law
+    for transporting plastic internal variables. Mobility uses the old phase.
+    """
+    return -kinetic_rate(config)*16*old_phi**2*(1-old_phi)**2*ufl.grad(chemical_potential)
+
+
+def residual(config,u,u_old,W,dt,ds,*,axisymmetric=True):
     phi,mu=ufl.split(u);old,_=ufl.split(u_old)
     q,v=ufl.TestFunctions(u.function_space)
-    r=ufl.SpatialCoordinate(u.function_space.mesh)[0]
+    r=ufl.SpatialCoordinate(u.function_space.mesh)[0] if axisymmetric else 1.
     dx=ufl.Measure('dx',domain=u.function_space.mesh)
     eps=config.interface_width_nm/500.
-    delta_old=16*old**2*(1-old)**2
     delta=16*phi**2*(1-phi)**2
     df=2*phi*(1-phi)*(1-2*phi)
     dwall=-.5*eps*(config.wall_energy_J_m2/1.7)*6*phi*(1-phi)
-    return ((phi-old)*q*r*dx+dt*kinetic_rate(config)*delta_old*ufl.inner(ufl.grad(mu),ufl.grad(q))*r*dx
+    return ((phi-old)*q*r*dx-dt*ufl.inner(phase_flux(config,old,mu),ufl.grad(q))*r*dx
             +mu*v*r*dx-3/math.sqrt(2)*eps**2*ufl.inner(ufl.grad(phi),ufl.grad(v))*r*dx
             -3/math.sqrt(2)*df*v*r*dx+15/8*delta*(config.interface_width_nm*1e-9/1.7)*W*v*r*dx
             -dwall*v*r*ds(1))
@@ -84,6 +92,8 @@ def run_phase_field(config,mechanics,out,*,feedback=None):
             'snes_type':'newtonls','snes_linesearch_type':'bt','snes_rtol':1e-8,'snes_atol':1e-10,
             'snes_stol':1e-10,'snes_max_it':120,'ksp_type':'preonly','pc_type':'lu'})
     problem=make_problem()
+    from phase_energy import PhaseEnergyAudit
+    energy_audit=PhaseEnergyAudit(config,u,old,W,ds,kinetic_rate(config))
     r=ufl.SpatialCoordinate(mesh)[0]
     massform=fem.form(phi*r*ufl.dx)
     initial_mass=float(fem.assemble_scalar(massform))
@@ -92,6 +102,8 @@ def run_phase_field(config,mechanics,out,*,feedback=None):
     adaptive_dt=config.dt_s
     solver_errors=[];recoveries=0;rebuild_pending=False
     with ExitStack() as stack:
+        energy_budget_file=stack.enter_context((out/'phase_energy_history.csv').open('w',newline=''))
+        energy_budget_writer=None
         historyfile=stack.enter_context((out/'time_history.csv').open('w',newline=''))
         history=csv.writer(historyfile)
         history.writerow(['time_s','mass_axisymmetric_normalized','relative_mass_drift','phi_min','phi_max','center_z_phase_nm','edge_z_phase_nm','center_relative_to_dielectric_edge_nm','missing_surface_fraction'])
@@ -100,9 +112,17 @@ def run_phase_field(config,mechanics,out,*,feedback=None):
         surfacefile=stack.enter_context((out/'surface_history.csv').open('w',newline=''))
         surfaces=csv.writer(surfacefile)
         surfaces.writerow(['time_s','r_nm','z_phase_nm'])
-        xdmf=None
+        xdmf=None;energy_series=None;transport_series=[]
         if config.write_fields:
             xdmf=stack.enter_context(io.XDMFFile(mesh.comm,str(out/'phi.xdmf'),'w'));xdmf.write_mesh(mesh)
+            energy_series=stack.enter_context(io.XDMFFile(mesh.comm,str(out/'mechanical_energy.xdmf'),'w'))
+            energy_series.write_mesh(mesh)
+            chemical_potential=fem.Function(V,name='chemical_potential_normalized')
+            transport_old=fem.Function(V,name='transport_old_phi')
+            transport_old.interpolate(old.sub(0))
+            for name,field in [('chemical_potential',chemical_potential),('transport_old_phi',transport_old)]:
+                series=stack.enter_context(io.XDMFFile(mesh.comm,str(out/(name+'.xdmf')),'w'))
+                series.write_mesh(mesh);transport_series.append((series,field))
             with io.XDMFFile(mesh.comm,str(out/'static_energy.xdmf'),'w') as energyfile:
                 energyfile.write_mesh(mesh);energyfile.write_function(W)
         def measure():
@@ -118,7 +138,11 @@ def run_phase_field(config,mechanics,out,*,feedback=None):
             return row
         np.savetxt(out/'initial_surface.csv',np.column_stack((sampler.r*500,initial_surface*500,mechanics.surface_height(sampler.r)*500)),delimiter=',',header='r_nm,z_phase_nm,analytic_initial_z_phase_nm',comments='')
         last=measure()
-        if xdmf:xdmf.write_function(phi,t)
+        if xdmf:
+            xdmf.write_function(phi,t)
+            energy_series.write_function(W,t)
+            chemical_potential.interpolate(u.sub(1))
+            for series,field in transport_series:series.write_function(field,t)
         while t<config.duration_s-1e-12:
             attempt_dt=min(adaptive_dt,config.duration_s-t);dt.value=attempt_dt
             u.x.array[:]=old.x.array;u.x.scatter_forward()
@@ -170,10 +194,24 @@ def run_phase_field(config,mechanics,out,*,feedback=None):
                                        f'{coupling_error if coupling_error is not None else f"Phase SNES={reason}"}')
                 adaptive_dt=attempt_dt/2;print(f'Retrying at dt={adaptive_dt:g}s',flush=True);continue
             rebuild_pending=False
+            energy_before_refresh=energy_audit.before_refresh(attempt_dt)
             if feedback is not None:
                 feedback.commit(coupling_trial,W)
                 (out/'coupling_history.json').write_text(json.dumps(feedback.records,indent=2))
+                if coupling_trial is not None:
+                    graph=coupling_trial.mechanical.diagnostics['mechanics_surface']
+                    np.savetxt(out/'latest_mechanics_surface.csv',
+                        np.column_stack((np.asarray(graph['r_reference_dimless'])*500,
+                                         np.asarray(graph['z_reference_dimless'])*500)),
+                        delimiter=',',header='r_reference_nm,z_reference_nm',comments='')
                 np.savetxt(out/'latest_energy_samples.csv',np.column_stack((coords[:,0]*500,coords[:,1]*500,W.x.array)),delimiter=',',header='r_nm,z_phase_nm,W_J_m3',comments='')
+            energy_row={'step':step+1,'time_s':t+attempt_dt,'dt_s':attempt_dt,
+                **energy_audit.after_refresh(energy_before_refresh)}
+            if energy_budget_writer is None:
+                energy_budget_writer=csv.DictWriter(energy_budget_file,fieldnames=list(energy_row))
+                energy_budget_writer.writeheader()
+            energy_budget_writer.writerow(energy_row);energy_budget_file.flush()
+            if xdmf:transport_old.interpolate(old.sub(0))
             t+=attempt_dt;step+=1;old.x.array[:]=u.x.array;old.x.scatter_forward()
             (out/'progress.json').write_text(json.dumps({'time_s':t,'accepted_steps':step,'rejected_steps':rejected,'solver_rebuilds':recoveries,'last_dt_s':attempt_dt},indent=2))
             easy=easy+1 if iterations<=8 else 0
@@ -184,7 +222,11 @@ def run_phase_field(config,mechanics,out,*,feedback=None):
                 while next_measure<=t+1e-12:next_measure+=config.measure_interval_s
             if t>=next_save-1e-12 or final:
                 phi.interpolate(u.sub(0))
-                if xdmf:xdmf.write_function(phi,t)
+                if xdmf:
+                    xdmf.write_function(phi,t)
+                    energy_series.write_function(W,t)
+                    chemical_potential.interpolate(u.sub(1))
+                    for series,field in transport_series:series.write_function(field,t)
                 while next_save<=t+1e-12:next_save+=config.save_interval_s
         if feedback is None and not np.array_equal(frozen,W.x.array):raise RuntimeError('Frozen mechanical energy changed')
     return {'final_time_s':t,'accepted_steps':step,'rejected_steps':rejected,'solver_rebuilds':recoveries,'relative_mass_drift':last[2],
@@ -193,4 +235,5 @@ def run_phase_field(config,mechanics,out,*,feedback=None):
             'coupling':('static one-way; no mechanics feedback, contact, or transient heat equation' if feedback is None else
                         'experimental staggered feedback; frozen column coordinates'),
             'mechanical_updates':0 if feedback is None else len(feedback.records),
+            'phase_energy_audit':'normalized frozen-W potential; not total physical FEA-plus-phase energy',
             'height_reference':'initial deformed dielectric edge' }

@@ -1,0 +1,94 @@
+{
+  "description": "Short integration gates for the 12-case study; not physical validation.",
+  "common": {
+    "duration_s": 1.0,
+    "max_dt_s": 0.1,
+    "save_interval_s": 1.0,
+    "phase_nr": 30,
+    "phase_nz": 66,
+    "surface_layers": 40,
+    "driving_mode": "two-way",
+    "reference_C": 22,
+    "diffusivity_factor": 0.1,
+    "wall_energy_J_m2": -0.651,
+    "temperature_C": 250,
+    "energy_normalization": "physical_v1",
+    "phase_diagonal": "crossed",
+    "max_steps": 40000,
+    "dielectric": "SiO2",
+    "recess_nm": 3.5,
+    "center_offset_nm": 0.0
+  },
+  "cases": [
+    {
+      "name": "baseline",
+      "parameters": {}
+    },
+    {
+      "name": "t200",
+      "parameters": {
+        "temperature_C": 200
+      }
+    },
+    {
+      "name": "t300",
+      "parameters": {
+        "temperature_C": 300
+      }
+    },
+    {
+      "name": "SiCOH",
+      "parameters": {
+        "dielectric": "SiCOH"
+      }
+    },
+    {
+      "name": "SiCN",
+      "parameters": {
+        "dielectric": "SiCN"
+      }
+    },
+    {
+      "name": "PolyimideA",
+      "parameters": {
+        "dielectric": "PolyimideA"
+      }
+    },
+    {
+      "name": "PolyimideB",
+      "parameters": {
+        "dielectric": "PolyimideB"
+      }
+    },
+    {
+      "name": "BCB",
+      "parameters": {
+        "dielectric": "BCB"
+      }
+    },
+    {
+      "name": "dished",
+      "parameters": {
+        "center_offset_nm": -3.5
+      }
+    },
+    {
+      "name": "protruded",
+      "parameters": {
+        "center_offset_nm": 3.5
+      }
+    },
+    {
+      "name": "recess1",
+      "parameters": {
+        "recess_nm": 1.0
+      }
+    },
+    {
+      "name": "recess7",
+      "parameters": {
+        "recess_nm": 7.0
+      }
+    }
+  ]
+}

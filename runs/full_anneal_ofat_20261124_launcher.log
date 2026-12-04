@@ -1,0 +1,18 @@
+Study dataset: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/full_anneal_ofat_20261124/summary.csv
+Analysis: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/full_anneal_ofat_20261124/analysis.zip
+{
+  "passed": true,
+  "cases": 12,
+  "maximum_mass_drift": 2.968829425157923e-14,
+  "checks": [
+    "requested parameters propagated",
+    "fixed Cu constants",
+    "selected dielectric constants",
+    "exact piecewise-linear initial Cu volume",
+    "shaped reference graph before thermal loading",
+    "completed requested duration",
+    "finite contour",
+    "energy/dissipation and mass gates"
+  ]
+}
+Four comparison figures and validated_analysis.json: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/full_anneal_ofat_20261124

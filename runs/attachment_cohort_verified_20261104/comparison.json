@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "original": {
+      "final_time_s": 0.1,
+      "accepted_steps": 4,
+      "rejected_steps": 0,
+      "solver_rebuilds": 0,
+      "relative_mass_drift": 7.794910755801915e-16,
+      "phi_min": -0.0023924954769474786,
+      "phi_max": 1.0066374075531808,
+      "center_relative_to_dielectric_edge_nm": -4.373947101633469,
+      "missing_surface_fraction": 0.0,
+      "kinetic_rate_per_s": 0.0008279515180271653,
+      "coupling": "experimental staggered feedback; frozen column coordinates",
+      "mechanical_updates": 4,
+      "height_reference": "initial deformed dielectric edge",
+      "cohort_count": 5
+    },
+    "stress_free_at_attachment": {
+      "final_time_s": 0.1,
+      "accepted_steps": 4,
+      "rejected_steps": 0,
+      "solver_rebuilds": 0,
+      "relative_mass_drift": 1.558982151160383e-15,
+      "phi_min": -0.002392494084452757,
+      "phi_max": 1.0066373832868991,
+      "center_relative_to_dielectric_edge_nm": -4.373947369887887,
+      "missing_surface_fraction": 0.0,
+      "kinetic_rate_per_s": 0.0008279515180271653,
+      "coupling": "experimental staggered feedback; frozen column coordinates",
+      "mechanical_updates": 4,
+      "height_reference": "initial deformed dielectric edge",
+      "cohort_count": 5
+    }
+  },
+  "elapsed_s": 6.5562433750601485,
+  "surface_difference_rms_nm": 1.1570225069444716e-06,
+  "surface_difference_max_nm": 3.359886136422574e-06,
+  "surface_csv_header": "r_nm,z_phase_nm",
+  "sampled_energy_relative_L2": 0.0003175966965348047,
+  "interpretation": "Coarse 0.1-second implementation demonstration only; neither attachment closure is physically established."
+}

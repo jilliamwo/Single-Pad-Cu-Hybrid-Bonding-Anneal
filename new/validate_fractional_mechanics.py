@@ -37,6 +37,20 @@ def main():
         expected=fem.assemble_scalar(fem.form(trial.occupancy*.5*ufl.inner(stress,strain)*r*dx))
         actual=fem.assemble_scalar(fem.form(trial.result.W_field*r*dx))
         np.testing.assert_allclose(actual,expected,rtol=1e-10,atol=1e-8)
+        budget=trial.diagnostics['history_budget']
+        assert abs(budget['transfer_balance_residual_m3'])<1e-12*initial.stats['Cu_volume_m3']
+        assert budget['mechanical_loading_increment_m3']>=-1e-12*initial.stats['Cu_volume_m3']
+        assert budget['removed_Cu_weighted_p_m3']>=0
+        overlap=trial.diagnostics['growth_overlap']
+        parts=[v for k,v in overlap.items() if k.startswith('gained_volume_')]
+        assert min(parts)>=0
+        np.testing.assert_allclose(sum(parts),budget['gained_Cu_volume_m3'],rtol=1e-10,atol=1e-30)
+        stats=trial.result.stats
+        np.testing.assert_allclose(stats['Cu_stored_elastic_energy_J'],expected*2*np.pi*g.L0_m**3,rtol=1e-10,atol=0)
+        np.testing.assert_allclose(stats['Cu_stored_elastic_energy_J']/stats['Cu_volume_m3'],stats['W_mean_J_m3'],rtol=1e-12)
+        np.testing.assert_allclose(stats['Cu_volume_m3'],trial.diagnostics['trial_reference_Cu_volume_without_2pi']*2*np.pi*g.L0_m**3,rtol=1e-12)
+        assert stats['total_stored_elastic_energy_J']>=stats['Cu_stored_elastic_energy_J']
+        assert trial.diagnostics['mechanics']['Cu_stored_elastic_energy_J']==stats['Cu_stored_elastic_energy_J']
     for a,b in zip(snapshot,initial.plastic_state.snapshot()):np.testing.assert_array_equal(a,b)
     # Direct history transition: partial removal retains intrinsic history;
     # doubling fraction dilutes intrinsic history by half, conserving f*p.
@@ -51,7 +65,7 @@ def main():
     cleared,_=prepare_history(initial.plastic_state,old,new,'reject_growth')
     assert np.all(cleared.equivalent_strain.x.array==0)
     report={'passed':True,'checks':['binary limit matches original solve','0.005 nm erosion and growth change equilibrium and energy',
-        'intrinsic Cu yield consistency','Cu energy weighted exactly once','nonnegative stored Cu energy','caller history unchanged',
+        'intrinsic Cu yield consistency','Cu energy weighted exactly once','physical energy and volume include 2*pi*L0^3','nonnegative stored Cu energy','caller history unchanged',
         'partial growth dilutes history; partial loss retains history; total loss clears history'],
         'erosion':eroded.diagnostics,'growth':grown.diagnostics,
         'scope':'8 by 8 per layer; homogeneous mixture approximation, not physical validation'}

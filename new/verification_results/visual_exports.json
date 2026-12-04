@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": [
+    "both pilot cases export phase and mechanical-energy series",
+    "time samples match 0, 0.05, 0.1 seconds",
+    "paired workflow completes with exports enabled"
+  ]
+}

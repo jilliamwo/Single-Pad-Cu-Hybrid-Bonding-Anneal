@@ -1,0 +1,8 @@
+{
+  "time_s": 0.1,
+  "accepted_steps": 4,
+  "rejected_steps": 0,
+  "solver_rebuilds": 0,
+  "relative_mass_drift": 7.794910755801915e-16,
+  "missing_surface_fraction": 0.0
+}

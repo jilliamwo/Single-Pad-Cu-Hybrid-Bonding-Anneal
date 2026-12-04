@@ -1,0 +1,27 @@
+{
+  "B_nm4_per_s": 4878.751107422539,
+  "wall_slope": -0.4145404646970156,
+  "cases": [
+    {
+      "radial_cells": 100,
+      "innermost_radius_nm": 1.25,
+      "center_cell_change_nm": -0.8647836729465439,
+      "phase_center_cell_change_nm": -0.8465940193004826,
+      "final_contour_rmse_nm": 0.23237948277625914,
+      "peak_radius_nm": 166.25,
+      "maximum_mean_height_mass_error_nm": 7.195922080427409e-15
+    },
+    {
+      "radial_cells": 200,
+      "innermost_radius_nm": 0.625,
+      "center_cell_change_nm": -0.8655384328224613,
+      "phase_center_cell_change_nm": -0.8420630893523366,
+      "final_contour_rmse_nm": 0.23320514327255837,
+      "peak_radius_nm": 166.875,
+      "maximum_mean_height_mass_error_nm": 8.822462405078114e-14
+    }
+  ],
+  "reference_resolution_rmse_nm": 0.0010338624944116511,
+  "flat_neutral_check_passed": true,
+  "scope": "Independent sharp-interface small-slope numerical model sharing the assumed diffusivity and wall preference. No FEA feedback, plasticity, phase thickness, experimental validation, or proof of full nonlinear spatial convergence. Wall slope magnitude about 0.415 makes linearization approximate."
+}

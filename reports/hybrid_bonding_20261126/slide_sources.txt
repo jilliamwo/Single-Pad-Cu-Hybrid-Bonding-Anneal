@@ -1,0 +1,74 @@
+Slide 1
+MODEL_STATUS.md; runs/full_anneal_combined_20261124/validated_analysis.json
+
+Slide 2
+MODEL_STATUS.md; new/calibration_results/plasticity/REPORT.md
+
+Slide 3
+new/thermoelastic_solver.py; new/plasticity.py; run_variational_demo.py
+
+Slide 4
+new/thermoelastic_solver.py; FULL_ANNEAL_SWEEP.md
+
+Slide 5
+new/thermoelastic_solver.py; new/static_coupling.py; new/calibration_results/plasticity/REPORT.md
+
+Slide 6
+new/calibration_results/plasticity/baseline160/250_500nm_3.5_SiO2_surface.csv; new/calibration_results/plasticity/REPORT.md. Historical refined mesh, not the coarse production sweep mesh.
+
+Slide 7
+new/calibration_results/plasticity/sweep/results.json. Diamond export excluded here: suspect 1050 Pa modulus; older 250°C export has different boundary-condition hypothesis.
+
+Slide 8
+new/calibration_results/plasticity/REPORT.md; new/calibration_results/plasticity/verification.json; new/dielectric_materials.py
+
+Slide 9
+run_variational_demo.py; new/regularized_plastic_force.py; new/VARIATIONAL_COUPLING.md; new/PHYSICAL_NORMALIZATION.md
+
+Slide 10
+new/CENTER_TRANSPORT_AUDIT.md; new/WALL_ENERGY_AUDIT.md; runs/full_anneal_review_20261123/summary.json; new/verification_results/nonlinear_radial.json
+
+Slide 11
+runs/full_anneal_review_20261123; reference comparison uses the previous equivalent 7000 s baseline, not a new experiment.
+
+Slide 12
+studies/full_anneal_ofat.json; studies/full_anneal_extension.json
+
+Slide 13
+runs/full_anneal_combined_20261124/validated_analysis.json; per-case phase_contour_history.csv
+
+Slide 14
+runs/full_anneal_combined_20261124/validated_analysis.json
+
+Slide 15
+runs/full_anneal_combined_20261124/validated_analysis.json; constant-property material assumptions in research_metadata.json
+
+Slide 16
+studies/full_anneal_ofat.json; new/initial_profile.py; per-case phase_contour_history.csv
+
+Slide 17
+studies/full_anneal_ofat.json; per-case initial_reference_profile.csv and phase_contour_history.csv
+
+Slide 18
+runs/full_anneal_combined_20261124/validated_analysis.json; runs/full_anneal_extension_20261124/recovery_note.txt; runs/time_step_review_20261123
+
+Slide 19
+new/plasticity.py; new/regularized_plastic_force.py; new/cohort_mechanics.py; MODEL_STATUS.md
+
+Slide 20
+new/thermoelastic_solver.py explicitly rejects contact_state != pre; MODEL_STATUS.md. Listed steps are proposed work, not implemented results.
+
+Slide 21
+runs/evolutions.html; runs/full_anneal_combined_20261124/cases/*/evolution.html
+
+Slide 22
+Proposed follow-up based on completed sweeps; no new creep/contact results claimed.
+
+Slide 23
+runs/full_anneal_combined_20261124/validated_analysis.json
+
+Slide 24
+runs/full_anneal_combined_20261124/validated_analysis.json
+
+Slide 25
+https://e6cvd.com/media/wysiwyg/pdf/Diamond_Handbook_2024.pdf; all local source paths above

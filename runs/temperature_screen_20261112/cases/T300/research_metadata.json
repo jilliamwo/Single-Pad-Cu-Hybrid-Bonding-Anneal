@@ -1,0 +1,77 @@
+{
+  "temperature_C": 300,
+  "reference_C": 22,
+  "kinetic_rate_per_s": 0.004292777972770106,
+  "diffusivity_factor": 0.1,
+  "wall_energy_J_m2": -0.651,
+  "surface_energy_J_m2": 1.7,
+  "initial_center_uz_nm": 3.626439950038269,
+  "initial_max_uz_nm": 3.626439950038269,
+  "material_assumption": "Cu/SiO2 E, nu, CTE, J2 yield and hardening remain constant across temperature; no temperature-dependent constitutive data are implied.",
+  "mechanics": {
+    "source": "native",
+    "statistics": {
+      "solve_time_s": 0.5840205829590559,
+      "W_max_J_m3": 1588340.5021900795,
+      "W_mean_J_m3": 614622.2541333317,
+      "UY_center_nm": 3.626439950038269,
+      "UY_edge_nm": 1.7955935684609223,
+      "dielectric_edge_UY_nm": 1.7974838636771524,
+      "relative_edge_height_nm": -3.5018902952161706,
+      "residual_void_E_Pa": 1000.0,
+      "Cu_volume_m3": 9.748754703170818e-20,
+      "Cu_stored_elastic_energy_J": 5.991801590655767e-14,
+      "total_stored_elastic_energy_J": 2.0301318754120788e-13,
+      "plasticity_enabled": true,
+      "history_continued": false,
+      "fractional_cu_occupancy": false,
+      "explicit_cu_occupancy": false,
+      "plastic_load_history": [
+        {
+          "load_factor": 0.25,
+          "newton_iterations": 1,
+          "snes_reason": 2,
+          "max_equivalent_plastic_strain": 0.0,
+          "max_yield_violation_Pa": 0.0
+        },
+        {
+          "load_factor": 0.5,
+          "newton_iterations": 4,
+          "snes_reason": 2,
+          "max_equivalent_plastic_strain": 0.0006814071219355274,
+          "max_yield_violation_Pa": 6.676418706774712e-08
+        },
+        {
+          "load_factor": 0.75,
+          "newton_iterations": 5,
+          "snes_reason": 2,
+          "max_equivalent_plastic_strain": 0.00239284538832356,
+          "max_yield_violation_Pa": 9.872019290924072e-08
+        },
+        {
+          "load_factor": 1.0,
+          "newton_iterations": 5,
+          "snes_reason": 2,
+          "max_equivalent_plastic_strain": 0.007055408699748753,
+          "max_yield_violation_Pa": 1.3457611203193665e-07
+        }
+      ],
+      "max_equivalent_plastic_strain": 0.007055408699748753
+    },
+    "L0_nm": 500.0,
+    "z_origin_offset_nm": 500.0,
+    "transfer": "one-sided DG0 point evaluation into P1; reference coordinates; zero outside reference Cu",
+    "Cu_E_Pa": 129000000000.0,
+    "Cu_nu": 0.34,
+    "Cu_alpha_1_K": 1.7e-05,
+    "SiO2_E_Pa": 73000000000.0,
+    "SiO2_nu": 0.17,
+    "SiO2_alpha_1_K": 5.5e-07,
+    "reference_C": 22,
+    "temperature_C": 300,
+    "yield_stress_Pa": 172300000.0,
+    "tangent_modulus_Pa": 517000000.0
+  },
+  "coordinates": "FEA reference z is phase z + 500 nm. Mechanical XDMF coordinates normalized by 500 nm; displacement fields in metres, stresses in Pa, energy density in J/m\u00b3.",
+  "interpretation": "Initial uz is constrained thermoelastoplastic response, not free thermal expansion. Phase contour change and mass-equivalent reference graph change are separate diagnostics; do not add them to uz as a physical contact surface."
+}

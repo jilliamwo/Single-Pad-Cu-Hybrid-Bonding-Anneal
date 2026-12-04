@@ -1,0 +1,32 @@
+[
+  {
+    "case": "center_fixed_coupled",
+    "wall_difference_J_m2": -0.651,
+    "equivalent_Young_angle_deg": 112.51598531244113,
+    "center_change_nm": -0.00013824852151955724,
+    "edge_change_nm": -4.369748181769939,
+    "maximum_phase_rise_nm": 1.0962480585822165,
+    "max_mass_drift": 9.57455501475281e-15,
+    "rejected_steps": 0
+  },
+  {
+    "case": "wall_audit_neutral_crossed",
+    "wall_difference_J_m2": 0.0,
+    "equivalent_Young_angle_deg": 90.0,
+    "center_change_nm": -0.00023755393785407364,
+    "edge_change_nm": 0.1020186222973063,
+    "maximum_phase_rise_nm": 0.1020186222973063,
+    "max_mass_drift": 1.3582508276742358e-14,
+    "rejected_steps": 0
+  },
+  {
+    "case": "wall_audit_positive_crossed",
+    "wall_difference_J_m2": 0.651,
+    "equivalent_Young_angle_deg": 67.48401468755887,
+    "center_change_nm": -0.00030529580874461004,
+    "edge_change_nm": 4.570595189744509,
+    "maximum_phase_rise_nm": 4.570595189744509,
+    "max_mass_drift": 8.461234664200157e-15,
+    "rejected_steps": 0
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "status": "completed"
+    },
+    {
+      "case": "mobility_half",
+      "status": "completed"
+    },
+    {
+      "case": "mobility_double",
+      "status": "completed"
+    },
+    {
+      "case": "wall_weak",
+      "status": "completed"
+    },
+    {
+      "case": "wall_strong",
+      "status": "completed"
+    }
+  ],
+  "metrics": [
+    {
+      "case": "baseline",
+      "temperature_C": 250,
+      "diffusivity_factor": 0.1,
+      "wall_energy_J_m2": -0.651,
+      "duration_s": 10.0,
+      "kinetic_rate_per_s": 0.0008279515180271653,
+      "initial_center_thermomechanical_uz_nm": 2.547261241364072,
+      "initial_max_thermomechanical_uz_nm": 2.547261241364072,
+      "final_phase_contour_center_z_nm": 498.54093292155073,
+      "final_phase_contour_max_z_nm": 499.28720547313316,
+      "phase_contour_change_min_nm": -3.620003945083272,
+      "phase_contour_change_max_nm": 0.8830392117348818,
+      "reference_graph_change_min_nm": -3.7150824031504937,
+      "reference_graph_change_max_nm": 0.9466105685948729,
+      "maximum_mass_drift": 6.902589235493281e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    },
+    {
+      "case": "mobility_half",
+      "temperature_C": 250,
+      "diffusivity_factor": 0.05,
+      "wall_energy_J_m2": -0.651,
+      "duration_s": 10.0,
+      "kinetic_rate_per_s": 0.00041397575901358264,
+      "initial_center_thermomechanical_uz_nm": 2.547261241364072,
+      "initial_max_thermomechanical_uz_nm": 2.547261241364072,
+      "final_phase_contour_center_z_nm": 498.60348617843806,
+      "final_phase_contour_max_z_nm": 499.05872565216237,
+      "phase_contour_change_min_nm": -3.01129871801481,
+      "phase_contour_change_max_nm": 0.7074569574080369,
+      "reference_graph_change_min_nm": -3.0976122059050066,
+      "reference_graph_change_max_nm": 0.7660618750507342,
+      "maximum_mass_drift": 8.127242164371121e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    },
+    {
+      "case": "mobility_double",
+      "temperature_C": 250,
+      "diffusivity_factor": 0.2,
+      "wall_energy_J_m2": -0.651,
+      "duration_s": 10.0,
+      "kinetic_rate_per_s": 0.0016559030360543305,
+      "initial_center_thermomechanical_uz_nm": 2.547261241364072,
+      "initial_max_thermomechanical_uz_nm": 2.547261241364072,
+      "final_phase_contour_center_z_nm": 498.46152699045433,
+      "final_phase_contour_max_z_nm": 499.56829263532615,
+      "phase_contour_change_min_nm": -4.3292831469184385,
+      "phase_contour_change_max_nm": 1.12251981595618,
+      "reference_graph_change_min_nm": -4.455629267251763,
+      "reference_graph_change_max_nm": 1.1833455966984274,
+      "maximum_mass_drift": 7.793245911040801e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    },
+    {
+      "case": "wall_weak",
+      "temperature_C": 250,
+      "diffusivity_factor": 0.1,
+      "wall_energy_J_m2": -0.3,
+      "duration_s": 10.0,
+      "kinetic_rate_per_s": 0.0008279515180271653,
+      "initial_center_thermomechanical_uz_nm": 2.547261241430476,
+      "initial_max_thermomechanical_uz_nm": 2.547261241430476,
+      "final_phase_contour_center_z_nm": 498.5407536685192,
+      "final_phase_contour_max_z_nm": 499.02170979206363,
+      "phase_contour_change_min_nm": -1.3268538341478786,
+      "phase_contour_change_max_nm": 0.2827848537455546,
+      "reference_graph_change_min_nm": -1.4316081302938202,
+      "reference_graph_change_max_nm": 0.3023373997585232,
+      "maximum_mass_drift": 7.236585488822562e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    },
+    {
+      "case": "wall_strong",
+      "temperature_C": 250,
+      "diffusivity_factor": 0.1,
+      "wall_energy_J_m2": -1.0,
+      "duration_s": 10.0,
+      "kinetic_rate_per_s": 0.0008279515180271653,
+      "initial_center_thermomechanical_uz_nm": 2.547261241364072,
+      "initial_max_thermomechanical_uz_nm": 2.547261241364072,
+      "final_phase_contour_center_z_nm": 498.5411658022342,
+      "final_phase_contour_max_z_nm": 499.8582500010494,
+      "phase_contour_change_min_nm": -6.10241151010621,
+      "phase_contour_change_max_nm": 1.4982042115848082,
+      "reference_graph_change_min_nm": -6.164058076455864,
+      "reference_graph_change_max_nm": 1.5677234255982233,
+      "maximum_mass_drift": 6.234596728832641e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    }
+  ]
+}

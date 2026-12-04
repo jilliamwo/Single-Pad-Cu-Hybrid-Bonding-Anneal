@@ -1,0 +1,10 @@
+{
+  "time_s": 100.0,
+  "phi_min": -6.952714830788107e-05,
+  "phi_max": 1.0002117868075753,
+  "negative_phase_content_without_2pi": 8.12021024973045e-11,
+  "above_one_excess_without_2pi": 5.639146470446415e-10,
+  "sum_excursions_relative_to_phase_mass": 5.172476979944832e-09,
+  "mass_change_if_clipped_relative": -3.870337464303195e-09,
+  "interpretation": "Exact final P1 excursion integrals; no clipping applied. Small global content does not bound local interface or mechanics errors."
+}

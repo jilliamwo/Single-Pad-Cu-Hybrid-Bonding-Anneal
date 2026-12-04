@@ -1,0 +1,371 @@
+{
+  "passed": true,
+  "elapsed_s": 3.9510271250037476,
+  "cases": [
+    {
+      "mesh_per_layer": 8,
+      "reference": "stress_free_at_attachment",
+      "steps": [
+        {
+          "surface_shift_nm": 1.5,
+          "Cu_energy_J": 4.5436483669712524e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.5436483669712524e-14,
+            "removed_Cu_energy_at_old_displacement_J": 0.0,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.5436483669712524e-14,
+            "transfer_balance_residual_J": 0.0,
+            "Cu_energy_after_equilibrium_J": 4.543648366971252e-14,
+            "Cu_equilibration_energy_change_J": -6.310887241768095e-30,
+            "final_cohort_energies_J": [
+              4.543648366971252e-14,
+              0.0
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 0,
+            "snes_reason": 2,
+            "normalized_residual_norm": 1.5162851997623712e-12,
+            "max_equivalent_plastic_strain": 0.0028497612049463356,
+            "max_yield_violation_Pa": 5.273614078760147e-08,
+            "cohort_count": 2
+          }
+        },
+        {
+          "surface_shift_nm": -1.0,
+          "Cu_energy_J": 4.541116109525983e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.543648366971252e-14,
+            "removed_Cu_energy_at_old_displacement_J": 1.6416422094946926e-17,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.542006724761755e-14,
+            "transfer_balance_residual_J": -2.253183960537515e-29,
+            "Cu_energy_after_equilibrium_J": 4.5411161095259825e-14,
+            "Cu_equilibration_energy_change_J": -8.906152357723299e-18,
+            "final_cohort_energies_J": [
+              4.5411161095259825e-14
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 4,
+            "snes_reason": 2,
+            "normalized_residual_norm": 1.5839267589386913e-14,
+            "max_equivalent_plastic_strain": 0.0028918197682484283,
+            "max_yield_violation_Pa": 1.1175870895385742e-07,
+            "cohort_count": 1
+          }
+        },
+        {
+          "surface_shift_nm": 0.0,
+          "Cu_energy_J": 4.541116109525983e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.5411161095259825e-14,
+            "removed_Cu_energy_at_old_displacement_J": 0.0,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.5411161095259825e-14,
+            "transfer_balance_residual_J": 0.0,
+            "Cu_energy_after_equilibrium_J": 4.5411161095259825e-14,
+            "Cu_equilibration_energy_change_J": 0.0,
+            "final_cohort_energies_J": [
+              4.5411161095259825e-14,
+              0.0
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 0,
+            "snes_reason": 2,
+            "normalized_residual_norm": 7.993842695477665e-14,
+            "max_equivalent_plastic_strain": 0.0028918197682484283,
+            "max_yield_violation_Pa": 3.620516508817673e-08,
+            "cohort_count": 2
+          }
+        }
+      ]
+    },
+    {
+      "mesh_per_layer": 8,
+      "reference": "nearest_cu_strain",
+      "steps": [
+        {
+          "surface_shift_nm": 1.5,
+          "Cu_energy_J": 4.545252062627385e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.5436483669712524e-14,
+            "removed_Cu_energy_at_old_displacement_J": 0.0,
+            "added_Cu_energy_at_birth_J": 6.385412673002177e-16,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.6075024937012755e-14,
+            "transfer_balance_residual_J": 1.3213420162451948e-29,
+            "Cu_energy_after_equilibrium_J": 4.5452520626273844e-14,
+            "Cu_equilibration_energy_change_J": -6.225043107389104e-16,
+            "final_cohort_energies_J": [
+              4.5424885064452436e-14,
+              2.7635561821415734e-17
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 11,
+            "snes_reason": 2,
+            "normalized_residual_norm": 1.0072147316213952e-12,
+            "max_equivalent_plastic_strain": 0.0028536827460818657,
+            "max_yield_violation_Pa": 1.071603037416935e-07,
+            "cohort_count": 2
+          }
+        },
+        {
+          "surface_shift_nm": -1.0,
+          "Cu_energy_J": 4.541056042030847e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.5452520626273844e-14,
+            "removed_Cu_energy_at_old_displacement_J": 4.386416774417613e-17,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.540865645852968e-14,
+            "transfer_balance_residual_J": 1.3102486597655243e-29,
+            "Cu_energy_after_equilibrium_J": 4.541056042030845e-14,
+            "Cu_equilibration_energy_change_J": 1.903961778765742e-18,
+            "final_cohort_energies_J": [
+              4.541056042030845e-14
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 3,
+            "snes_reason": 2,
+            "normalized_residual_norm": 2.763285437478582e-12,
+            "max_equivalent_plastic_strain": 0.002892057939015301,
+            "max_yield_violation_Pa": 1.126900315284729e-07,
+            "cohort_count": 1
+          }
+        },
+        {
+          "surface_shift_nm": 0.0,
+          "Cu_energy_J": 4.541056042030847e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.541056042030845e-14,
+            "removed_Cu_energy_at_old_displacement_J": 0.0,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.541056042030845e-14,
+            "transfer_balance_residual_J": 0.0,
+            "Cu_energy_after_equilibrium_J": 4.541056042030845e-14,
+            "Cu_equilibration_energy_change_J": 0.0,
+            "final_cohort_energies_J": [
+              4.541056042030845e-14,
+              0.0
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 0,
+            "snes_reason": 2,
+            "normalized_residual_norm": 2.7609812354030807e-12,
+            "max_equivalent_plastic_strain": 0.002892057939015301,
+            "max_yield_violation_Pa": 5.296897143125534e-08,
+            "cohort_count": 2
+          }
+        }
+      ]
+    },
+    {
+      "mesh_per_layer": 12,
+      "reference": "stress_free_at_attachment",
+      "steps": [
+        {
+          "surface_shift_nm": 1.5,
+          "Cu_energy_J": 4.1634521463400614e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.163452146340059e-14,
+            "removed_Cu_energy_at_old_displacement_J": 0.0,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.163452146340059e-14,
+            "transfer_balance_residual_J": 0.0,
+            "Cu_energy_after_equilibrium_J": 4.163452146340059e-14,
+            "Cu_equilibration_energy_change_J": 0.0,
+            "final_cohort_energies_J": [
+              4.163452146340059e-14,
+              0.0
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 0,
+            "snes_reason": 2,
+            "normalized_residual_norm": 4.322817314373357e-12,
+            "max_equivalent_plastic_strain": 0.004439917860168249,
+            "max_yield_violation_Pa": 7.427297532558441e-08,
+            "cohort_count": 2
+          }
+        },
+        {
+          "surface_shift_nm": -1.0,
+          "Cu_energy_J": 4.160210254296438e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.163452146340059e-14,
+            "removed_Cu_energy_at_old_displacement_J": 1.3135490423493798e-17,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.1621385972977096e-14,
+            "transfer_balance_residual_J": 1.6347293367958858e-30,
+            "Cu_energy_after_equilibrium_J": 4.1602102542964367e-14,
+            "Cu_equilibration_energy_change_J": -1.9283430012729812e-17,
+            "final_cohort_energies_J": [
+              4.1602102542964367e-14
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 5,
+            "snes_reason": 2,
+            "normalized_residual_norm": 6.4554135678638015e-18,
+            "max_equivalent_plastic_strain": 0.004518556020603538,
+            "max_yield_violation_Pa": 1.2898817658424377e-07,
+            "cohort_count": 1
+          }
+        },
+        {
+          "surface_shift_nm": 0.0,
+          "Cu_energy_J": 4.160210254296438e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.1602102542964367e-14,
+            "removed_Cu_energy_at_old_displacement_J": 0.0,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.1602102542964367e-14,
+            "transfer_balance_residual_J": 0.0,
+            "Cu_energy_after_equilibrium_J": 4.1602102542964367e-14,
+            "Cu_equilibration_energy_change_J": 0.0,
+            "final_cohort_energies_J": [
+              4.1602102542964367e-14,
+              0.0
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 0,
+            "snes_reason": 2,
+            "normalized_residual_norm": 1.0568780172366788e-13,
+            "max_equivalent_plastic_strain": 0.004518556020603538,
+            "max_yield_violation_Pa": 4.7497451305389404e-08,
+            "cohort_count": 2
+          }
+        }
+      ]
+    },
+    {
+      "mesh_per_layer": 12,
+      "reference": "nearest_cu_strain",
+      "steps": [
+        {
+          "surface_shift_nm": 1.5,
+          "Cu_energy_J": 4.1645503116806956e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.163452146340059e-14,
+            "removed_Cu_energy_at_old_displacement_J": 0.0,
+            "added_Cu_energy_at_birth_J": 6.834425435943975e-16,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.231796400699501e-14,
+            "transfer_balance_residual_J": 2.376443476978298e-29,
+            "Cu_energy_after_equilibrium_J": 4.164550311680695e-14,
+            "Cu_equilibration_energy_change_J": -6.724608901880602e-16,
+            "final_cohort_energies_J": [
+              4.162131352464958e-14,
+              2.418959215737349e-17
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 7,
+            "snes_reason": 2,
+            "normalized_residual_norm": 7.233982890449354e-17,
+            "max_equivalent_plastic_strain": 0.004442109253643594,
+            "max_yield_violation_Pa": 1.050066202878952e-07,
+            "cohort_count": 2
+          }
+        },
+        {
+          "surface_shift_nm": -1.0,
+          "Cu_energy_J": 4.160090453735949e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.164550311680695e-14,
+            "removed_Cu_energy_at_old_displacement_J": 3.7081400623398745e-17,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.160842171618358e-14,
+            "transfer_balance_residual_J": 2.749919811793871e-29,
+            "Cu_energy_after_equilibrium_J": 4.160090453735948e-14,
+            "Cu_equilibration_energy_change_J": -7.517178824098974e-18,
+            "final_cohort_energies_J": [
+              4.160090453735948e-14
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 4,
+            "snes_reason": 2,
+            "normalized_residual_norm": 3.143935111776869e-15,
+            "max_equivalent_plastic_strain": 0.00451865138310444,
+            "max_yield_violation_Pa": 1.0919757187366486e-07,
+            "cohort_count": 1
+          }
+        },
+        {
+          "surface_shift_nm": 0.0,
+          "Cu_energy_J": 4.160090453735949e-14,
+          "stored_energy_budget": {
+            "Cu_energy_before_J": 4.160090453735948e-14,
+            "removed_Cu_energy_at_old_displacement_J": 0.0,
+            "added_Cu_energy_at_birth_J": 0.0,
+            "Cu_energy_after_transfer_at_old_displacement_J": 4.160090453735948e-14,
+            "transfer_balance_residual_J": 0.0,
+            "Cu_energy_after_equilibrium_J": 4.160090453735948e-14,
+            "Cu_equilibration_energy_change_J": 0.0,
+            "final_cohort_energies_J": [
+              4.160090453735948e-14,
+              0.0
+            ],
+            "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation."
+          },
+          "equilibrium": {
+            "load_factor": 1.0,
+            "newton_iterations": 0,
+            "snes_reason": 2,
+            "normalized_residual_norm": 1.0572754289459927e-13,
+            "max_equivalent_plastic_strain": 0.00451865138310444,
+            "max_yield_violation_Pa": 6.01867213845253e-08,
+            "cohort_count": 2
+          }
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "mesh_per_layer": 8,
+      "max_all_domain_displacement_difference_nm": 0.008080501174098753,
+      "max_initial_Cu_region_displacement_difference_nm": 0.0016269069711225548,
+      "max_relative_Cu_energy_difference": 0.0003529532936110691
+    },
+    {
+      "mesh_per_layer": 12,
+      "max_all_domain_displacement_difference_nm": 0.008965320300009294,
+      "max_initial_Cu_region_displacement_difference_nm": 0.0011207182840244911,
+      "max_relative_Cu_energy_difference": 0.0002637631710502575
+    }
+  ],
+  "scope": "Manufactured geometry cycle. Nearest-Cu total-strain reference is a sensitivity hypothesis, not material advection or a stress-free state at the local void strain.",
+  "checks": [
+    "nearest donor selection and source immutability",
+    "spatial equilibrium and yield consistency",
+    "stored-energy transfer partition",
+    "alternative birth strain exercises distinct response"
+  ]
+}

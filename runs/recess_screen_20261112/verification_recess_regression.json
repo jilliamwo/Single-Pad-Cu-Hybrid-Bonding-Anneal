@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "baseline_10s_max_nodal_phase_difference": 1.0274558981393511e-11,
+  "checks": [
+    "3.5 nm coupled solution matches pre-recess implementation",
+    "analytical volumes and variable transfer support passed separately",
+    "zero recess executes with headroom"
+  ]
+}

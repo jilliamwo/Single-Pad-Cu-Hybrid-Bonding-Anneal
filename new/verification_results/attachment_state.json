@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "checks": [
+    "zero plastic strain is not zero stress at nonzero elastic strain",
+    "separate attachment offset can set zero elastic trial stress at attachment",
+    "attachment offset may have nonzero trace and is not J2 plastic strain",
+    "fixed offset retains ordinary subsequent elastic response",
+    "averaging internal strains preserves linear mean stress but removes a positive energy variance"
+  ],
+  "example": {
+    "original_reference_virgin_trial_stress_Pa": [
+      [
+        70998134.32835823,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        80624999.99999997,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        90251865.67164178
+      ]
+    ],
+    "stress_free_attachment_trial_stress_Pa": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "attachment_offset_trace": 0.0005999999999999998,
+    "separate_cohort_energy_J_m3": 20310.76119402984,
+    "averaged_history_energy_J_m3": 20306.429104477604,
+    "energy_difference_J_m3": 4.332089552238808
+  },
+  "scope": "Analytic small-strain elastic identities under prescribed strain, not an equilibrium, plastic-loading, anneal, or physical attachment prediction"
+}

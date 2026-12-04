@@ -1,0 +1,350 @@
+{
+  "passed": true,
+  "cases": {
+    "original": [
+      {
+        "surface_shift_nm": 1.5,
+        "Cu_energy_before_J": 4.5436483669712524e-14,
+        "removed_Cu_energy_at_old_displacement_J": 0.0,
+        "added_Cu_energy_at_birth_J": 5.606620023286317e-16,
+        "Cu_energy_after_transfer_at_old_displacement_J": 4.599714567204116e-14,
+        "transfer_balance_residual_J": 4.0429121392576855e-30,
+        "Cu_energy_after_equilibrium_J": 4.541106874530326e-14,
+        "Cu_equilibration_energy_change_J": -5.860769267379008e-16,
+        "final_cohort_energies_J": [
+          4.5360017104614213e-14,
+          5.1051640689058555e-17
+        ],
+        "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation.",
+        "plastic_increment_budget": {
+          "endpoint_plastic_work_J": 1.4065239383104757e-17,
+          "quadratic_hardening_energy_increment_J": 3.1879601620137544e-20,
+          "yield_resistance_work_J": 1.4007988871705587e-17,
+          "endpoint_integration_excess_J": 2.5370909779234126e-20,
+          "identity_residual_J": -1.9989157421078987e-31,
+          "cohorts": [
+            {
+              "endpoint_plastic_work_J": 1.740487862274703e-18,
+              "quadratic_hardening_energy_increment_J": 6.516583596142457e-21,
+              "yield_resistance_work_J": 1.7339633869235122e-18,
+              "endpoint_integration_excess_J": 7.891755239042428e-24,
+              "identity_residual_J": -1.9066817533649788e-31
+            },
+            {
+              "endpoint_plastic_work_J": 1.2324751520830055e-17,
+              "quadratic_hardening_energy_increment_J": 2.5363018023995085e-20,
+              "yield_resistance_work_J": 1.2274025484782074e-17,
+              "endpoint_integration_excess_J": 2.5363018023995085e-20,
+              "identity_residual_J": -9.223398874291997e-33
+            }
+          ],
+          "interpretation": "Fixed-fraction mechanics increment; assumes psi_h=H*p^2/2. Endpoint work is not exact integrated work or heat. Transport and chemical/surface energy are excluded."
+        }
+      },
+      {
+        "surface_shift_nm": -1.0,
+        "Cu_energy_before_J": 4.541106874530326e-14,
+        "removed_Cu_energy_at_old_displacement_J": 6.67139028553328e-17,
+        "added_Cu_energy_at_birth_J": 0.0,
+        "Cu_energy_after_transfer_at_old_displacement_J": 4.5344354842447934e-14,
+        "transfer_balance_residual_J": 8.209083794956154e-30,
+        "Cu_energy_after_equilibrium_J": 4.541056066198584e-14,
+        "Cu_equilibration_energy_change_J": 6.620581953790886e-17,
+        "final_cohort_energies_J": [
+          4.541056066198584e-14
+        ],
+        "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation.",
+        "plastic_increment_budget": {
+          "endpoint_plastic_work_J": 2.307502878206215e-16,
+          "quadratic_hardening_energy_increment_J": 1.0948080437237376e-18,
+          "yield_resistance_work_J": 2.296430098040436e-16,
+          "endpoint_integration_excess_J": 1.2469972853909315e-20,
+          "identity_residual_J": 2.7580971899671175e-31,
+          "cohorts": [
+            {
+              "endpoint_plastic_work_J": 2.307502878206215e-16,
+              "quadratic_hardening_energy_increment_J": 1.0948080437237376e-18,
+              "yield_resistance_work_J": 2.296430098040436e-16,
+              "endpoint_integration_excess_J": 1.2469972853909315e-20,
+              "identity_residual_J": 2.7580971899671175e-31
+            }
+          ],
+          "interpretation": "Fixed-fraction mechanics increment; assumes psi_h=H*p^2/2. Endpoint work is not exact integrated work or heat. Transport and chemical/surface energy are excluded."
+        }
+      },
+      {
+        "surface_shift_nm": 0.0,
+        "Cu_energy_before_J": 4.541056066198584e-14,
+        "removed_Cu_energy_at_old_displacement_J": 0.0,
+        "added_Cu_energy_at_birth_J": 8.205557959276031e-17,
+        "Cu_energy_after_transfer_at_old_displacement_J": 4.54926162415786e-14,
+        "transfer_balance_residual_J": -4.622231866529366e-30,
+        "Cu_energy_after_equilibrium_J": 4.5392696609553506e-14,
+        "Cu_equilibration_energy_change_J": -9.991963202509225e-17,
+        "final_cohort_energies_J": [
+          4.5376307578664134e-14,
+          1.6389030889368455e-17
+        ],
+        "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation.",
+        "plastic_increment_budget": {
+          "endpoint_plastic_work_J": 3.360033389129943e-17,
+          "quadratic_hardening_energy_increment_J": 1.1301248923611138e-19,
+          "yield_resistance_work_J": 3.337462086690674e-17,
+          "endpoint_integration_excess_J": 1.12700535156522e-19,
+          "identity_residual_J": 5.147526969976037e-32,
+          "cohorts": [
+            {
+              "endpoint_plastic_work_J": 7.912544241238811e-20,
+              "quadratic_hardening_energy_increment_J": 3.1196375424459787e-22,
+              "yield_resistance_work_J": 7.88134689834181e-20,
+              "endpoint_integration_excess_J": 9.674655233270673e-27,
+              "identity_residual_J": 7.01808642846214e-32
+            },
+            {
+              "endpoint_plastic_work_J": 3.352120844888704e-17,
+              "quadratic_hardening_energy_increment_J": 1.1270052548186677e-19,
+              "yield_resistance_work_J": 3.3295807397923325e-17,
+              "endpoint_integration_excess_J": 1.1270052548186677e-19,
+              "identity_residual_J": -1.8705594584861028e-32
+            }
+          ],
+          "interpretation": "Fixed-fraction mechanics increment; assumes psi_h=H*p^2/2. Endpoint work is not exact integrated work or heat. Transport and chemical/surface energy are excluded."
+        }
+      }
+    ],
+    "stress_free_at_attachment": [
+      {
+        "surface_shift_nm": 1.5,
+        "Cu_energy_before_J": 4.5436483669712524e-14,
+        "removed_Cu_energy_at_old_displacement_J": 0.0,
+        "added_Cu_energy_at_birth_J": 0.0,
+        "Cu_energy_after_transfer_at_old_displacement_J": 4.5436483669712524e-14,
+        "transfer_balance_residual_J": 0.0,
+        "Cu_energy_after_equilibrium_J": 4.543648366971252e-14,
+        "Cu_equilibration_energy_change_J": -6.310887241768095e-30,
+        "final_cohort_energies_J": [
+          4.543648366971252e-14,
+          0.0
+        ],
+        "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation.",
+        "plastic_increment_budget": {
+          "endpoint_plastic_work_J": 1.9598674154159433e-30,
+          "quadratic_hardening_energy_increment_J": 8.11212376698074e-33,
+          "yield_resistance_work_J": 1.8744428411154755e-30,
+          "endpoint_integration_excess_J": 1.1418922203438433e-48,
+          "identity_residual_J": 7.731245053348702e-32,
+          "cohorts": [
+            {
+              "endpoint_plastic_work_J": 1.9598674154159433e-30,
+              "quadratic_hardening_energy_increment_J": 8.11212376698074e-33,
+              "yield_resistance_work_J": 1.8744428411154755e-30,
+              "endpoint_integration_excess_J": 1.1418922203438433e-48,
+              "identity_residual_J": 7.731245053348702e-32
+            },
+            {
+              "endpoint_plastic_work_J": 0.0,
+              "quadratic_hardening_energy_increment_J": 0.0,
+              "yield_resistance_work_J": 0.0,
+              "endpoint_integration_excess_J": 0.0,
+              "identity_residual_J": 0.0
+            }
+          ],
+          "interpretation": "Fixed-fraction mechanics increment; assumes psi_h=H*p^2/2. Endpoint work is not exact integrated work or heat. Transport and chemical/surface energy are excluded."
+        }
+      },
+      {
+        "surface_shift_nm": -1.0,
+        "Cu_energy_before_J": 4.543648366971252e-14,
+        "removed_Cu_energy_at_old_displacement_J": 1.641642209494605e-17,
+        "added_Cu_energy_at_birth_J": 0.0,
+        "Cu_energy_after_transfer_at_old_displacement_J": 4.542006724761755e-14,
+        "transfer_balance_residual_J": -2.340698217210471e-29,
+        "Cu_energy_after_equilibrium_J": 4.541116109525981e-14,
+        "Cu_equilibration_energy_change_J": -8.90615235773592e-18,
+        "final_cohort_energies_J": [
+          4.541116109525981e-14
+        ],
+        "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation.",
+        "plastic_increment_budget": {
+          "endpoint_plastic_work_J": 2.3072142917727435e-16,
+          "quadratic_hardening_energy_increment_J": 1.093669904581471e-18,
+          "yield_resistance_work_J": 2.296152811284155e-16,
+          "endpoint_integration_excess_J": 1.247814427719596e-20,
+          "identity_residual_J": 1.7007466041708345e-31,
+          "cohorts": [
+            {
+              "endpoint_plastic_work_J": 2.3072142917727435e-16,
+              "quadratic_hardening_energy_increment_J": 1.093669904581471e-18,
+              "yield_resistance_work_J": 2.296152811284155e-16,
+              "endpoint_integration_excess_J": 1.247814427719596e-20,
+              "identity_residual_J": 1.7007466041708345e-31
+            }
+          ],
+          "interpretation": "Fixed-fraction mechanics increment; assumes psi_h=H*p^2/2. Endpoint work is not exact integrated work or heat. Transport and chemical/surface energy are excluded."
+        }
+      },
+      {
+        "surface_shift_nm": 0.0,
+        "Cu_energy_before_J": 4.541116109525981e-14,
+        "removed_Cu_energy_at_old_displacement_J": 0.0,
+        "added_Cu_energy_at_birth_J": 0.0,
+        "Cu_energy_after_transfer_at_old_displacement_J": 4.541116109525981e-14,
+        "transfer_balance_residual_J": 0.0,
+        "Cu_energy_after_equilibrium_J": 4.541116109525981e-14,
+        "Cu_equilibration_energy_change_J": 0.0,
+        "final_cohort_energies_J": [
+          4.541116109525981e-14,
+          0.0
+        ],
+        "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation.",
+        "plastic_increment_budget": {
+          "endpoint_plastic_work_J": 8.580458973975044e-31,
+          "quadratic_hardening_energy_increment_J": 3.534920046751838e-33,
+          "yield_resistance_work_J": 9.457922017283056e-31,
+          "endpoint_integration_excess_J": 4.9812958153656325e-49,
+          "identity_residual_J": -9.128122437755297e-32,
+          "cohorts": [
+            {
+              "endpoint_plastic_work_J": 8.580458973975044e-31,
+              "quadratic_hardening_energy_increment_J": 3.534920046751838e-33,
+              "yield_resistance_work_J": 9.457922017283056e-31,
+              "endpoint_integration_excess_J": 4.9812958153656325e-49,
+              "identity_residual_J": -9.128122437755297e-32
+            },
+            {
+              "endpoint_plastic_work_J": 0.0,
+              "quadratic_hardening_energy_increment_J": 0.0,
+              "yield_resistance_work_J": 0.0,
+              "endpoint_integration_excess_J": 0.0,
+              "identity_residual_J": 0.0
+            }
+          ],
+          "interpretation": "Fixed-fraction mechanics increment; assumes psi_h=H*p^2/2. Endpoint work is not exact integrated work or heat. Transport and chemical/surface energy are excluded."
+        }
+      }
+    ],
+    "nearest_cu_strain": [
+      {
+        "surface_shift_nm": 1.5,
+        "Cu_energy_before_J": 4.5436483669712524e-14,
+        "removed_Cu_energy_at_old_displacement_J": 0.0,
+        "added_Cu_energy_at_birth_J": 6.385412673002382e-16,
+        "Cu_energy_after_transfer_at_old_displacement_J": 4.607502493701278e-14,
+        "transfer_balance_residual_J": 1.7946585593778019e-29,
+        "Cu_energy_after_equilibrium_J": 4.545252062627383e-14,
+        "Cu_equilibration_energy_change_J": -6.225043107389483e-16,
+        "final_cohort_energies_J": [
+          4.542488506445243e-14,
+          2.763556182141415e-17
+        ],
+        "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation.",
+        "plastic_increment_budget": {
+          "endpoint_plastic_work_J": 9.847073699019407e-18,
+          "quadratic_hardening_energy_increment_J": 4.1749579307846616e-20,
+          "yield_resistance_work_J": 9.80517230213525e-18,
+          "endpoint_integration_excess_J": 1.5181757626218234e-22,
+          "identity_residual_J": 4.785915928398317e-32,
+          "cohorts": [
+            {
+              "endpoint_plastic_work_J": 8.844950783631067e-18,
+              "quadratic_hardening_energy_increment_J": 4.16353663757837e-20,
+              "yield_resistance_work_J": 8.803277812611036e-18,
+              "endpoint_integration_excess_J": 3.760464419926851e-23,
+              "identity_residual_J": 4.81132306329699e-32
+            },
+            {
+              "endpoint_plastic_work_J": 1.0021229153883393e-18,
+              "quadratic_hardening_energy_increment_J": 1.1421293206291384e-22,
+              "yield_resistance_work_J": 1.0018944895242138e-18,
+              "endpoint_integration_excess_J": 1.1421293206291384e-22,
+              "identity_residual_J": -2.5407134898672922e-34
+            }
+          ],
+          "interpretation": "Fixed-fraction mechanics increment; assumes psi_h=H*p^2/2. Endpoint work is not exact integrated work or heat. Transport and chemical/surface energy are excluded."
+        }
+      },
+      {
+        "surface_shift_nm": -1.0,
+        "Cu_energy_before_J": 4.545252062627383e-14,
+        "removed_Cu_energy_at_old_displacement_J": 4.38641677441737e-17,
+        "added_Cu_energy_at_birth_J": 0.0,
+        "Cu_energy_after_transfer_at_old_displacement_J": 4.5408656458529675e-14,
+        "transfer_balance_residual_J": 1.698516136553991e-29,
+        "Cu_energy_after_equilibrium_J": 4.541056042019435e-14,
+        "Cu_equilibration_energy_change_J": 1.9039616646775223e-18,
+        "final_cohort_energies_J": [
+          4.541056042019435e-14
+        ],
+        "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation.",
+        "plastic_increment_budget": {
+          "endpoint_plastic_work_J": 2.2402150395697897e-16,
+          "quadratic_hardening_energy_increment_J": 1.0609553512811982e-18,
+          "yield_resistance_work_J": 2.2294862337718217e-16,
+          "endpoint_integration_excess_J": 1.1925228515544765e-20,
+          "identity_residual_J": 7.76089582277294e-32,
+          "cohorts": [
+            {
+              "endpoint_plastic_work_J": 2.2402150395697897e-16,
+              "quadratic_hardening_energy_increment_J": 1.0609553512811982e-18,
+              "yield_resistance_work_J": 2.2294862337718217e-16,
+              "endpoint_integration_excess_J": 1.1925228515544765e-20,
+              "identity_residual_J": 7.76089582277294e-32
+            }
+          ],
+          "interpretation": "Fixed-fraction mechanics increment; assumes psi_h=H*p^2/2. Endpoint work is not exact integrated work or heat. Transport and chemical/surface energy are excluded."
+        }
+      },
+      {
+        "surface_shift_nm": 0.0,
+        "Cu_energy_before_J": 4.541056042019435e-14,
+        "removed_Cu_energy_at_old_displacement_J": 0.0,
+        "added_Cu_energy_at_birth_J": 7.871604831562424e-30,
+        "Cu_energy_after_transfer_at_old_displacement_J": 4.541056042019435e-14,
+        "transfer_balance_residual_J": -7.871604831562424e-30,
+        "Cu_energy_after_equilibrium_J": 4.541056042019435e-14,
+        "Cu_equilibration_energy_change_J": 0.0,
+        "final_cohort_energies_J": [
+          4.541056042019435e-14,
+          5.206882303648454e-30
+        ],
+        "interpretation": "Stored elastic energy only. Transfer balance is bookkeeping, not total energy conservation or dissipation.",
+        "plastic_increment_budget": {
+          "endpoint_plastic_work_J": 2.3170312365335063e-30,
+          "quadratic_hardening_energy_increment_J": 8.386100974191412e-33,
+          "yield_resistance_work_J": 2.3141312079559595e-30,
+          "endpoint_integration_excess_J": 4.688086122284282e-33,
+          "identity_residual_J": -1.0174158518929153e-32,
+          "cohorts": [
+            {
+              "endpoint_plastic_work_J": 9.564876021704142e-31,
+              "quadratic_hardening_energy_increment_J": 3.69801485190713e-33,
+              "yield_resistance_work_J": 9.62963745837436e-31,
+              "endpoint_integration_excess_J": 4.976673787874484e-49,
+              "identity_residual_J": -1.0174158518928929e-32
+            },
+            {
+              "endpoint_plastic_work_J": 1.3605436343630919e-30,
+              "quadratic_hardening_energy_increment_J": 4.6880861222842815e-33,
+              "yield_resistance_work_J": 1.3511674621185236e-30,
+              "endpoint_integration_excess_J": 4.6880861222842815e-33,
+              "identity_residual_J": -2.251109349428051e-46
+            }
+          ],
+          "interpretation": "Fixed-fraction mechanics increment; assumes psi_h=H*p^2/2. Endpoint work is not exact integrated work or heat. Transport and chemical/surface energy are excluded."
+        }
+      }
+    ]
+  },
+  "scope": "Manufactured geometry cycle, not a diffusion trajectory or thermodynamic validation",
+  "checks": [
+    "transfer partition closes at fixed displacement",
+    "stress-free birth adds zero elastic energy before equilibrium",
+    "original-reference birth can add stored elastic energy",
+    "removal carries stored energy out",
+    "separate cohort energies sum to solver Cu energy",
+    "per-cohort endpoint plastic-work identity",
+    "nonnegative plastic work, quadratic hardening increment and yield-resistance work",
+    "positive plastic loading exercised",
+    "equilibrium residual and yield consistency across growth/removal/regrowth"
+  ]
+}

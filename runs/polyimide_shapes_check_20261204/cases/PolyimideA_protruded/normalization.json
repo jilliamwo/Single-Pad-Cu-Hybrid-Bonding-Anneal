@@ -1,0 +1,9 @@
+{
+  "version": "physical_v1",
+  "phase_energy_scale_J": 5.340707511102648e-10,
+  "nominal_surface_energy_J_m2": 1.7,
+  "planar_surface_energy_J_m2": 1.7,
+  "wall_energy_magnitude_scale": 1.0,
+  "kinetic_rate_changed": false,
+  "scope": "Planar-interface and sharp-interface kinetic normalization; not validation of diffusivity, material properties, or physical history transport."
+}

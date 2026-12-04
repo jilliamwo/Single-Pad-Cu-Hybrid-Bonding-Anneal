@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "T200",
+      "temperature_C": 200,
+      "accepted_steps": 27,
+      "rejected_steps": 0,
+      "maximum_mass_drift": 7.022604308559256e-15,
+      "kinetic_rate_per_s": 0.00011163999978756836
+    },
+    {
+      "case": "T250",
+      "temperature_C": 250,
+      "accepted_steps": 27,
+      "rejected_steps": 0,
+      "maximum_mass_drift": 6.902589235493281e-15,
+      "kinetic_rate_per_s": 0.0008279515180271653
+    },
+    {
+      "case": "T300",
+      "temperature_C": 300,
+      "accepted_steps": 27,
+      "rejected_steps": 0,
+      "maximum_mass_drift": 1.1448705908334146e-14,
+      "kinetic_rate_per_s": 0.004292777972770106
+    }
+  ],
+  "checks": [
+    "all requested temperatures reach phase and mechanics metadata",
+    "all cases reach 5 s with finite contours",
+    "mass conservation and incremental energy/dissipation gates pass",
+    "kinetic coefficient rises across temperature cases"
+  ],
+  "scope": "Numerical workflow verification, not physical temperature-response validation."
+}

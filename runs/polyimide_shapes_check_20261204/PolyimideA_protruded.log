@@ -1,0 +1,53 @@
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+Energy normalization: physical_v1; planar surface energy 1.7 J/m²
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00025 s | total benchmark energy=1.214827473e-12 J | mass drift=2.369e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.000625 s | total benchmark energy=1.214798203e-12 J | mass drift=6.676e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0011875 s | total benchmark energy=1.214762126e-12 J | mass drift=8.615e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00203125 s | total benchmark energy=1.214718959e-12 J | mass drift=9.907e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00329688 s | total benchmark energy=1.214669475e-12 J | mass drift=1.701e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00519531 s | total benchmark energy=1.214615158e-12 J | mass drift=9.691e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00804297 s | total benchmark energy=1.214557613e-12 J | mass drift=7.538e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0123145 s | total benchmark energy=1.214497889e-12 J | mass drift=1.098e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0187217 s | total benchmark energy=1.214436167e-12 J | mass drift=1.206e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0283325 s | total benchmark energy=1.214371915e-12 J | mass drift=5.815e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0427488 s | total benchmark energy=1.214304251e-12 J | mass drift=1.744e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0643732 s | total benchmark energy=1.214232252e-12 J | mass drift=1.486e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0968098 s | total benchmark energy=1.214155000e-12 J | mass drift=9.691e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.145465 s | total benchmark energy=1.214071568e-12 J | mass drift=1.249e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.218447 s | total benchmark energy=1.213981014e-12 J | mass drift=1.594e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.318447 s | total benchmark energy=1.213889438e-12 J | mass drift=8.615e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.418447 s | total benchmark energy=1.213817276e-12 J | mass drift=3.015e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.518447 s | total benchmark energy=1.213757265e-12 J | mass drift=1.055e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.618447 s | total benchmark energy=1.213705595e-12 J | mass drift=9.907e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.718447 s | total benchmark energy=1.213660027e-12 J | mass drift=1.206e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.818447 s | total benchmark energy=1.213619125e-12 J | mass drift=9.691e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.918447 s | total benchmark energy=1.213581921e-12 J | mass drift=6.461e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=1 s | total benchmark energy=1.213553732e-12 J | mass drift=-2.154e-16
+Variational benchmark complete: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/polyimide_shapes_check_20261204/cases/PolyimideA_protruded
+Analysis archive: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/polyimide_shapes_check_20261204/cases/PolyimideA_protruded/analysis.zip
+Analysis: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/polyimide_shapes_check_20261204/cases/PolyimideA_protruded/analysis.zip
+Playback: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/polyimide_shapes_check_20261204/cases/PolyimideA_protruded/evolution.html

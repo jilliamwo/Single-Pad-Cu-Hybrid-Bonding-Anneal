@@ -1,0 +1,5 @@
+step,time_before_s,dt_s,accepted,snes_reason,iterations,petsc_error_code
+1,0.0,0.025,1,2,2,
+2,0.025,0.025,1,2,2,
+3,0.05,0.025,1,2,2,
+4,0.07500000000000001,0.024999999999999994,1,2,2,

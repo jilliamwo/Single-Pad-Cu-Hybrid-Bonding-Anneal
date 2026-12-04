@@ -1,0 +1,42 @@
+{
+  "completed": true,
+  "cases": [
+    {
+      "path": "runs/coupled_100s_dt05_20261111",
+      "phase_cells": [
+        20,
+        44
+      ],
+      "surface_layers": 0,
+      "final_time_s": 100.0,
+      "graph_rmse_from_first_nm": 0.0,
+      "graph_max_difference_from_first_nm": 0.0,
+      "graph_change_range_nm": [
+        -6.105951825815971,
+        6.073135015862021
+      ],
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "elapsed_s": 79.74170312494971
+    },
+    {
+      "path": "runs/coupled_phase30_100s_20261112",
+      "phase_cells": [
+        30,
+        66
+      ],
+      "surface_layers": 0,
+      "final_time_s": 100.0,
+      "graph_rmse_from_first_nm": 2.6435104262150437,
+      "graph_max_difference_from_first_nm": 4.351401203937188,
+      "graph_change_range_nm": [
+        -5.598620375870581,
+        2.131916310170482
+      ],
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "elapsed_s": 97.9481217500288
+    }
+  ],
+  "interpretation": "Phase discretization sensitivity including initial diffuse-field representation. Same analytic initialization and reference graph, but initial nodal fields/masses differ by discretization. Not a convergence proof."
+}

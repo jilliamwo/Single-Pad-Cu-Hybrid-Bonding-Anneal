@@ -10,6 +10,10 @@ class ModelConfig:
     ansys_interpolation: str = 'linear'
     temperature_C: float = 250.
     reference_C: float = 22.
+    recess_nm: float = 3.5
+    dielectric: str = 'SiO2'
+    center_offset_nm: float = 0.
+    energy_normalization: str = "legacy_half_energy"
     plasticity: bool = True
     duration_s: float = 7000.
     dt_s: float = 1.
@@ -24,13 +28,21 @@ class ModelConfig:
     phase_nz: int = 220
     diffusivity_factor: float = .1
     interface_width_nm: float = 5.
+    # gamma_wall_void - gamma_wall_Cu; legacy Cu/Ta-TaN assumption, not verified Cu/SiO2 data.
     wall_energy_J_m2: float = -.651
     mechanical_energy_multiplier: float = 1.
     write_fields: bool = True
-    # Freeze the previously studied SiO2 geometry and material set for this bridge.
-    # More general geometry/material sweeps remain available in mechanics drivers.
+    # Native dielectric sensitivity uses declared constant elastic/CTE inputs.
 
     def validate(self):
+        from dielectric_materials import DIELECTRICS
+        if abs(self.center_offset_nm)>10:raise ValueError('Initial center offset must be within ±10 nm')
+        if self.center_offset_nm and self.mechanics_source!='native':raise ValueError('Shaped initial surfaces require native mechanics')
+        if self.dielectric not in DIELECTRICS:raise ValueError('Unknown dielectric')
+        if self.mechanics_source=='ansys' and self.dielectric!='SiO2':
+            raise ValueError('Dielectric sweeps require native mechanics; archived ANSYS material matching is not automatic')
+        if self.energy_normalization not in ('legacy_half_energy','physical_v1'):
+            raise ValueError('Unknown energy normalization')
         if self.mechanics_source not in ('native', 'ansys', 'none'):
             raise ValueError('mechanics_source must be native, ansys, or none')
         if self.ansys_interpolation not in ('linear', 'nearest'):
@@ -40,6 +52,10 @@ class ModelConfig:
                 raise ValueError(f'{key} must be finite')
         if self.duration_s < 0 or not 0 < self.min_dt_s <= self.dt_s <= self.max_dt_s:
             raise ValueError('Require duration >= 0 and 0 < min_dt <= dt <= max_dt')
+        if not 0<=self.recess_nm<=20:
+            raise ValueError('Coupled/static phase workflows currently support recess 0–20 nm')
+        if self.mechanics_source=='ansys' and self.recess_nm!=3.5:
+            raise ValueError('Archived ANSYS input is only supported at 3.5 nm recess')
         if self.temperature_C <= -273.15 or self.reference_C <= -273.15:
             raise ValueError('Temperatures must exceed absolute zero')
         if min(self.measure_interval_s,self.save_interval_s,self.interface_width_nm) <= 0:

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "analytic_total_energy_directional_derivative_J": 5.105163421659733e-17,
+  "comparisons": [
+    {
+      "fraction_scale_increment": 0.01,
+      "finite_difference_J": 5.1052453180038986e-17,
+      "relative_error": 1.604186534329992e-05
+    },
+    {
+      "fraction_scale_increment": 0.003,
+      "finite_difference_J": 5.105170787729823e-17,
+      "relative_error": 1.442866659055712e-06
+    },
+    {
+      "fraction_scale_increment": 0.001,
+      "finite_difference_J": 5.105164231559431e-17,
+      "relative_error": 1.5864324627757973e-07
+    }
+  ],
+  "scope": "Elastic re-equilibration with fixed reference offsets/plastic histories, varying one cohort fraction; not a complete phase force.",
+  "finding": "Derivative is intrinsic cohort elastic energy minus displaced residual-void energy, not occupancy-weighted Cu energy with an arbitrary sign."
+}

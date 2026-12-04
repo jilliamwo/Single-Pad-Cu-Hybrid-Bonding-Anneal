@@ -1,0 +1,10 @@
+{
+  "driving_mode": "none",
+  "adaptive": true,
+  "max_steps": 10000,
+  "regularized": true,
+  "plastic_evolution": true,
+  "half_width_nm": 0.2,
+  "headroom_nm": 50.0,
+  "history_transport": "local spatial memory, no advection"
+}

@@ -1,0 +1,11 @@
+{
+  "source": "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/recess_screen_20261112/cases/recess_3p5",
+  "time_s": 7.10791891002655,
+  "nominal_top_nm": 996.5,
+  "initial_center_contour_nm": 999.0415005973528,
+  "current_center_contour_nm": 998.5737769058887,
+  "center_above_nominal_nm": 2.073776905888735,
+  "center_change_since_thermal_initialization_nm": -0.46772369146401616,
+  "peak_radius_nm": 216.25,
+  "reference_graph_center_nm": 996.2041884112779
+}

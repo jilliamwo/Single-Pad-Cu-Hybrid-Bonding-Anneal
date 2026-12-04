@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "status": "completed"
+    }
+  ],
+  "metrics": [
+    {
+      "case": "baseline",
+      "initial_Cu_volume_m3": 9.748754703170818e-20,
+      "center_offset_nm": 0.0,
+      "dielectric": "SiO2",
+      "energy_normalization": "physical_v1",
+      "recess_nm": 3.5,
+      "temperature_C": 250.0,
+      "diffusivity_factor": 0.1,
+      "wall_energy_J_m2": -0.651,
+      "duration_s": 0.001,
+      "kinetic_rate_per_s": 0.0008279515180271653,
+      "initial_center_thermomechanical_uz_nm": 2.547261241430476,
+      "initial_max_thermomechanical_uz_nm": 2.547261241430476,
+      "center_phase_change_nm": -5.4470077892609936e-05,
+      "center_above_original_top_nm": 2.541446127384802,
+      "final_center_global_z_nm": 999.0414461273848,
+      "final_peak_radius_nm": 3.75,
+      "minimum_center_change_nm": -5.4470077892609936e-05,
+      "sampled_minimum_time_s": 0.001,
+      "sampled_thermal_height_recovery_time_s": null,
+      "final_FEA_elastic_energy_J": 1.561626376948895e-13,
+      "final_hardening_energy_J": 5.5086942909548104e-17,
+      "cumulative_plastic_dissipation_J": 1.7819769493481163e-20,
+      "driving_energy_check_passed": true,
+      "final_phase_contour_center_z_nm": 499.0414461273848,
+      "final_phase_contour_max_z_nm": 499.0490681421732,
+      "phase_contour_change_min_nm": -0.16725564376435242,
+      "phase_contour_change_max_nm": 0.07147287806602565,
+      "reference_graph_change_min_nm": -0.0858585486422463,
+      "reference_graph_change_max_nm": 0.04557171595423687,
+      "maximum_mass_drift": 5.789265822873792e-15,
+      "accepted_steps": 3,
+      "rejected_steps": 0,
+      "elapsed_s": 3.9093434999958845
+    }
+  ]
+}

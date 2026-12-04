@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "accepted_steps": 4,
+  "rejected_steps": 0,
+  "elapsed_s": 7.14221474993974,
+  "initial_total_benchmark_energy_J": 5.98319976122725e-13,
+  "final_total_benchmark_energy_J": 5.98301925194452e-13,
+  "relative_mass_drift": 4.120167113781012e-15,
+  "plastic_evolution": true,
+  "initialization_plastic_dissipation_J": 9.163588598992284e-19,
+  "cumulative_phase_step_plastic_dissipation_J": 4.01576103149525e-21,
+  "max_original_Cu_yield_violation_Pa": 1.0617077350616455e-07,
+  "regularized": true,
+  "smoothing_half_width_nm": 0.1,
+  "scope": "C1 conservative occupancy with evolving J2 histories, quadratic hardening and Y*Delta_p dissipation; local spatial memory persists on removal/regrowth, with no history advection.",
+  "force": "Derivative of incremental elastic-plus-hardening energy and Y*Delta_p dissipation, pulled through graph and transpose column maps.",
+  "acceptance": "Recomputed stored benchmark energy plus incremental plastic dissipation must not exceed prior stored energy; not an unconditional stability theorem.",
+  "initial_geometry": "Original nominal Cu graph with volume-preserving occupancy smoothing.",
+  "reference_C": 22.0,
+  "ANSYS_reference_verified": false
+}

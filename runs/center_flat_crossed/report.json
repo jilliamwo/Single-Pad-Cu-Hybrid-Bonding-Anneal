@@ -1,0 +1,9 @@
+{
+  "cell": "crossed",
+  "degree": 1,
+  "shape": "flat",
+  "time_s": 10.0,
+  "center_change_nm": 0.0001959574438825662,
+  "radial_height_range_nm": 0.009137376670520503,
+  "mass_drift": -5.672947150869316e-15
+}

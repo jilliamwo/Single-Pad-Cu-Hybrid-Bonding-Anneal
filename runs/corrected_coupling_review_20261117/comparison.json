@@ -1,0 +1,78 @@
+{
+  "completed": true,
+  "duration_s": 100.0,
+  "cases": {
+    "two-way": {
+      "path": "runs/center_fixed_coupled_100s",
+      "initial_phase_max_difference": 0.0,
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "saved_driving_energy_check_passed": true,
+      "same_accepted_time_grid": true,
+      "graph_rmse_vs_two_way_nm": 0.0,
+      "graph_max_difference_vs_two_way_nm": 0.0,
+      "phase_max_nodal_difference_vs_two_way": 0.0,
+      "final_graph_change_range_nm": [
+        -7.582789101528215,
+        2.2180135728554045
+      ],
+      "max_mass_drift": 9.685887049808075e-15
+    },
+    "frozen": {
+      "path": "runs/corrected_frozen_100s_20261117",
+      "initial_phase_max_difference": 8.99380570018593e-12,
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "saved_driving_energy_check_passed": true,
+      "same_accepted_time_grid": true,
+      "graph_rmse_vs_two_way_nm": 0.03432910509165249,
+      "graph_max_difference_vs_two_way_nm": 0.07827984281664158,
+      "phase_max_nodal_difference_vs_two_way": 0.005233607752035407,
+      "final_graph_change_range_nm": [
+        -7.657840782648541,
+        2.256696761933322
+      ],
+      "max_mass_drift": 1.56978169427947e-14
+    },
+    "none": {
+      "path": "runs/corrected_none_100s_20261117",
+      "initial_phase_max_difference": 8.99380570018593e-12,
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "saved_driving_energy_check_passed": true,
+      "same_accepted_time_grid": true,
+      "graph_rmse_vs_two_way_nm": 0.023419768410782613,
+      "graph_max_difference_vs_two_way_nm": 0.0567085162966805,
+      "phase_max_nodal_difference_vs_two_way": 0.0034556974941145624,
+      "final_graph_change_range_nm": [
+        -7.585601270373032,
+        2.231086191335129
+      ],
+      "max_mass_drift": 1.5363820837628858e-14
+    }
+  },
+  "phase_contour_metrics": {
+    "two-way": {
+      "contour_rmse_vs_two_way_nm": 0.0,
+      "contour_max_difference_vs_two_way_nm": 0.0,
+      "center_change_since_thermal_initialization_nm": 0.11951182034530827,
+      "edge_change_since_thermal_initialization_nm": -7.689605165767555,
+      "peak_radius_nm": 183.75
+    },
+    "frozen": {
+      "contour_rmse_vs_two_way_nm": 0.03340354613509352,
+      "contour_max_difference_vs_two_way_nm": 0.07868187531204285,
+      "center_change_since_thermal_initialization_nm": 0.11594398165426512,
+      "edge_change_since_thermal_initialization_nm": -7.767390523304718,
+      "peak_radius_nm": 183.75
+    },
+    "none": {
+      "contour_rmse_vs_two_way_nm": 0.022716288270809938,
+      "contour_max_difference_vs_two_way_nm": 0.04939711633682009,
+      "center_change_since_thermal_initialization_nm": 0.1308444497219452,
+      "edge_change_since_thermal_initialization_nm": -7.693519591733589,
+      "peak_radius_nm": 183.75
+    }
+  },
+  "scope": "Frozen force is the initial variational derivative, not the archived ANSYS sampled-W law. Controls retain the same thermally initialized phase and evolve passive diagnostic FEA but do not feed its updated force back into phase. No contact or bond formation is inferred."
+}

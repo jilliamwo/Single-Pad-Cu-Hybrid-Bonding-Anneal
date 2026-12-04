@@ -1,0 +1,42 @@
+{
+  "completed": true,
+  "cases": [
+    {
+      "half_width_nm": 0.1,
+      "phase_max_absolute_difference_from_02": 1.575934702180426e-06,
+      "mechanical_force_relative_L2_difference_from_02": 0.10428035438635223,
+      "initial_FEA_energy_relative_difference_from_02": -1.957079181813537e-05,
+      "energy_change_J": -1.804081288158942e-17,
+      "maximum_absolute_mass_drift": 2.5611849626206293e-15,
+      "final_height_change_range_nm": [
+        -0.019039452386083483,
+        0.014142812197153546
+      ]
+    },
+    {
+      "half_width_nm": 0.2,
+      "phase_max_absolute_difference_from_02": 0.0,
+      "mechanical_force_relative_L2_difference_from_02": 0.0,
+      "initial_FEA_energy_relative_difference_from_02": 0.0,
+      "energy_change_J": -1.8062045407532415e-17,
+      "maximum_absolute_mass_drift": 1.3362704152803283e-15,
+      "final_height_change_range_nm": [
+        -0.01906740667831446,
+        0.014166654309709011
+      ]
+    },
+    {
+      "half_width_nm": 0.4,
+      "phase_max_absolute_difference_from_02": 1.1162450395119095e-06,
+      "mechanical_force_relative_L2_difference_from_02": 0.12699008323229527,
+      "initial_FEA_energy_relative_difference_from_02": 3.4501819725196725e-05,
+      "energy_change_J": -1.8072158006065238e-17,
+      "maximum_absolute_mass_drift": 3.563387774080875e-15,
+      "final_height_change_range_nm": [
+        -0.01908060350374992,
+        0.014176727602999168
+      ]
+    }
+  ],
+  "scope": "Same small mesh and four-step evolution; widths are explicit numerical/model choices, not a converged or physically calibrated length."
+}

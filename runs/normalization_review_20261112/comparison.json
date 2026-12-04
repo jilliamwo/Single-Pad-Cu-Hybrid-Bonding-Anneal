@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "contour_change_rmse_nm": 0.006605931940990822,
+  "contour_change_max_difference_nm": 0.01920504907387821,
+  "legacy_max_rise_nm": 0.8830392116809804,
+  "physical_max_rise_nm": 0.8991248423186327,
+  "surface_decay_rate_relative_error": 0.04589733026345111,
+  "scope": "Normalization correction with unchanged kinetic coefficient and material parameters; quantitative physical hybrid-bonding validation remains open."
+}

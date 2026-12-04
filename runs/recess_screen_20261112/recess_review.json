@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "recess_nm": 1.0,
+      "initial_Cu_volume_m3": 9.797842088383168e-20,
+      "initial_center_uz_nm": 2.545554916491582,
+      "maximum_contour_rise_nm": 0.9024673925795978,
+      "final_max_contour_relative_to_initial_dielectric_edge_nm": 0.26044000324151284,
+      "max_mass_drift": 1.6395034780015764e-14,
+      "energy_gate_passed": true
+    },
+    {
+      "recess_nm": 3.5,
+      "initial_Cu_volume_m3": 9.748754703170827e-20,
+      "initial_center_uz_nm": 2.547261241430476,
+      "maximum_contour_rise_nm": 0.8830392116809804,
+      "final_max_contour_relative_to_initial_dielectric_edge_nm": -2.234506132958586,
+      "max_mass_drift": 7.45924965770941e-15,
+      "energy_gate_passed": true
+    },
+    {
+      "recess_nm": 7.0,
+      "initial_Cu_volume_m3": 9.68003236387355e-20,
+      "initial_center_uz_nm": 2.55023461272544,
+      "maximum_contour_rise_nm": 0.8485517306588974,
+      "final_max_contour_relative_to_initial_dielectric_edge_nm": -5.774077664798199,
+      "max_mass_drift": 8.969462880820413e-15,
+      "energy_gate_passed": true
+    }
+  ],
+  "scope": "The dielectric reference is its initial thermally displaced Cu-side edge, held fixed for diagnostics. This is not an evolving physical gap or opposing-pad contact test. Recess changes initial Cu volume; mass is conserved separately within each case."
+}

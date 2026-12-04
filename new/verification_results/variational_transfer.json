@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "directional_derivative_J": -6.575757540489739e-15,
+  "finite_differences": [
+    {
+      "step": 0.0001,
+      "finite_difference_J": -6.577656102098469e-15,
+      "relative_error": 0.00028872135218487916
+    },
+    {
+      "step": 3e-05,
+      "finite_difference_J": -6.575928331959805e-15,
+      "relative_error": 2.597289650878142e-05
+    },
+    {
+      "step": 1e-05,
+      "finite_difference_J": -6.57577651389051e-15,
+      "relative_error": 2.8853558931250965e-06
+    }
+  ],
+  "descent": {
+    "step": 0.0001,
+    "energy_before_J": 1.5622906448302743e-13,
+    "energy_after_J": 1.5622808239237488e-13,
+    "phase_mass_change_without_2pi": -2.1321496326459205e-20
+  },
+  "scope": "Differentiable frozen-history retained-mixture benchmark. Descent is an optimization step, not annealing time integration.",
+  "checks": [
+    "full phase-to-equilibrated-FEA directional derivative",
+    "consistent chemical potential preserves virtual work",
+    "mass-conserving force-driven perturbation lowers re-equilibrated FEA energy"
+  ]
+}

@@ -1,0 +1,44 @@
+"""Standalone browser playback of saved mass-equivalent mechanics geometry."""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+
+def build(folder):
+    folder=Path(folder)
+    with (folder/'geometry_history.csv').open() as f:rows=list(csv.DictReader(f))
+    frames=[]
+    for row in rows:
+        t=float(row['time_s'])
+        if not frames or frames[-1]['t']!=t:frames.append({'t':t,'r':[],'z':[],'d':[]})
+        for key,name in [('r','r_nm'),('z','reference_graph_z_nm'),('d','change_nm')]:frames[-1][key].append(float(row[name]))
+    with (folder/'energy_history.csv').open() as f:history=[{k:float(v) for k,v in row.items()} for row in csv.DictReader(f)]
+    phase=json.loads((folder/'phase_playback.json').read_text()) if (folder/'phase_playback.json').exists() else None
+    payload=json.dumps({'frames':frames,'history':history,'phase':phase},allow_nan=False)
+    html='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Coupled anneal evolution</title>
+<style>body{font:16px system-ui;margin:30px auto;padding:0 20px;max-width:1000px;color:#203043;background:#f4f7fa}section{background:white;padding:20px;border-radius:12px;margin:16px 0}svg{width:100%;height:auto}button{padding:10px 20px}input{width:65%}p{line-height:1.5}#stats{font-variant-numeric:tabular-nums}text{font:13px system-ui;fill:#203043}</style>
+<h1>Coupled anneal evolution</h1><p>250 °C isothermal Cu/SiO₂ model · evolving J2 plasticity · small verification mesh</p>
+<section><button id="play">Play</button> <input id="slider" type="range" min="0" value="0" aria-label="Saved simulation frame"> <b id="time"></b><p id="stats"></p>
+<svg viewBox="0 0 920 350" role="img" aria-label="Cu mechanics graph and geometry change"><g id="axes"></g><path id="initial" fill="none" stroke="#999" stroke-dasharray="5 4"/><path id="surface" fill="none" stroke="#c75c15" stroke-width="3"/><path id="change" fill="none" stroke="#1767b3" stroke-width="3"/></svg></section>
+<section id="phasepanel"><h2>Phase field near the Cu surface</h2><canvas id="phase" width="920" height="330" style="width:100%"></canvas><p>Element-average φ: purple = void (0), yellow = Cu (1). Display colors clip to [0,1]; numerical extrema are shown above. Phase z is measured from the Cu bottom.</p></section>
+<p>The left plot is the mass-equivalent reference graph used by mechanics, not the φ=0.5 contour or the deformed Cu surface. The right plot shows its change from the initial graph. Vertical scales are exaggerated. ParaView files contain the phase field itself.</p>
+<p>Scope: local plastic history remains in spatial cells; no history advection, thermal ramp, creep, contact or bond formation. The 22 °C stress-free reference and occupancy smoothing width remain assumptions. This playback is not validation of a full anneal prediction.</p>
+<script>
+const data=PAYLOAD, frames=data.frames, slider=document.getElementById('slider');slider.max=frames.length-1;
+const extent=k=>{let lo=Infinity,hi=-Infinity;for(const f of frames)for(const v of f[k]){lo=Math.min(lo,v);hi=Math.max(hi,v)}const pad=Math.max(.01,(hi-lo)*.15);return [lo-pad,hi+pad]};
+const zlim=extent('z'),dlim=extent('d'), yr=(v,lim)=>280-220*(v-lim[0])/(lim[1]-lim[0]);
+function path(f,k,x0,lim){return f.r.map((r,i)=>(i?'L':'M')+(x0+350*r/250).toFixed(2)+','+yr(f[k][i],lim).toFixed(2)).join(' ')}
+let axes='';for(const [x,lim,title] of [[70,zlim,'Reference graph z (nm)'],[550,dlim,'Change from initial (nm)']]){axes+=`<text x="${x}" y="24">${title}</text><path d="M${x} 50V280H${x+350}" fill="none" stroke="#bbb"/>`;for(let j=0;j<=4;j++){const v=lim[0]+j*(lim[1]-lim[0])/4;axes+=`<text x="${x-5}" y="${yr(v,lim)+4}" text-anchor="end">${v.toFixed(3)}</text>`}for(const r of [0,125,250])axes+=`<text x="${x+350*r/250}" y="303" text-anchor="middle">${r}</text>`;axes+=`<text x="${x+100}" y="332">Reference radius (nm)</text>`}document.getElementById('axes').innerHTML=axes;
+document.getElementById('initial').setAttribute('d',path(frames[0],'z',70,zlim));
+function update(){const f=frames[+slider.value];document.getElementById('surface').setAttribute('d',path(f,'z',70,zlim));document.getElementById('change').setAttribute('d',path(f,'d',550,dlim));document.getElementById('time').textContent=f.t.toPrecision(5)+' s';const h=data.history.reduce((a,b)=>Math.abs(b.time_s-f.t)<Math.abs(a.time_s-f.t)?b:a);document.getElementById('stats').textContent='Relative mass drift: '+h.relative_mass_drift.toExponential(2)+' · Stored energy: '+h.total_benchmark_energy_J.toExponential(5)+' J · Cumulative plastic dissipation: '+h.cumulative_plastic_dissipation_J.toExponential(3)+' J'}
+function drawPhase(i){if(!data.phase){document.getElementById('phasepanel').hidden=true;return}const p=data.phase, f=p.frames.reduce((a,b)=>Math.abs(b.time_s-frames[i].t)<Math.abs(a.time_s-frames[i].t)?b:a),ctx=document.getElementById('phase').getContext('2d');ctx.clearRect(0,0,920,330);ctx.save();ctx.beginPath();ctx.rect(70,20,800,260);ctx.clip();for(const tri of p.triangles){const avg=tri.reduce((v,j)=>v+f.phi[j],0)/3,c=Math.max(0,Math.min(1,avg));ctx.fillStyle=`rgb(${Math.round(68+185*c)},${Math.round(1+230*c)},${Math.round(84-47*c)})`;ctx.beginPath();tri.forEach((j,k)=>{const [r,z]=p.coordinates_nm[j],x=70+800*r/250,y=280-260*(z-450)/100;k?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill()}ctx.restore();ctx.fillStyle='#203043';ctx.font='14px system-ui';ctx.fillText('0 nm',70,305);ctx.fillText('250 nm radius',770,305);ctx.fillText('550',25,30);ctx.fillText('450',25,280);ctx.fillText('Phase z (nm)',70,325)}
+const updateGeometry=update;update=()=>{updateGeometry();drawPhase(+slider.value);const h=data.history.reduce((a,b)=>Math.abs(b.time_s-frames[+slider.value].t)<Math.abs(a.time_s-frames[+slider.value].t)?b:a);document.getElementById('stats').textContent+=' · φ range: '+h.phi_min.toFixed(3)+' to '+h.phi_max.toFixed(3)};
+let timer=null;document.getElementById('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;document.getElementById('play').textContent='Play'}else{timer=setInterval(()=>{slider.value=(+slider.value+1)%frames.length;update()},200);document.getElementById('play').textContent='Pause'}};slider.oninput=update;update();
+</script></html>'''.replace('PAYLOAD',payload)
+    (folder/'evolution.html').write_text(html)
+    return folder/'evolution.html'
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('folder');print(build(parser.parse_args().folder))

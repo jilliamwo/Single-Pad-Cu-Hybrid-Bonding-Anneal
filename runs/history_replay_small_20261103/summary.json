@@ -1,0 +1,33 @@
+{
+  "source_case": "runs/feedback_visual_100s_20261101_202156/interval_2",
+  "mechanics_nr": 12,
+  "mechanics_nz_per_layer": 12,
+  "thermal_load_steps": 4,
+  "source_updates": 200,
+  "replayed_updates": 20,
+  "phase_solves": 0,
+  "positive_local_assignment_steps": 12,
+  "max_displacement_difference_nm": 0.0025659296400018603,
+  "max_equivalent_plastic_strain_difference": 0.0009811564715892214,
+  "max_abs_Cu_energy_relative_difference": 3.0584890216997466e-05,
+  "final_comparison": {
+    "source_step": 400,
+    "source_time_s": 100.0,
+    "max_displacement_difference_nm": 0.002530177727815366,
+    "max_equivalent_plastic_strain_difference": 0.0009811564715892214,
+    "Cu_energy_relative_difference": -3.0584890216997466e-05
+  },
+  "checks": [
+    "identical prescribed graph and occupancy for both rules",
+    "history budgets balance",
+    "nonnegative mechanical plastic loading",
+    "yield consistency",
+    "initial state unchanged"
+  ],
+  "limitations": [
+    "Small mechanics mesh and subsampled geometry path; not the original 80x80 mechanics history",
+    "Prescribed source geometry was generated using the virgin policy; no feedback to phase is recomputed",
+    "No surface evolution difference can be inferred; mechanical displacement is not added onto the prescribed surface",
+    "Neither policy is physically validated by this test"
+  ]
+}

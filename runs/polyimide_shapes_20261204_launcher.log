@@ -1,0 +1,26 @@
+Study dataset: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/polyimide_shapes_20261204/summary.csv
+Analysis: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/polyimide_shapes_20261204/analysis.zip
+{
+  "passed": true,
+  "cases": 2,
+  "maximum_mass_drift": 2.950474384750486e-14,
+  "checks": [
+    "requested parameters propagated",
+    "fixed Cu constants",
+    "selected dielectric constants",
+    "exact piecewise-linear initial Cu volume",
+    "shaped reference graph before thermal loading",
+    "completed requested duration",
+    "finite contour",
+    "energy/dissipation and mass gates"
+  ]
+}
+Traceback (most recent call last):
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/new/build_profile_contours.py", line 101, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/new/build_profile_contours.py", line 99, in main
+    deck(cases)
+  File "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/new/build_profile_contours.py", line 86, in deck
+    from pptx import Presentation
+ImportError: cannot import name 'Presentation' from 'pptx' (unknown location)

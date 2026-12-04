@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "energy_gradient_directional_error": 5.266315383778419e-09,
+  "energy_dissipation_identity_defect": 0.0,
+  "stationary_cap_max_speed_nm_per_s": 1.9384084724751907e-12,
+  "radial_mode_relative_amplitude_error": 4.943943952229191e-06,
+  "maximum_100_vs_200_cell_profile_rms_nm": 0.0013640359579723473,
+  "tighter_integrator_max_difference_nm": 1.254313701792853e-06,
+  "coarse_conservation": {
+    "maximum_mean_height_mass_error_nm": 4.482913595893478e-15,
+    "maximum_saved_energy_increment": -0.08613083728118909,
+    "nfev": 1053,
+    "njev": 2
+  },
+  "fine_conservation": {
+    "maximum_mean_height_mass_error_nm": 1.4445694773712602e-13,
+    "maximum_saved_energy_increment": -0.08610729065435407,
+    "nfev": 1136,
+    "njev": 2
+  },
+  "scope": "Independent capillary graph model verification. No experimental validation or coupled FEA convergence claim."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "cases": [
+    {
+      "case": "T200",
+      "status": "completed"
+    },
+    {
+      "case": "T250",
+      "status": "completed"
+    },
+    {
+      "case": "T300",
+      "status": "completed"
+    }
+  ]
+}

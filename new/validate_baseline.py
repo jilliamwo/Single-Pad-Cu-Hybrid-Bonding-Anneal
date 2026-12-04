@@ -13,7 +13,8 @@ def create_baseline_mesh(g, nr=40, nz=40):
         raise ValueError('nr must be even and >=4; nz must be >=4')
     # Coordinate mapping preserves mesh rows at all material interfaces.
     gap_cells = 2 if g.recess_nm > 0 else 0
-    total_z = 2*nz + gap_cells
+    headroom_cells = 4 if g.headroom_nm>0 else 0
+    total_z = 2*nz + gap_cells + headroom_cells
     mesh = create_rectangle(MPI.COMM_WORLD, [[0., 0.], [1., 1.]],
                             [nr, total_z], CellType.triangle)
     x = mesh.geometry.x
@@ -22,8 +23,11 @@ def create_baseline_mesh(g, nr=40, nz=40):
     knots = [0., nz/total_z, 2*nz/total_z]
     heights = [0., g.base_thickness_nm/g.L0_nm, g.cu_top]
     if gap_cells:
-        knots.append(1.)
+        knots.append((2*nz+gap_cells)/total_z)
         heights.append(g.top)
+    if headroom_cells:
+        knots.append(1.)
+        heights.append(g.mesh_top)
     x[:,1] = np.interp(x[:,1], knots, heights)
     return mesh
 

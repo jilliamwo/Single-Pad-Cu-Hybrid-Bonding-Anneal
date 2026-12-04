@@ -1,0 +1,4 @@
+{
+  "status": "failed",
+  "error": "Entire smoothing band must stay inside the Cu-column vertical domain"
+}

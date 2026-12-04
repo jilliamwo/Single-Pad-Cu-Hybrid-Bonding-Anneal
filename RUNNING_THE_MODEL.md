@@ -1,4 +1,126 @@
+For the 12-case full-anneal temperature/material/shape/recess study, see [FULL_ANNEAL_SWEEP.md](FULL_ANNEAL_SWEEP.md). The current background study is `runs/full_anneal_ofat_20261124`; do not start a duplicate unless desired.
+
 # Running the model
+
+## Full-duration free-pad scenario
+
+Completed local results (no rerun needed to view):
+
+- `runs/full_anneal_review_20261123/anneal_evolution.png`: center history,
+  profiles, ridge migration and energy checks.
+- `runs/coupled_7000s_dt5_20261123/evolution.html`: standalone browser playback
+  with phase contours and phase-field animation.
+- `runs/coupled_7000s_dt5_20261123/analysis.zip`: shareable numerical outputs.
+- `runs/nonlinear_reference_7000s_20261123/nonlinear_evolution.png`: independent
+  nonlinear versus small-slope capillary reference.
+
+Open the browser playback on macOS with:
+
+```
+open runs/coupled_7000s_dt5_20261123/evolution.html
+```
+
+The nonlinear reference and coupled runs explore whether the center rises again
+after its transient depression. This is an isothermal free-surface calculation,
+not a bonded-pair/contact model. The inherited Ta/TaN wall energy, 22 C stress-free
+reference, constant properties and local plastic-history approximation remain.
+
+```
+conda activate fenicsx-env
+python run_model.py coupled --duration-s 7000 --max-dt-s 5 --save-interval-s 100 --output runs/free_pad_7000s_local
+```
+
+Use a fresh directory. This command uses the existing corrected 30x66 crossed
+phase mesh; it does not refine the production mesh. The global default maximum
+time step remains 0.5 s; 5 s is an explicit provisional long-run choice. At 300 s,
+5 s versus 0.5 s steps differ by 0.0092 nm RMS/0.0174 nm maximum. At 1000 s, the
+interpolated 5 s run differs from a 2 s reference by 0.0293 nm RMS/0.0546 nm maximum,
+including output interpolation error. This does not establish full-duration time
+convergence. Do not infer sub-0.05 nm physical accuracy from these runs.
+
+`studies/free_pad_7000s.json` records the same long scenario. No restart support
+is implied: the command starts a fresh hold. Updated `evolution.html` playback
+defaults to saved phi=0.5 contours, thermal initial contours, and original-top
+reference. Older runs without contour history retain the explicitly labeled
+mechanics-graph view.
+
+The corrected 100 s mechanical-driving comparison is available in
+`runs/corrected_coupling_review_20261117/contour_coupling_effect.png`.
+For a reproducible corrected 100 s study, use `studies/symmetric_100s.json`.
+The next duration check can be run as:
+
+```
+python run_model.py coupled --duration-s 300 --save-interval-s 10 --phase-nr 30 --phase-nz 66 --surface-layers 40 --phase-diagonal crossed --energy-normalization physical_v1 --output runs/symmetric_300s_local
+```
+
+This starts a fresh 300 s hold, not a restart of the saved 100 s run. The mesh
+stays at the corrected verification resolution. Treat results as provisional
+model predictions with the inherited Ta/TaN wall energy, not validated bonding.
+
+New `coupled` runs also default to a surface-focused 30x66 grid with symmetric
+crossed triangles. This corrects the artificial center pit without changing
+material parameters or equations. `--phase-diagonal right` is for historical
+reproduction; existing study manifests pin it explicitly. Use
+`studies/symmetric_baseline.json` for the corrected short study.
+See [center transport audit](new/CENTER_TRANSPORT_AUDIT.md).
+
+```
+python run_model.py coupled --duration-s 100 --save-interval-s 5 --output runs/symmetric_100s_local
+```
+
+Use a new output directory. The already completed local verification is in
+`runs/center_fixed_coupled_100s`; no user rerun is needed to inspect those results.
+
+New `coupled` runs use corrected `physical_v1` energy normalization. Add
+`--energy-normalization legacy_half_energy` only to reproduce archived results.
+Pure-phase kinetics are unchanged; the FEA/phase energy balance is corrected.
+Details and tests: new/PHYSICAL_NORMALIZATION.md.
+
+For automated parameter studies, see [RESEARCH_STUDIES.md](RESEARCH_STUDIES.md).
+Current development gates and scope are in [RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md).
+
+## Working two-way model: run and view
+
+For the coupled Cu/SiO2 model at 250 C, use:
+
+```sh
+conda activate fenicsx-env
+RUN_DIR="runs/coupled_100s_$(date +%Y%m%d_%H%M%S)"
+python run_model.py coupled --duration-s 100 --max-dt-s .5 --save-interval-s 1 --phase-nr 30 --phase-nz 66 --surface-layers 40 --output "$RUN_DIR"
+open "$RUN_DIR/evolution.html"
+```
+
+`--duration-s` is simulated isothermal hold time. The initial 0.00025 s step
+increases after successful updates, up to `--max-dt-s`; rejected steps are
+reduced. FEA and phase exchange information at every accepted update.
+`--save-interval-s` controls visual output spacing, not coupling frequency.
+Energy and mass diagnostics are recorded every accepted update.
+
+This command uses a deliberately small mechanics mesh: 8 radial cells and 8
+cells per main layer, plus 2 recess rows and 4 empty rows above the dielectric.
+The phase mesh has 30 by 66 cells, with 40 vertical rows near the surface.
+The older default 20 by 44 mesh is retained for quick workflow checks but gives
+strongly mesh-sensitive surface profiles. The surface-focused 100 s case took
+about 99 seconds on the development machine; runtime is not guaranteed elsewhere.
+The added 50 nm of space lets Cu rise above the dielectric; it does not increase
+the dielectric height. `--headroom-nm` changes that numerical domain allowance.
+
+The browser has a time slider and Play/Pause for the mass-equivalent mechanics
+graph and saved phase field. The graph is not a displaced surface or phi=0.5
+contour. ParaView remains available through `phi.xdmf` and its H5 companion.
+
+Send `analysis.zip` for review. `status.json` and `progress.json` record whether
+the requested duration was reached. Failed/interrupted runs retain accepted
+history, failure details and an archive; they are not restart checkpoints.
+Choose a new directory when rerunning. Do not overwrite earlier results.
+
+This is a working experimental two-way model with J2 plasticity and explicit
+local spatial history. It is isothermal, with no creep, contact or bond
+formation. History does not advect with Cu; the 22 C stress-free reference and
+0.2 nm smoothing half-width remain assumptions. The small mesh is useful for
+workflow and qualitative exploration, not a converged quantitative prediction.
+The original `run_model.py run` command still runs the calibrated static path.
+
 
 ## Runtime limit for future work
 
@@ -397,3 +519,353 @@ Saved paired studies can also be reviewed without running any simulation:
 
 This rechecks equal initial arrays and writes review.json and feedback_review.png.
 It needs numpy and matplotlib; the workspace's base Anaconda Python has both.
+
+## Visualizing annealing
+
+ParaView remains the preferred full-field viewer. The pilot normally omits field
+files; add `--write-fields --save-interval-s 1` to save a snapshot every simulated
+second, independently of the solver timestep and mechanics-update interval:
+
+```sh
+python run_feedback_pilot.py --study feedback_strength --duration-s 100 --write-fields --save-interval-s 1 --output "runs/feedback_visual_100s_$(date +%Y%m%d_%H%M%S)"
+```
+
+Do not rerun a completed study solely to obtain its old surface movie: saved
+surface_history.csv already supports that. Full phase fields cannot be recovered
+from the contour CSV alone. For future field-enabled runs, each case contains:
+
+- `phi.xdmf` plus `phi.h5`: evolving scalar phase field.
+- `mechanical_energy.xdmf` plus `mechanical_energy.h5`: time-varying mapped energy
+  actually supplied to the phase solver; piecewise held between mechanics updates.
+- `static_energy.xdmf` plus its HDF5 file: initial energy only, retained for compatibility.
+
+Open the XDMF file in ParaView and keep its companion HDF5 file in the same
+folder. Use the time controls for playback. The phi=0.5 contour depicts the phase
+surface. Coordinates are dimensionless reference radius and phase height; multiply
+by500 for nanometers. The phase-height origin is shifted from mechanics z. These
+are axisymmetric cross-sections, not full 3D meshes. The energy series is the
+mapped phase-driving field, not a stress tensor or cumulative plastic work.
+Temperature is constant in this model, so a heating-ramp animation is not available.
+Full mechanical displacement/stress time-series export is not yet provided.
+
+Large XDMF/HDF5 files are not included in the lightweight analysis.zip; keep the
+original output directory if you want to revisit fields in ParaView.
+
+A lightweight contour movie can be generated from existing results without any
+FEA or phase solve (base Anaconda has matplotlib and Pillow in this workspace):
+
+```sh
+/opt/anaconda3/bin/python new/animate_surface.py runs/feedback_effect_10s_20261029_194735/interval_2 --output runs/feedback_effect_10s_20261029_194735/anneal_surface_repeat.gif
+```
+
+The output filename must be new. This shows actual sampled phi=0.5 contours,
+with exaggerated vertical scale and an initial-contour reference; it does not
+show internal stress or bond formation. Playback speed is illustrative, while
+labels show simulated time. An existing movie is `anneal_surface.gif` in that run.
+
+Each accepted feedback update now records `mechanics` diagnostics inside
+`coupling_history.json`: physical Cu volume, Cu and total stored elastic energy,
+maximum plastic strain, yield residual, Newton iterations, and mechanics solve
+time. Energy/volume include the axisymmetric 2*pi factor and physical L0^3
+scaling. Stored elastic energy excludes plastic dissipation and is not a total
+thermodynamic energy balance; it need not decrease at each mechanics update.
+
+The same records now contain `mechanics_surface` (dimensionless reference r,z).
+`latest_mechanics_surface.csv` contains the latest accepted graph in nanometers,
+using the full mechanics reference z origin. It is the mass-equivalent graph,
+not the phase contour and not a newly displacement-shifted surface. Use recorded
+update times to pair it with phase diagnostics. Frozen cases have no updated
+mechanics graph/history. Existing runs without these new fields remain usable;
+there is no need to rerun them solely to obtain the additional diagnostics.
+
+## Two-way phase timestep sensitivity
+
+After the completed 100 s feedback study, test phase timesteps at a fixed physical
+mechanics-update interval:
+
+```sh
+conda activate fenicsx-env
+python run_feedback_pilot.py --study time --duration-s 100 --output "runs/feedback_time_100s_$(date +%Y%m%d_%H%M%S)"
+```
+
+This runs two updated-mechanics cases on the existing practical meshes:
+
+| Case | Phase timestep | Mechanics interval | Phase steps | Mechanics updates |
+|---|---:|---:|---:|---:|
+| dt_base | 0.25 s | 0.5 s | 400 | 200 |
+| dt_half | 0.125 s | 0.5 s | 800 | 200 |
+
+Initial geometry and sampled energy are checked for exact equality. Actual
+mechanics-update times must match between cases. Each case saves its own
+config.json; the root config is the base preset and study.json contains both
+resolved configurations. Adaptive timestep reduction remains disabled, so a
+failed case cannot silently change the comparison. Final differences are base
+minus half timestep. Two timesteps measure sensitivity, not convergence order.
+
+Field export is optional and off by default for this check. Both cases perform
+mechanics updates, so this can take longer than the updated-versus-frozen pair.
+There is no finer mesh or longer physical duration. Send the resulting analysis.zip.
+A small workflow test is available with --smoke --study time instead.
+
+New feedback histories include a `history_budget` with occupancy-weighted
+accumulated plastic strain before redistribution, after redistribution, and after
+mechanics. Use it to distinguish history removal/dilution from subsequent loading;
+it is not a plastic dissipation or physical-history transport model.
+To audit existing saved geometry without simulation:
+
+```sh
+/opt/anaconda3/bin/python new/audit_geometry_turnover.py runs/feedback_visual_100s_20261101_202156/interval_2
+```
+
+This writes geometry_turnover.json and CSV. It measures reference-graph volume
+changes; prior per-point plastic histories cannot be reconstructed from these
+surfaces. No production rerun is needed solely for this audit.
+
+With --write-fields, new runs also export chemical_potential.xdmf and
+transport_old_phi.xdmf (each with an HDF5 companion). These contain mu_new and
+phi_old for the most recent accepted step, enabling inspection of the implemented
+flux with its lagged mobility. The t=0 chemical potential is a zero initializer,
+not a solved equilibrium. Saved intervals larger than dt omit intermediate flux
+history. These are transport diagnostics, not a plastic-history evolution law;
+see new/TRANSPORT_AND_HISTORY.md. Existing runs need not be repeated for them.
+
+## Short plastic-history assumption comparison
+
+To measure sensitivity to partial-cell history mixing, use the explicit study:
+
+```sh
+conda activate fenicsx-env
+python run_feedback_pilot.py --study history --duration-s 10 --output "runs/history_policy_10s_$(date +%Y%m%d_%H%M%S)"
+```
+
+Both cases use the existing practical mesh, fixed dt0.25 s, and mechanics updates
+at0.5 s. `history_virgin` is the existing virgin-Cu mixing assumption;
+`history_local` lets added Cu inherit the current local history where Cu already
+exists. Empty cells still start virgin. Initial geometry and energy are identical,
+and physical update times are checked. Subsequent shapes may differ because the
+mechanical energy changes. Per-case policies are recorded in study.json.
+
+This is a10 s sensitivity experiment, not physical validation or a new default.
+It does not advect history between cells. The history budget now reports the
+weighted history assigned to gained Cu separately, so creation by this assumption
+is not mistaken for plastic loading. Send the printed analysis.zip afterward.
+No mesh refinement or100 s comparison is requested at this stage.
+
+Optional inexpensive material-point check (no phase or FEA simulation):
+
+```sh
+python new/validate_attachment_point.py
+```
+
+Requires numpy. This tests an isolated prototype that keeps material attached at
+different times in separate groups, including reference offsets and plastic
+histories. Results go to new/verification_results/attachment_point.json. It does
+not enable a new attachment law in run_model.py or run_feedback_pilot.py.
+
+Optional isolated equilibrium check (numpy/scipy, no annealing run):
+
+```sh
+python new/validate_attachment_equilibrium.py
+```
+
+It solves a homogeneous axial force balance with zero lateral strain, testing
+separate old/new Cu states, thermal response, plastic loading and rollback.
+It does not enable the attachment prototype in the FEniCS or phase solvers.
+
+## Small spatial attachment-cohort demo
+
+This optional prototype compares original-reference growth with stress-free
+attachment while retaining separate Cu reference/plastic histories. It runs
+only 0.1 s on small meshes (mechanics 8 by 8 per main layer, phase 20 by 44).
+It is a workflow demonstration, not a converged anneal or a new calibrated law.
+The existing model command and defaults are unchanged.
+
+```sh
+conda activate fenicsx-env
+python run_attachment_demo.py --output "runs/attachment_demo_$(date +%Y%m%d_%H%M%S)"
+```
+
+The command runs both cases, records configuration/source snapshots and
+comparison.json, and prints the analysis.zip path. Share that archive for
+analysis. It refuses a nonempty output directory. There is deliberately no
+long-duration or fine-mesh option; the prototype retains separate cohorts and
+stops at eight rather than silently averaging their histories.
+
+Open each case's `phi.xdmf` and `mechanical_energy.xdmf` in ParaView to play the
+four-step evolution. `final_mechanics.xdmf` includes final displacement (m), Cu
+energy density (J/m3), and separate cohort fractions. Mesh coordinates use
+500 nm normalization; phase z is measured relative to the Cu bottom. Keep each
+XDMF file with its companion H5 file. The analysis archive contains diagnostics
+and source, not the larger ParaView files.
+
+Verification, if desired:
+
+```sh
+python new/validate_cohort_mechanics.py
+```
+
+Already completed and reviewed: `runs/attachment_cohort_verified_20261104`.
+No new user simulation is required for this milestone. Birth/removal physics,
+long-run scalability and quantitative convergence remain open.
+
+Cohort runs now include `stored_energy_budget` in each coupling-history record.
+It distinguishes energy added/removed during geometry transfer from the change
+while re-equilibrating. This is stored elastic energy, not plastic dissipation
+or a total thermodynamic balance. The small mechanics-only audit is available as:
+
+```sh
+python new/validate_cohort_energy.py
+```
+
+It has already passed; no user run is required.
+
+To reproduce the bounded mechanics-only residual-void sensitivity audit:
+
+```sh
+python new/audit_attachment_void.py
+```
+
+This compares both attachment assumptions over a prescribed geometry cycle at
+three void stiffnesses on two small meshes. It writes
+`new/verification_results/attachment_void_sensitivity.json`. It does not run a
+long anneal or establish the physical validity of either attachment rule.
+
+The birth-reference sensitivity audit is also available:
+
+```sh
+python new/audit_attachment_extension.py
+```
+
+It compares the local empty-region strain with a nearest-existing-Cu strain
+reference in a small mechanics-only geometry cycle. This alternative is not
+locally stress-free and is not a validated material-transport rule. Results go
+to `new/verification_results/attachment_extension.json`; model defaults remain
+unchanged.
+
+New cohort coupling records also contain `plastic_increment_budget`: endpoint
+plastic work, a quadratic hardening-energy increment, yield-resistance work,
+and the numerical endpoint-integration excess. These are diagnostics under an
+explicit hardening-energy convention, not a predicted heat source. The existing
+`python new/validate_cohort_energy.py` command checks the partition for all three
+experimental birth references on a small mesh.
+
+## Energy-derived two-way benchmark
+
+The new optional driver uses the derivative of FEA energy, rather than sampled
+Cu energy density, to drive the phase field. It runs a small, fixed-history
+benchmark through 0.001 s; it is not the full plastic-transport anneal model.
+It uses a slightly perturbed starting surface so the geometry derivative is
+defined. The ordinary model command/defaults are unchanged.
+
+```sh
+conda activate fenicsx-env
+python run_variational_demo.py --output "runs/variational_$(date +%Y%m%d_%H%M%S)"
+```
+
+The command saves energy_history.csv, summary.json, source/configuration,
+analysis.zip and ParaView phi/chemical-potential fields. It refuses nonempty
+output directories. Geometry, energy or mass violations reject the trial and
+reduce the timestep, with strict limits; it will not silently invent birth
+history or grow into unsupported cells.
+
+To plot a saved run (numpy/matplotlib required; no FEA rerun):
+
+```sh
+python new/review_variational_demo.py runs/YOUR_RUN_DIRECTORY
+```
+
+Open `variational_overview.png`, or open `phi.xdmf` and
+`mechanical_chemical_potential.xdmf` in ParaView with their H5 companions.
+The analysis archive contains numerical diagnostics/source, not the larger
+field files. To include a subsequently generated ANALYSIS.md in the archive:
+
+```sh
+python run_model.py package runs/YOUR_RUN_DIRECTORY
+```
+
+Already run and reviewed: `runs/variational_verified_20261111`. No user run
+is necessary. Full-chain derivative and retry verification commands:
+
+```sh
+python new/validate_geometry_energy_gradient.py
+python new/validate_variational_transfer.py
+python new/validate_variational_retry.py
+```
+
+Limits and next gates are documented in `new/VARIATIONAL_COUPLING.md`.
+
+
+## Small energy-derived plastic coupling benchmark
+
+```sh
+conda activate fenicsx-env
+python run_variational_demo.py --regularized --plastic --output "runs/variational_plastic_$(date +%Y%m%d_%H%M%S)"
+```
+
+Runs four updates through 0.001 s on small verification meshes (seconds on the
+tested machine). Choose a new output directory. `--half-width-nm 0.2` controls
+conservative occupancy smoothing; this is not a calibrated physical length.
+The optional driver evolves J2 plasticity and checks stored energy plus plastic
+dissipation on acceptance. It does not change the default calibrated model.
+Spatial plastic history is retained on removal/regrowth, not advected with Cu.
+
+To plot a saved run using a Python environment with NumPy and Matplotlib:
+
+```sh
+python new/review_variational_demo.py runs/YOUR_RUN_DIRECTORY
+```
+
+Open `variational_overview.png`; ParaView can open `phi.xdmf` and
+`mechanical_chemical_potential.xdmf` with their adjacent H5 files. Share
+`analysis.zip` for numerical review. No additional run is needed now: the
+verified results are in `runs/regularized_plastic_verified_20261111`.
+
+
+## Compare what mechanical feedback changes
+
+The coupled command now accepts `--driving-mode`:
+
+- `two-way` (default): update the mechanical phase driving force after each
+  accepted plastic FEA solve.
+- `frozen`: hold the initial variational mechanical force fixed throughout
+  phase evolution.
+- `none`: omit mechanical forcing from the phase equation.
+
+All three use the same thermally initialized geometry and still evolve passive
+FEA/plastic histories for diagnostics. Thus `none` isolates mechanical phase
+forcing; it does not remove initial thermal deformation. `frozen` is a fixed
+variational force control, not the older ANSYS sampled-energy prescription.
+
+For a new fixed-force comparison, for example:
+
+```sh
+python run_model.py coupled --duration-s 100 --max-dt-s .5 --save-interval-s 1 --driving-mode frozen --output "runs/frozen_100s_$(date +%Y%m%d_%H%M%S)"
+```
+
+Use a matching two-way run and substitute `none` for a phase-only driving
+control. Keep other settings identical. Each produces its own browser playback.
+`new/review_coupling_effect.py` takes the three run directories and `--output`
+to create a comparison plot/report (requires NumPy and Matplotlib).
+
+Energy acceptance follows the model actually being driven: stored energy plus
+plastic dissipation for two-way; phase potential plus the fixed initial linear
+mechanical potential for frozen; phase potential alone for none. The controls'
+passive FEA energies are diagnostic and need not decrease. These comparisons
+measure sensitivity to feedback, not physical calibration.
+
+
+## Phase mesh controls without enlarging mechanics
+
+The coupled runner accepts `--phase-nr` and `--phase-nz` (defaults 20 and 44).
+`--surface-layers N` places N existing vertical rows in phase z=450–550 nm,
+with the remaining rows spanning 0–450 nm. Zero retains the uniform layout.
+The mechanics mesh is unaffected. For example, `--phase-nr 30 --phase-nz 66
+--surface-layers 40` gives 8.33 nm radial spacing and 2.5 nm vertical spacing
+near the surface, with 3,960 phase triangles rather than a globally fine mesh.
+This layout is a sensitivity option, not a claim of spatial convergence.
+
+Compare completed cases with `new/review_phase_mesh.py RUN1 RUN2 ... --output
+NEW_REVIEW_DIRECTORY` in an environment with NumPy and Matplotlib. It permits
+only phase mesh changes, compares at the same final time, and reports the
+mass-equivalent graph difference. Initial diffuse-field discretization also
+changes; the analytic initialization and nominal reference geometry are fixed.

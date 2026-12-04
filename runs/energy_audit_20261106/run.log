@@ -1,0 +1,43 @@
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+Energy audit: frozen_dt_base
+t = 0 s | mass drift = 0.000e+00 | center relative to dielectric edge = -3.10043 nm
+t = 0.025 s | mass drift = -1.559e-15 | center relative to dielectric edge = -3.8514 nm
+t = 0.05 s | mass drift = -3.341e-16 | center relative to dielectric edge = -4.13252 nm
+Energy audit: frozen_dt_half
+t = 0 s | mass drift = 0.000e+00 | center relative to dielectric edge = -3.10043 nm
+t = 0.0125 s | mass drift = -1.114e-15 | center relative to dielectric edge = -3.64786 nm
+t = 0.025 s | mass drift = 5.568e-16 | center relative to dielectric edge = -3.91173 nm
+t = 0.0375 s | mass drift = -2.673e-15 | center relative to dielectric edge = -4.06749 nm
+t = 0.05 s | mass drift = -1.670e-15 | center relative to dielectric edge = -4.17234 nm
+Energy audit: stress_free_at_attachment_dt_base
+t = 0 s | mass drift = 0.000e+00 | center relative to dielectric edge = -3.10043 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.025 s | mass drift = -2.116e-15 | center relative to dielectric edge = -3.8514 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.05 s | mass drift = 6.681e-16 | center relative to dielectric edge = -4.13252 nm
+Energy audit: stress_free_at_attachment_dt_half
+t = 0 s | mass drift = 0.000e+00 | center relative to dielectric edge = -3.10043 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.0125 s | mass drift = -1.670e-15 | center relative to dielectric edge = -3.64786 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.025 s | mass drift = -1.114e-16 | center relative to dielectric edge = -3.91173 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.0375 s | mass drift = -2.450e-15 | center relative to dielectric edge = -4.06749 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.05 s | mass drift = -1.782e-15 | center relative to dielectric edge = -4.17234 nm
+Energy audit: nearest_cu_strain_dt_base
+t = 0 s | mass drift = 0.000e+00 | center relative to dielectric edge = -3.10043 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.025 s | mass drift = -2.116e-15 | center relative to dielectric edge = -3.8514 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.05 s | mass drift = 2.227e-16 | center relative to dielectric edge = -4.13252 nm
+Energy audit: nearest_cu_strain_dt_half
+t = 0 s | mass drift = 0.000e+00 | center relative to dielectric edge = -3.10043 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.0125 s | mass drift = -1.670e-15 | center relative to dielectric edge = -3.64786 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.025 s | mass drift = -2.004e-15 | center relative to dielectric edge = -3.91173 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.0375 s | mass drift = -3.118e-15 | center relative to dielectric edge = -4.06749 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.05 s | mass drift = -3.341e-16 | center relative to dielectric edge = -4.17234 nm

@@ -23,9 +23,12 @@ class StaticMechanics:
     sample_energy: object
     metadata: dict
     native_result: object = None
+    reference_height_dimless: float = .993
+    reference_profile: object = None
 
     def surface_height(self,r):
-        return .993+np.interp(r,self.radii,self.uz)
+        reference=self.reference_height_dimless if self.reference_profile is None else np.interp(r,*self.reference_profile)
+        return reference+np.interp(r,self.radii,self.uz)
 
     @property
     def dielectric_edge_height(self):
@@ -38,15 +41,17 @@ def deduplicate_profile(r,values):
     return unique,np.bincount(inverse,weights=values)/np.bincount(inverse)
 
 
-def evaluate_native_energy(field,phase_points):
+def evaluate_native_energy(field,phase_points,geometry=None):
     """Evaluate DG0 on Cu interior; never sample a dielectric-side interface cell."""
+    g=geometry or ReferenceGeometry()
+    radius=g.pad_radius_nm/g.L0_nm;base=g.base_thickness_nm/g.L0_nm;top=g.cu_top-base
     result=np.zeros(len(phase_points))
-    inside=(phase_points[:,0]>=0)&(phase_points[:,0]<=.5)&(phase_points[:,1]>=0)&(phase_points[:,1]<=.993)
+    inside=(phase_points[:,0]>=0)&(phase_points[:,0]<=radius)&(phase_points[:,1]>=0)&(phase_points[:,1]<=top)
     if not np.any(inside):return result
     points=np.zeros((int(inside.sum()),3));points[:,:2]=phase_points[inside,:2]
     # Translation plus one-sided boundary evaluation; no extrapolation into void.
-    points[:,0]=np.clip(points[:,0],1e-10,.5-1e-10)
-    points[:,1]=np.clip(points[:,1]+1.,1.+1e-10,1.993-1e-10)
+    points[:,0]=np.clip(points[:,0],1e-10,radius-1e-10)
+    points[:,1]=np.clip(points[:,1]+base,base+1e-10,g.cu_top-1e-10)
     mesh=field.function_space.mesh
     tree=dg.bb_tree(mesh,mesh.topology.dim)
     collisions=dg.compute_colliding_cells(mesh,dg.compute_collisions_points(tree,points),points)
@@ -56,20 +61,39 @@ def evaluate_native_energy(field,phase_points):
     return result
 
 
-def build_static_mechanics(config):
+def build_static_mechanics(config,*,geometry=None,profile_half_width_nm=.2):
     if MPI.COMM_WORLD.size!=1:
         raise ValueError('The model coupling and surface diagnostics currently require one MPI rank')
+    g=geometry or ReferenceGeometry(recess_nm=getattr(config,'recess_nm',3.5))
+    if config.mechanics_source=='ansys' and g.recess_nm!=3.5:raise ValueError('Archived ANSYS input requires 3.5 nm recess')
     if config.mechanics_source=='none':
         return StaticMechanics(np.array([0.,.5]),np.zeros(2),np.array([.5,1.]),np.zeros(2),
-            lambda x:np.zeros(len(x)),{'source':'none','dielectric_reference':'undeformed'})
+            lambda x:np.zeros(len(x)),{'source':'none','dielectric_reference':'undeformed'},reference_height_dimless=(g.pad_height_nm-g.recess_nm)/g.L0_nm)
     if config.mechanics_source=='native':
         from plasticity import BilinearPlasticity
-        g=ReferenceGeometry();mesh=create_baseline_mesh(g,config.mechanics_nr,config.mechanics_nz)
+        mesh=create_baseline_mesh(g,config.mechanics_nr,config.mechanics_nz)
         cu=replace(cu_at_250C(),T_ref_K=config.reference_C+273.15)
-        dielectric=replace(sio2_dielectric(),T_ref_K=config.reference_C+273.15)
-        result=solve(None,mesh,cu,config.temperature_C+273.15,g.L0_m,.5,.993,geometry=g,
+        from dielectric_materials import material as dielectric_material
+        dielectric=dielectric_material(config.dielectric,config.reference_C)
+        occupancy=None
+        if config.center_offset_nm:
+            from initial_profile import height
+            from smooth_occupancy import smooth_occupancy
+            profile_r=np.linspace(0,g.pad_radius_nm/g.L0_nm,41)
+            profile_z=height(g,profile_r,config.center_offset_nm)
+            occupancy,_=smooth_occupancy(mesh,g,profile_r,profile_z,profile_half_width_nm)
+        result=solve(None,mesh,cu,config.temperature_C+273.15,g.L0_m,g.pad_radius_nm/g.L0_nm,(g.pad_height_nm-g.recess_nm)/g.L0_nm,geometry=g,
                      material_dielectric=dielectric,plasticity_cu=BilinearPlasticity() if config.plasticity else None,
-                     load_steps=config.thermal_steps)
+                     load_steps=config.thermal_steps,cu_occupancy=occupancy,fractional_occupancy=occupancy is not None)
+        if occupancy is not None:
+            from initial_profile import sample_displacement
+            displacement=sample_displacement(result,profile_r,profile_z)
+            result.UY_r_dimless=profile_r;result.UY_dimless=displacement[:,1]
+            result.cu_surface_m=(np.column_stack((profile_r,profile_z))+displacement)*g.L0_m
+            result.stats['UY_center_nm']=float(displacement[0,1]*g.L0_nm)
+            result.stats['UY_edge_nm']=float(displacement[-1,1]*g.L0_nm)
+            result.initial_occupancy=occupancy
+
         # Recover reference radial coordinates and vertical displacements on the
         # dielectric surface directly from the normalized displacement Function.
         V=result.u_dimless_field.function_space;xyz=V.tabulate_dof_coordinates()
@@ -77,14 +101,15 @@ def build_static_mechanics(config):
         mask=np.isclose(xyz[:,1],2.,atol=1e-10,rtol=0)&(xyz[:,0]>=.5-1e-10)
         dr,du=deduplicate_profile(xyz[mask,0],values[mask,1])
         return StaticMechanics(result.UY_r_dimless,result.UY_dimless,dr,du,
-            lambda x:evaluate_native_energy(result.W_field,x),
-            {'source':'native','statistics':result.stats,'L0_nm':500.,'z_origin_offset_nm':500.,
+            lambda x:evaluate_native_energy(result.W_field,x,g),
+            {'source':'native','recess_nm':g.recess_nm,'reference_Cu_top_nm':g.cu_top*g.L0_nm,'statistics':result.stats,'L0_nm':500.,'z_origin_offset_nm':500.,
              'transfer':'one-sided DG0 point evaluation into P1; reference coordinates; zero outside reference Cu',
              'Cu_E_Pa':cu.E_Pa,'Cu_nu':cu.nu,'Cu_alpha_1_K':cu.alpha_1_K,
-             'SiO2_E_Pa':dielectric.E_Pa,'SiO2_nu':dielectric.nu,'SiO2_alpha_1_K':dielectric.alpha_1_K,
+             'dielectric':config.dielectric,'dielectric_E_Pa':dielectric.E_Pa,'dielectric_nu':dielectric.nu,'dielectric_alpha_1_K':dielectric.alpha_1_K,
+             **({'SiO2_E_Pa':dielectric.E_Pa,'SiO2_nu':dielectric.nu,'SiO2_alpha_1_K':dielectric.alpha_1_K} if config.dielectric=='SiO2' else {}),
              'reference_C':config.reference_C,'temperature_C':config.temperature_C,
              'yield_stress_Pa':172.3e6 if config.plasticity else None,
-             'tangent_modulus_Pa':517e6 if config.plasticity else None},native_result=result)
+             'tangent_modulus_Pa':517e6 if config.plasticity else None},native_result=result,reference_height_dimless=(g.pad_height_nm-g.recess_nm)/g.L0_nm,reference_profile=(profile_r,profile_z-g.base_thickness_nm/g.L0_nm) if occupancy is not None else None)
     a=load_ansys(Path(config.ansys_csv))
     # Match the existing 3 nm Cu-surface sampling tolerance and radial averaging.
     surface=(a[:,1]>=-1e-15)&(a[:,1]<=250e-9+1e-15)&(np.abs(a[:,2]-996.5e-9)<=3e-9)

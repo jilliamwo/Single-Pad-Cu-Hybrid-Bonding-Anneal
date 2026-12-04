@@ -1,0 +1,13 @@
+{
+  "description": "Resume verification",
+  "common": {
+    "duration_s": 0.001,
+    "save_interval_s": 0.001
+  },
+  "cases": [
+    {
+      "name": "baseline",
+      "parameters": {}
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source_run": "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/symmetric_300s_retry",
+  "duration_s": 7000.0,
+  "radial_cells": 200,
+  "B_nm4_per_s": 4878.751107422539,
+  "wall_cosine": -0.3829411764705883,
+  "diagnostics": {
+    "maximum_mean_height_mass_error_nm": 1.4445694773712602e-13,
+    "maximum_saved_energy_increment": -0.08610729065435407,
+    "nfev": 1136,
+    "njev": 2
+  },
+  "sampled_minimum_time_s": 540.0,
+  "minimum_center_change_nm": -1.4768894907078902,
+  "sampled_thermal_height_recovery_time_s": 1040.0,
+  "sampled_near_axis_peak_time_s": 3370.0,
+  "final_center_change_nm": 18.704096657711887,
+  "final_center_above_nominal_nm": 21.246773050797515,
+  "final_peak_radius_nm": 0.625,
+  "scope": "Nonlinear capillary reference only; same assumed diffusivity and wall energy, thermally initialized shape, no FEA feedback or opposing-pad contact. Event times have output-grid resolution, not experimental precision."
+}

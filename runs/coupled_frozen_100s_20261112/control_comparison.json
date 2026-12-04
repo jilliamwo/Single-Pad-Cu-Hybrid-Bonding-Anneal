@@ -1,0 +1,52 @@
+{
+  "completed": true,
+  "duration_s": 100.0,
+  "cases": {
+    "two-way": {
+      "path": "runs/coupled_100s_dt05_20261111",
+      "initial_phase_max_difference": 0.0,
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "same_accepted_time_grid": true,
+      "graph_rmse_vs_two_way_nm": 0.0,
+      "graph_max_difference_vs_two_way_nm": 0.0,
+      "phase_max_nodal_difference_vs_two_way": 0.0,
+      "final_graph_change_range_nm": [
+        -6.105951825815971,
+        6.073135015862021
+      ],
+      "max_mass_drift": 7.683554887924782e-15
+    },
+    "frozen": {
+      "path": "runs/coupled_frozen_100s_20261112",
+      "initial_phase_max_difference": 0.0,
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "same_accepted_time_grid": true,
+      "graph_rmse_vs_two_way_nm": 0.3806916039757194,
+      "graph_max_difference_vs_two_way_nm": 0.8296097940647087,
+      "phase_max_nodal_difference_vs_two_way": 0.056138048261359985,
+      "final_graph_change_range_nm": [
+        -6.141977352015376,
+        6.294903060250657
+      ],
+      "max_mass_drift": 7.349487284101965e-15
+    },
+    "none": {
+      "path": "runs/coupled_noforce_100s_20261112",
+      "initial_phase_max_difference": 8.664902129140728e-12,
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "same_accepted_time_grid": true,
+      "graph_rmse_vs_two_way_nm": 0.28271766740767285,
+      "graph_max_difference_vs_two_way_nm": 0.6121356115421577,
+      "phase_max_nodal_difference_vs_two_way": 0.04101077380438101,
+      "final_graph_change_range_nm": [
+        -6.074406220817672,
+        5.897486654054629
+      ],
+      "max_mass_drift": 7.126775548219002e-15
+    }
+  },
+  "scope": "Frozen force is the initial variational derivative, not the archived ANSYS sampled-W law. Controls evolve passive diagnostic FEA but do not feed its updated force back into phase. No contact or bond formation is inferred."
+}

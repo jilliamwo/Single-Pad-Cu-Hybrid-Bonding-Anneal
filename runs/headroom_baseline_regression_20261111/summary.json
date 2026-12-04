@@ -1,0 +1,17 @@
+{
+  "solve_time_s": 3.178622875129804,
+  "W_max_J_m3": 1677349.8510065502,
+  "W_mean_J_m3": 567477.032860573,
+  "UY_center_nm": 2.1507956519980747,
+  "UY_edge_nm": 1.5358026235553575,
+  "dielectric_edge_UY_nm": 1.5372783441233149,
+  "relative_edge_height_nm": -3.5014757205675804,
+  "residual_void_E_Pa": 1000.0,
+  "Cu_volume_m3": 9.748754703170818e-20,
+  "Cu_stored_elastic_energy_J": 5.532194393040932e-14,
+  "total_stored_elastic_energy_J": 1.8267312288611584e-13,
+  "plasticity_enabled": false,
+  "history_continued": false,
+  "fractional_cu_occupancy": false,
+  "explicit_cu_occupancy": false
+}

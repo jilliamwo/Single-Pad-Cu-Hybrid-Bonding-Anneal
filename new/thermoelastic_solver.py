@@ -60,8 +60,8 @@ class MaterialParams:
     E_Pa: float
     nu: float
     alpha_1_K: float
-    k_W_mK: float
-    rho_cp_J_m3K: float
+    k_W_mK: Optional[float]
+    rho_cp_J_m3K: Optional[float]
     T_ref_K: float
     gamma_surface_J_m2: float
     gamma_liner_void_J_m2: Optional[float] = None
@@ -401,6 +401,7 @@ class ThermoelasticResult:
     dielectric_surface_m: np.ndarray
     plastic_state: object = None
     equivalent_plastic_strain_field: Optional[Function] = None
+    cohorts: object = None
 
 
 # ---------------------------------------------------------------------------
@@ -451,12 +452,15 @@ class ReferenceGeometry:
     base_thickness_nm: float = 500.0
     pad_height_nm: float = 500.0
     recess_nm: float = 3.5
+    headroom_nm: float = 0.0
 
     def __post_init__(self):
         values = (self.L0_nm, self.outer_radius_nm, self.pad_radius_nm,
                   self.base_thickness_nm, self.pad_height_nm, self.recess_nm)
         if not np.all(np.isfinite(values)) or min(values[:5]) <= 0:
             raise ValueError("Geometry lengths must be finite and positive")
+        if not np.isfinite(self.headroom_nm) or self.headroom_nm<0:
+            raise ValueError('Headroom must be finite and nonnegative')
         if not 0 <= self.recess_nm < self.pad_height_nm:
             raise ValueError("Recess must lie within the pad height")
         if self.pad_radius_nm >= self.outer_radius_nm:
@@ -473,6 +477,10 @@ class ReferenceGeometry:
     @property
     def top(self):
         return (self.base_thickness_nm + self.pad_height_nm) / self.L0_nm
+
+    @property
+    def mesh_top(self):
+        return self.top + self.headroom_nm/self.L0_nm
 
 
 @dataclass(frozen=True)
@@ -510,7 +518,7 @@ def solve_structural(mesh, tracker, material_cu, T_field,
                      *, geometry=None, material_dielectric=None,
                      boundary_conditions=None, residual_void_E_Pa=1e3,
                      plasticity_cu=None, plasticity_dielectric=None, load_steps=20, load_factors=None,
-                     initial_plastic_state=None, initial_displacement=None, cu_occupancy=None, fractional_occupancy=False):
+                     initial_plastic_state=None, initial_displacement=None, cu_occupancy=None, fractional_occupancy=False, cohorts=None):
     """Solve on the full base/annulus reference domain.
 
     Legacy pad_height_dimless denotes Cu thickness after recess. Explicit
@@ -525,6 +533,9 @@ def solve_structural(mesh, tracker, material_cu, T_field,
     intrinsic Cu plasticity and separately weighted stress/energy contributions. The caller
     must prepare plastic history consistently (see evolving_mechanics); it is not
     a material transport rule or a conservative phase-to-mechanics remap.
+    Optional cohorts retain separate reference offsets and J2 histories; supported
+    only for experimental fixed-temperature fractional continuation. The result
+    stores these in cohorts, with plastic_state=None (no averaged history).
     W_field is Cu-localized; W_full_field retains energy in every material.
     """
     if geometry is None:
@@ -557,7 +568,7 @@ def solve_structural(mesh, tracker, material_cu, T_field,
             raise NotImplementedError('Evolving occupancy currently supports elastic dielectric only')
     if phi is not None and (phi.function_space.mesh is not mesh or phi.ufl_shape):
         raise ValueError("phi must be scalar and live on the mechanics mesh")
-    for axis, expected in ((0, g.outer_radius_nm/g.L0_nm), (1, g.top)):
+    for axis, expected in ((0, g.outer_radius_nm/g.L0_nm), (1, g.mesh_top)):
         local = mesh.geometry.x[:,axis]
         lo = mesh.comm.allreduce(float(np.min(local, initial=np.inf)), op=MPI.MIN)
         hi = mesh.comm.allreduce(float(np.max(local, initial=-np.inf)), op=MPI.MAX)
@@ -575,7 +586,7 @@ def solve_structural(mesh, tracker, material_cu, T_field,
     radius = g.pad_radius_nm/g.L0_nm
     outer = g.outer_radius_nm/g.L0_nm
     # Fixed reference dielectric identity; both dielectric regions deform.
-    dielectric_mask = ufl.conditional(ufl.Or(ufl.lt(z, base), ufl.gt(r, radius)), 1., 0.)
+    dielectric_mask = ufl.conditional(ufl.Or(ufl.lt(z, base), ufl.And(ufl.gt(r, radius),ufl.le(z,g.top))), 1., 0.)
     if cu_occupancy is not None:
         h = cu_occupancy
     elif phi is None:
@@ -611,7 +622,10 @@ def solve_structural(mesh, tracker, material_cu, T_field,
             dofs = fem.locate_dofs_geometrical((V.sub(component), collapsed),
                 lambda points, axis=axis, value=value: np.isclose(points[axis], value))
             bcs.append(fem.dirichletbc(zero, dofs, V.sub(component)))
-    if (initial_plastic_state is None) != (initial_displacement is None):
+    if cohorts is not None and (not fractional_occupancy or initial_plastic_state is not None
+                                or (load_factors is None or np.asarray(load_factors).shape != (1,) or float(load_factors[0]) != 1.)):
+        raise ValueError("Cohorts require fractional occupancy, fixed temperature factor [1], and separate cohort histories")
+    if cohorts is None and (initial_plastic_state is None) != (initial_displacement is None):
         raise ValueError('Supply both initial_plastic_state and initial_displacement')
     if initial_plastic_state is not None and load_factors is None:
         raise ValueError('Continuation requires explicit absolute load_factors')
@@ -622,7 +636,12 @@ def solve_structural(mesh, tracker, material_cu, T_field,
             'void':void,'void_E':residual_void_E_Pa}
     plastic_state = None
     plastic_history = []
-    if plasticity_cu is not None or plasticity_dielectric is not None:
+    if cohorts is not None:
+        from cohort_plasticity import solve_cohorts
+        u,sigma,cohorts,plastic_history=solve_cohorts(V,eps,material_cu,dielectric,plasticity_cu,
+            bcs,measure,cu_occupancy,dielectric_mask,constituents,initial_displacement,cohorts)
+        elastic = None  # Separate elastic strains; never average them for energy.
+    elif plasticity_cu is not None or plasticity_dielectric is not None:
         if phi is not None:
             raise NotImplementedError("Plasticity currently requires a sharp fixed reference material map")
         if load_factors is None:
@@ -695,18 +714,23 @@ def solve_structural(mesh, tracker, material_cu, T_field,
              "relative_edge_height_nm": float((cu_surface[-1,1]+cu_surface[-1,3]
                 -dielectric_surface[0,1]-dielectric_surface[0,3])*g.L0_nm),
              "residual_void_E_Pa": residual_void_E_Pa}
-    stats["plasticity_enabled"] = plastic_state is not None
-    stats["history_continued"] = initial_plastic_state is not None
+    # Physical axisymmetric volume/energy: normalized coordinates require L0^3.
+    physical_volume_factor=2*np.pi*g.L0_m**3
+    stats['Cu_volume_m3']=float(cu_volume*physical_volume_factor)
+    stats['Cu_stored_elastic_energy_J']=float(integrate(cu_energy)*physical_volume_factor)
+    stats['total_stored_elastic_energy_J']=float(integrate(energy)*physical_volume_factor)
+    stats["plasticity_enabled"] = plastic_state is not None or cohorts is not None
+    stats["history_continued"] = initial_plastic_state is not None or cohorts is not None
     stats["fractional_cu_occupancy"] = fractional_occupancy
     stats["explicit_cu_occupancy"] = cu_occupancy is not None
-    if plastic_state is not None:
+    if plastic_state is not None or cohorts is not None:
         stats["plastic_load_history"] = plastic_history
         stats["max_equivalent_plastic_strain"] = plastic_history[-1]["max_equivalent_plastic_strain"]
     p_field = project(plastic_state.equivalent_strain, "equivalent_plastic_strain") if plastic_state is not None else None
     return ThermoelasticResult(W, cu_surface[:,3], cu_surface[:,0], physical,
                               stresses, stats, W_full, W_legacy, u,
                               (cu_surface[:,:2]+cu_surface[:,2:])*g.L0_m,
-                              (dielectric_surface[:,:2]+dielectric_surface[:,2:])*g.L0_m, plastic_state, p_field)
+                              (dielectric_surface[:,:2]+dielectric_surface[:,2:])*g.L0_m, plastic_state, p_field, cohorts)
 
 
 def solve(phi, mesh, material_cu, T_anneal_K, L0_m, pad_radius_dimless,
@@ -714,7 +738,7 @@ def solve(phi, mesh, material_cu, T_anneal_K, L0_m, pad_radius_dimless,
           surface_z_dimless=None, steady_state_thermal=True, *, geometry=None,
           material_dielectric=None, boundary_conditions=None, residual_void_E_Pa=1e3,
                      plasticity_cu=None, plasticity_dielectric=None, load_steps=20, load_factors=None,
-                     initial_plastic_state=None, initial_displacement=None, cu_occupancy=None, fractional_occupancy=False):
+                     initial_plastic_state=None, initial_displacement=None, cu_occupancy=None, fractional_occupancy=False, cohorts=None):
     """Uniform-temperature mechanics; optional incremental J2 thermal path.
 
     By default plastic paths start from virgin material. To continue, supply
@@ -736,7 +760,7 @@ def solve(phi, mesh, material_cu, T_anneal_K, L0_m, pad_radius_dimless,
         plasticity_cu=plasticity_cu, plasticity_dielectric=plasticity_dielectric,
         load_steps=load_steps, load_factors=load_factors,
         initial_plastic_state=initial_plastic_state, initial_displacement=initial_displacement,
-        cu_occupancy=cu_occupancy, fractional_occupancy=fractional_occupancy)
+        cu_occupancy=cu_occupancy, fractional_occupancy=fractional_occupancy, cohorts=cohorts)
 
 
 if __name__ == "__main__":

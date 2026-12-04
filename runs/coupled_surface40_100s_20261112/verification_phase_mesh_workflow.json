@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "run": "runs/coupled_phase30_100s_20261112",
+      "completed_100s": true,
+      "energy_dissipation_acceptance": true,
+      "mass_conserved": true,
+      "phase_triangles": 3960
+    },
+    {
+      "run": "runs/coupled_surface30_100s_20261112",
+      "completed_100s": true,
+      "energy_dissipation_acceptance": true,
+      "mass_conserved": true,
+      "phase_triangles": 3960
+    },
+    {
+      "run": "runs/coupled_surface40_100s_20261112",
+      "completed_100s": true,
+      "energy_dissipation_acceptance": true,
+      "mass_conserved": true,
+      "phase_triangles": 5280
+    }
+  ],
+  "scope": "End-to-end mesh/layout verification and balances; not physical validation or full spatial convergence."
+}

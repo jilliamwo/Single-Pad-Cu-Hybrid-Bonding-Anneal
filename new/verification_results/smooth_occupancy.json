@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "half_width": 0.02,
+      "finite_difference_errors": [
+        3.933196501894093e-06,
+        3.9332825952959234e-08,
+        3.9619425622194893e-10
+      ]
+    },
+    {
+      "half_width": 0.05,
+      "finite_difference_errors": [
+        3.8345983669960115e-06,
+        3.834594346913134e-08,
+        3.874182563298745e-10
+      ]
+    },
+    {
+      "half_width": 0.1,
+      "finite_difference_errors": [
+        3.644346598621895e-06,
+        3.6444177356487195e-08,
+        3.652597217740361e-10
+      ]
+    }
+  ],
+  "checks": [
+    "exact graph mass at and across cell edge",
+    "smooth derivative verified by decreasing perturbations",
+    "derivative preserves graph-volume variation",
+    "boundary band truncation rejected"
+  ]
+}

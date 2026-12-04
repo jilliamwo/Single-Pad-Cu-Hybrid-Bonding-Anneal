@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "headroom_nm": 50.0,
+  "initialization_plastic_dissipation_J": 1.720647116792168e-18,
+  "directional_derivative_J": -2.293024309208569e-14,
+  "finite_differences": [
+    {
+      "step": 0.0001,
+      "relative_error": 0.00403300817556593
+    },
+    {
+      "step": 1e-05,
+      "relative_error": 4.059995469262054e-05
+    },
+    {
+      "step": 1e-06,
+      "relative_error": 4.00276840398833e-07
+    }
+  ],
+  "original_yield_audit": {
+    "max_original_yield_excess_Pa": 7.715425454080105e-08,
+    "active_cohort_quadrature_points": 432,
+    "cohort_quadrature_points_above_yield_plus_1Pa": 0,
+    "interpretation": "State checked independently against original Cu J2 law; point counts are not volume fractions."
+  },
+  "checks": [
+    "full incremental potential derivative including hardening and dissipation",
+    "original J2 yield surface respected",
+    "positive plastic loading exercised",
+    "uncommitted trials do not modify history",
+    "post-acceptance tangent preserves trial accounting",
+    "stale commit rejected",
+    "same-state continuation produces negligible new dissipation"
+  ],
+  "scope": "C1 geometry with explicit local spatial-memory transport assumption, quadratic hardening and Y*Delta_p rate-independent dissipation."
+}

@@ -1,0 +1,74 @@
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+ld: warning: duplicate -rpath '/opt/anaconda3/envs/fenicsx-env/lib' ignored
+Energy normalization: physical_v1; planar surface energy 1.7 J/m²
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00025 s | total benchmark energy=1.045853939e-12 J | mass drift=-1.441e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.000625 s | total benchmark energy=1.045831248e-12 J | mass drift=-1.552e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0011875 s | total benchmark energy=1.045804100e-12 J | mass drift=5.544e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00203125 s | total benchmark energy=1.045772546e-12 J | mass drift=-4.657e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00329688 s | total benchmark energy=1.045737645e-12 J | mass drift=-3.105e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00519531 s | total benchmark energy=1.045700701e-12 J | mass drift=-8.649e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00804297 s | total benchmark energy=1.045662578e-12 J | mass drift=4.657e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0123145 s | total benchmark energy=1.045623566e-12 J | mass drift=-8.427e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0187217 s | total benchmark energy=1.045583511e-12 J | mass drift=4.879e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0283325 s | total benchmark energy=1.045542061e-12 J | mass drift=1.552e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0427488 s | total benchmark energy=1.045498832e-12 J | mass drift=-4.879e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0643732 s | total benchmark energy=1.045453451e-12 J | mass drift=-3.326e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0968098 s | total benchmark energy=1.045405686e-12 J | mass drift=5.101e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.145465 s | total benchmark energy=1.045355564e-12 J | mass drift=-9.314e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.218447 s | total benchmark energy=1.045303394e-12 J | mass drift=-7.097e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.318447 s | total benchmark energy=1.045253432e-12 J | mass drift=-7.097e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.418447 s | total benchmark energy=1.045216174e-12 J | mass drift=-6.431e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.518447 s | total benchmark energy=1.045186257e-12 J | mass drift=-4.435e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.618447 s | total benchmark energy=1.045161057e-12 J | mass drift=-2.883e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.718447 s | total benchmark energy=1.045139114e-12 J | mass drift=-8.427e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.818447 s | total benchmark energy=1.045119538e-12 J | mass drift=-1.109e-14
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.918447 s | total benchmark energy=1.045101754e-12 J | mass drift=-3.326e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=1 s | total benchmark energy=1.045088288e-12 J | mass drift=-1.441e-14
+Variational benchmark complete: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/extension_checks_20261124/cases/Diamond
+Analysis archive: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/extension_checks_20261124/cases/Diamond/analysis.zip
+Analysis: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/extension_checks_20261124/cases/Diamond/analysis.zip
+Playback: /Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/extension_checks_20261124/cases/Diamond/evolution.html

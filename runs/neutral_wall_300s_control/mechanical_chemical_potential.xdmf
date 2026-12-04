@@ -1,0 +1,233 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="mesh" GridType="Uniform">
+      <Topology TopologyType="Triangle" NumberOfElements="7920" NodesPerElement="3">
+        <DataItem Dimensions="7920 3" NumberType="Int" Format="HDF">mechanical_chemical_potential.h5:/Mesh/mesh/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XY">
+        <DataItem Dimensions="4057 2" Format="HDF">mechanical_chemical_potential.h5:/Mesh/mesh/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="mechanical_chemical_potential_normalized" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/0</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="10.10791891002655" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/10_10791891002655</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="20.107918910026548" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/20_107918910026548</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="30.107918910026548" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/30_107918910026548</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="40.107918910026548" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/40_107918910026548</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="50.107918910026548" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/50_107918910026548</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="60.107918910026548" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/60_107918910026548</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="70.107918910026541" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/70_107918910026541</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="80.107918910026541" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/80_107918910026541</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="90.107918910026541" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/90_107918910026541</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="100.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/100_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="110.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/110_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="120.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/120_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="130.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/130_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="140.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/140_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="150.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/150_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="160.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/160_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="170.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/170_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="180.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/180_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="190.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/190_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="200.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/200_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="210.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/210_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="220.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/220_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="230.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/230_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="240.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/240_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="250.10791891002654" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/250_10791891002654</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="260.10791891002657" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/260_10791891002657</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="270.10791891002657" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/270_10791891002657</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="280.10791891002657" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/280_10791891002657</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="290.10791891002657" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/290_10791891002657</DataItem>
+        </Attribute>
+      </Grid>
+      <Grid Name="mechanical_chemical_potential_normalized" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="300" />
+        <Attribute Name="mechanical_chemical_potential_normalized" AttributeType="Scalar" Center="Node">
+          <DataItem Dimensions="4057 1" Format="HDF">mechanical_chemical_potential.h5:/Function/mechanical_chemical_potential_normalized/300</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>

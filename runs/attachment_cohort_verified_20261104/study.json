@@ -1,0 +1,20 @@
+{
+  "experimental": true,
+  "duration_s": 0.1,
+  "purpose": "spatial attachment-state workflow comparison, not a converged anneal prediction",
+  "attachment_references": [
+    "original",
+    "stress_free_at_attachment"
+  ],
+  "removal": "proportional local cohort loss",
+  "max_cohorts": 8,
+  "initial_reference_C": 22.0,
+  "ANSYS_reference_verified": false,
+  "limitations": [
+    "no history advection",
+    "frozen initial column coordinates",
+    "stress-free birth uses previous displacement including residual void",
+    "stored elastic energy only; no diffusion/plastic-dissipation thermodynamic closure",
+    "coarse mesh deliberately chosen for workflow verification"
+  ]
+}

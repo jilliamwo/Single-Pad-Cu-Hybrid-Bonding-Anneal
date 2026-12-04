@@ -1,0 +1,10 @@
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00025 s | total benchmark energy=5.983153893e-13 J | mass drift=-3.007e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.0005 s | total benchmark energy=5.983108529e-13 J | mass drift=-2.227e-16
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.00075 s | total benchmark energy=5.983063657e-13 J | mass drift=1.448e-15
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t=0.001 s | total benchmark energy=5.983019252e-13 J | mass drift=4.120e-15

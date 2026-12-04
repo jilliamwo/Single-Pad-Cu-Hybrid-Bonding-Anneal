@@ -1,0 +1,15 @@
+{
+  "completed": true,
+  "accepted_steps": 4,
+  "rejected_steps": 0,
+  "elapsed_s": 3.402899167034775,
+  "initial_total_benchmark_energy_J": 6.004573045878367e-13,
+  "final_total_benchmark_energy_J": 6.004430222314736e-13,
+  "relative_mass_drift": 5.888781747181097e-15,
+  "scope": "Frozen intrinsic histories, retained cohort ratios, differentiable graph neighborhood; no birth, plastic evolution or transported history during phase steps.",
+  "force": "Derivative of total equilibrated FEA elastic energy, pulled through graph Jacobian and transpose column projection; consistent mass-matrix representation.",
+  "acceptance": "Energy-decreasing staggered updates checked against recomputed total benchmark energy; not an unconditional stability theorem.",
+  "initial_geometry": "Manufactured surface 1.0 to 1.15 nm above original reference Cu top to avoid the initial graph/mesh-edge kink.",
+  "reference_C": 22.0,
+  "ANSYS_reference_verified": false
+}

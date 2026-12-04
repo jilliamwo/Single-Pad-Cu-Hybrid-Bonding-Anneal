@@ -416,3 +416,54 @@ existing 100x220 phase and80x80 mechanics meshes, with update intervals1 and2
 steps atdt0.25 s. A failure halts the study; there is no automatic timestep change
 or inference of convergence from two intervals. `--smoke` verifies the workflow
 on the small mesh. See RUNNING_THE_MODEL.md for the user command and artifacts.
+
+## Coupled timestep evidence at 100 seconds
+
+The completed time study fixes mechanics updates at 0.5 s while halving phase dt
+from 0.25 to 0.125 s. Both cases conserve mass and complete without rejected steps.
+Surface differences are 0.0005324 nm RMS and 0.0010811 nm maximum. The edge temporal
+shift is about 4.6% of the previously measured feedback edge effect; at the center
+it is 122% of the much smaller feedback effect. Those ratios do not bound the
+feedback difference's error because no matched half-dt frozen control was run.
+Two-step comparisons do not establish convergence order. No two-way spatial
+convergence claim follows from the older static mesh studies.
+
+The practical baseline remains dt0.25 s, mechanics updates0.5 s, phase100x220,
+mechanics80x80 per layer. This is an exploratory operating point, not a general
+accuracy guarantee. The center's sub-picometer feedback effect is not established
+as quantitatively reliable. Do not automatically request further refinement:
+the paired study took55.5 minutes, and geometry/history-transfer assumptions
+remain unvalidated regardless of that numerical expense. Full review is saved in
+runs/feedback_time_100s_20261102_001431/ANALYSIS.md.
+
+## Plastic-history bookkeeping and saved geometry audit
+
+The current rule transports no material history between cells. A cell losing Cu
+keeps the intrinsic plastic strain of what remains; removed Cu's history leaves
+the calculation. A growing cell mixes retained history with zero-history Cu.
+Global volume conservation therefore does not imply transport of the prior
+plastic state. This is not validated as physical recovery or annealing kinetics.
+
+Every new mechanical proposal records a `history_budget` separating three states:
+
+- Before transfer: integral(f_old*p_old dV).
+- Prepared history: integral(f_new*p_prepared dV).
+- After mechanics: integral(f_new*p_after dV).
+
+The current rule obeys prepared = before - integral(max(f_old-f_new,0)*p_old dV).
+The residual of this identity and the nonnegative subsequent mechanical-loading
+increment are checked in small tests. The scalar integral has units m^3 because
+p is dimensionless. It is not a conserved quantity, plastic work, or dissipation.
+Growth dilutes intrinsic p; solving the new equilibrium can then generate new p.
+Budgets are attached to trial objects and only enter accepted coupling history
+on commit, retaining rollback behavior.
+
+`audit_geometry_turnover.py` integrates positive and negative changes of saved
+piecewise-linear graphs exactly, including zero crossings. For the saved100 s
+run, cumulative added and removed graph volume each equal0.182323% of initial
+Cu volume; final gained/lost regions relative to the initial graph each equal
+0.147814%. Repeated changes contribute more than once, so these are not distinct
+atom counts. Graph-volume turnover is not identical to cell-occupancy turnover
+when gains and losses cancel within a cell. No old quadrature-state trajectory
+was saved, so the new history-budget split cannot be recovered from that run's
+maximum-plastic-strain statistics. No rerun is requested just to fill this gap.

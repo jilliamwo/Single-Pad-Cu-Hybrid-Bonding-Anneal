@@ -1,0 +1,25 @@
+{
+  "experimental": true,
+  "purpose": "verify energy accounting of existing staggered coupling, not a closed thermodynamic model",
+  "meshes": {
+    "mechanics_per_layer": 8,
+    "phase": [
+      20,
+      44
+    ]
+  },
+  "duration_s": 0.05,
+  "time_steps_s": [
+    0.025,
+    0.0125
+  ],
+  "cases": [
+    "frozen",
+    "stress_free_at_attachment",
+    "nearest_cu_strain"
+  ],
+  "phase_energy_units": "normalized functional, excluding 2pi; do not add to FEA joules",
+  "mechanics_energy_units": "J including physical axisymmetric volume",
+  "reference_C": 22.0,
+  "ANSYS_reference_verified": false
+}

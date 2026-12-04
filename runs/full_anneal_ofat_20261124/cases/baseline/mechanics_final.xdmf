@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="mesh" GridType="Uniform">
+      <Topology TopologyType="Triangle" NumberOfElements="352" NodesPerElement="3">
+        <DataItem Dimensions="352 3" NumberType="Int" Format="HDF">mechanics_final.h5:/Mesh/mesh/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XY">
+        <DataItem Dimensions="207 2" Format="HDF">mechanics_final.h5:/Mesh/mesh/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="displacement_m" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="displacement_m" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="displacement_m" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="207 3" Format="HDF">mechanics_final.h5:/Function/displacement_m/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="sigma_rr" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="sigma_rr" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="sigma_rr" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="352 1" Format="HDF">mechanics_final.h5:/Function/sigma_rr/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="sigma_zz" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="sigma_zz" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="sigma_zz" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="352 1" Format="HDF">mechanics_final.h5:/Function/sigma_zz/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="sigma_tt" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="sigma_tt" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="sigma_tt" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="352 1" Format="HDF">mechanics_final.h5:/Function/sigma_tt/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="sigma_rz" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="sigma_rz" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="sigma_rz" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="352 1" Format="HDF">mechanics_final.h5:/Function/sigma_rz/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="W_full_J_m3" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="W_full_J_m3" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0" />
+        <Attribute Name="W_full_J_m3" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="352 1" Format="HDF">mechanics_final.h5:/Function/W_full_J_m3/0</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>

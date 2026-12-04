@@ -1,0 +1,114 @@
+{
+  "initial_profile": {
+    "center_offset_nm": 0.0,
+    "shape": "parabolic, fixed rim; negative dished, positive protruded",
+    "initial_Cu_volume_m3": 9.748754703170818e-20
+  },
+  "dielectric": {
+    "name": "SiO2",
+    "E_Pa": 73000000000.0,
+    "nu": 0.17,
+    "alpha_1_K": 5.5e-07,
+    "source": "new/calibration_results/plasticity/sweep/results.json",
+    "scope": "Constant elastic dielectric and nominal CTE; no viscoelasticity, dielectric plasticity or temperature-dependent constitutive properties. Heat-transport properties are not supplied for non-SiO2 materials; this is an isothermal study.",
+    "copper_policy": "Fixed Cu E=129 GPa, nu=0.34, alpha=17e-6/K and existing J2 law for all cases; does not reproduce the different Cu elastic constants in legacy Polyimide exports."
+  },
+  "normalization": {
+    "version": "physical_v1",
+    "phase_energy_scale_J": 5.340707511102648e-10,
+    "nominal_surface_energy_J_m2": 1.7,
+    "planar_surface_energy_J_m2": 1.7,
+    "wall_energy_magnitude_scale": 1.0,
+    "kinetic_rate_changed": false,
+    "scope": "Planar-interface and sharp-interface kinetic normalization; not validation of diffusivity, material properties, or physical history transport."
+  },
+  "recess_nm": 3.5,
+  "reference_Cu_top_nm": 996.5,
+  "temperature_C": 250.0,
+  "reference_C": 22.0,
+  "kinetic_rate_per_s": 0.0008279515180271653,
+  "diffusivity_factor": 0.1,
+  "wall_energy_J_m2": -0.651,
+  "nominal_surface_energy_J_m2": 1.7,
+  "surface_energy_J_m2": 1.7,
+  "wall_energy_convention": "Delta gamma = gamma_wall_void - gamma_wall_Cu; negative values favor exposing the wall and produce a downward outward surface slope.",
+  "wall_equivalent_Young_angle_deg": 112.51598531244113,
+  "wall_interface": "Cu/Ta-TaN liner; liner presence confirmed by user.",
+  "liner_representation": "Effective phase wall energy only; no separate liner mechanics domain or liner diffusion pathway.",
+  "wall_parameter_provenance": "The default -0.651 J/m2 is inherited from the legacy Cu/Ta-TaN apparent-angle interpretation. Liner identity is confirmed, but this numerical value is not independently validated for the current sample; nondefault values are prescribed scenario inputs.",
+  "initial_center_uz_nm": 2.547261241430476,
+  "initial_max_uz_nm": 2.547261241430476,
+  "material_assumption": "Cu and selected dielectric E, nu, CTE, and Cu J2 yield/hardening remain constant across temperature. Dielectric is elastic; polymers have no viscoelasticity/creep. Ta/TaN wall energy is unchanged across dielectric choices.",
+  "mechanics": {
+    "source": "native",
+    "recess_nm": 3.5,
+    "reference_Cu_top_nm": 996.5,
+    "statistics": {
+      "solve_time_s": 0.4721720420056954,
+      "W_max_J_m3": 1127865.9652248335,
+      "W_mean_J_m3": 466074.74660986924,
+      "UY_center_nm": 2.547261241430476,
+      "UY_edge_nm": 1.520119566782385,
+      "dielectric_edge_UY_nm": 1.5217116060976725,
+      "relative_edge_height_nm": -3.50159203931529,
+      "residual_void_E_Pa": 1000.0,
+      "Cu_volume_m3": 9.748754703170818e-20,
+      "Cu_stored_elastic_energy_J": 4.54364837804211e-14,
+      "total_stored_elastic_energy_J": 1.561582845819362e-13,
+      "plasticity_enabled": true,
+      "history_continued": false,
+      "fractional_cu_occupancy": false,
+      "explicit_cu_occupancy": false,
+      "plastic_load_history": [
+        {
+          "load_factor": 0.25,
+          "newton_iterations": 1,
+          "snes_reason": 2,
+          "max_equivalent_plastic_strain": 0.0,
+          "max_yield_violation_Pa": 0.0
+        },
+        {
+          "load_factor": 0.5,
+          "newton_iterations": 3,
+          "snes_reason": 2,
+          "max_equivalent_plastic_strain": 0.00016722696189373342,
+          "max_yield_violation_Pa": 5.375477485358715e-08
+        },
+        {
+          "load_factor": 0.75,
+          "newton_iterations": 5,
+          "snes_reason": 2,
+          "max_equivalent_plastic_strain": 0.0014640889238566367,
+          "max_yield_violation_Pa": 8.021015673875809e-08
+        },
+        {
+          "load_factor": 1.0,
+          "newton_iterations": 5,
+          "snes_reason": 2,
+          "max_equivalent_plastic_strain": 0.0028497611996516153,
+          "max_yield_violation_Pa": 1.483422238379717e-07
+        }
+      ],
+      "max_equivalent_plastic_strain": 0.0028497611996516153
+    },
+    "L0_nm": 500.0,
+    "z_origin_offset_nm": 500.0,
+    "transfer": "one-sided DG0 point evaluation into P1; reference coordinates; zero outside reference Cu",
+    "Cu_E_Pa": 129000000000.0,
+    "Cu_nu": 0.34,
+    "Cu_alpha_1_K": 1.7e-05,
+    "dielectric": "SiO2",
+    "dielectric_E_Pa": 73000000000.0,
+    "dielectric_nu": 0.17,
+    "dielectric_alpha_1_K": 5.5e-07,
+    "SiO2_E_Pa": 73000000000.0,
+    "SiO2_nu": 0.17,
+    "SiO2_alpha_1_K": 5.5e-07,
+    "reference_C": 22.0,
+    "temperature_C": 250.0,
+    "yield_stress_Pa": 172300000.0,
+    "tangent_modulus_Pa": 517000000.0
+  },
+  "coordinates": "FEA reference z is phase z + 500 nm. Mechanical XDMF coordinates normalized by 500 nm; displacement fields in metres, stresses in Pa, energy density in J/m\u00b3.",
+  "interpretation": "Initial uz is constrained thermoelastoplastic response, not free thermal expansion. Phase contour change and mass-equivalent reference graph change are separate diagnostics; do not add them to uz as a physical contact surface."
+}

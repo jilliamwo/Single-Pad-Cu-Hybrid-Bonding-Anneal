@@ -1,0 +1,95 @@
+{
+  "completed": true,
+  "cases": [
+    {
+      "path": "runs/coupled_100s_dt05_20261111",
+      "phase_cells": [
+        20,
+        44
+      ],
+      "surface_layers": 0,
+      "final_time_s": 100.0,
+      "graph_rmse_from_first_nm": 0.0,
+      "graph_max_difference_from_first_nm": 0.0,
+      "graph_change_range_nm": [
+        -6.105951825815971,
+        6.073135015862021
+      ],
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "elapsed_s": 79.74170312494971,
+      "max_mass_drift": 7.683554887924782e-15,
+      "final_phi_range": [
+        -0.018954923826461585,
+        1.0183028804636793
+      ]
+    },
+    {
+      "path": "runs/coupled_phase30_100s_20261112",
+      "phase_cells": [
+        30,
+        66
+      ],
+      "surface_layers": 0,
+      "final_time_s": 100.0,
+      "graph_rmse_from_first_nm": 2.6435104262150437,
+      "graph_max_difference_from_first_nm": 4.351401203937188,
+      "graph_change_range_nm": [
+        -5.598620375870581,
+        2.131916310170482
+      ],
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "elapsed_s": 97.9481217500288,
+      "max_mass_drift": 8.127383041662545e-15,
+      "final_phi_range": [
+        -0.007343804436808133,
+        1.0060558825948445
+      ]
+    },
+    {
+      "path": "runs/coupled_surface30_100s_20261112",
+      "phase_cells": [
+        30,
+        66
+      ],
+      "surface_layers": 40,
+      "final_time_s": 100.0,
+      "graph_rmse_from_first_nm": 2.8759705429975906,
+      "graph_max_difference_from_first_nm": 4.76503015743733,
+      "graph_change_range_nm": [
+        -6.683969251038685,
+        1.8933109180366798
+      ],
+      "accepted_steps": 217,
+      "rejected_steps": 0,
+      "elapsed_s": 98.7845297921449,
+      "max_mass_drift": 8.238574248813379e-15,
+      "final_phi_range": [
+        -0.00011533500885256596,
+        1.0012724369445152
+      ]
+    }
+  ],
+  "pairwise": [
+    {
+      "left": "runs/coupled_100s_dt05_20261111",
+      "right": "runs/coupled_phase30_100s_20261112",
+      "graph_rmse_nm": 2.6435104262150437,
+      "graph_max_difference_nm": 4.351401203937188
+    },
+    {
+      "left": "runs/coupled_100s_dt05_20261111",
+      "right": "runs/coupled_surface30_100s_20261112",
+      "graph_rmse_nm": 2.8759705429975906,
+      "graph_max_difference_nm": 4.76503015743733
+    },
+    {
+      "left": "runs/coupled_phase30_100s_20261112",
+      "right": "runs/coupled_surface30_100s_20261112",
+      "graph_rmse_nm": 0.4959036236820813,
+      "graph_max_difference_nm": 1.2829297476939878
+    }
+  ],
+  "interpretation": "Phase discretization sensitivity including initial diffuse-field representation. Same analytic initialization and reference graph, but initial nodal fields/masses differ by discretization. Not a convergence proof."
+}

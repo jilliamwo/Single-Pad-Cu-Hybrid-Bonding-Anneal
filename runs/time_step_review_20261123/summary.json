@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "path": "runs/symmetric_300s_retry",
+      "max_dt_s": 0.5,
+      "duration_s": 300.0,
+      "contour_rms_difference_nm": 0.0,
+      "contour_max_difference_nm": 0.0,
+      "passed_provisional_gate": true,
+      "accepted_steps": 617,
+      "rejected_steps": 0,
+      "elapsed_s": 198.2408437919803
+    },
+    {
+      "path": "runs/dt2_300s_20261123",
+      "max_dt_s": 2.0,
+      "duration_s": 300.0,
+      "contour_rms_difference_nm": 0.004642712404855936,
+      "contour_max_difference_nm": 0.008519223446000979,
+      "passed_provisional_gate": true,
+      "accepted_steps": 171,
+      "rejected_steps": 0,
+      "elapsed_s": 97.91984212498937
+    },
+    {
+      "path": "runs/dt5_300s_20261123",
+      "max_dt_s": 5.0,
+      "duration_s": 300.0,
+      "contour_rms_difference_nm": 0.009216408056848634,
+      "contour_max_difference_nm": 0.01740228783052089,
+      "passed_provisional_gate": true,
+      "accepted_steps": 83,
+      "rejected_steps": 0,
+      "elapsed_s": 52.752085542000714
+    }
+  ],
+  "thresholds_nm": {
+    "rms": 0.02,
+    "maximum": 0.05
+  },
+  "scope": "Provisional temporal sensitivity gate at the tested duration only: maximum tolerance is 1% of the 5 nm interface width. Not full-anneal time convergence or physical validation."
+}

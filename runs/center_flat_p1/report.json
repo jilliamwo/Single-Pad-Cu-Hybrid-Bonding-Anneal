@@ -1,0 +1,8 @@
+{
+  "degree": 1,
+  "shape": "flat",
+  "time_s": 10.0,
+  "center_change_nm": -0.500867982197728,
+  "radial_height_range_nm": 0.8295844552084208,
+  "mass_drift": -3.4482620092949885e-15
+}

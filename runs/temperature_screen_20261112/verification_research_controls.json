@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "300 C reaches phase config and native mechanics metadata",
+    "wall energy override recorded",
+    "zero diffusion gives zero kinetic coefficient and unchanged phase despite thermal deformation",
+    "mechanical and contour exports exist",
+    "unsupported geometry sweep rejected"
+  ]
+}

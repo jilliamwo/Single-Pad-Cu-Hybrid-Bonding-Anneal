@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "cases": {
+    "baseline": {
+      "diffusivity_factor": 0.1,
+      "wall_energy_J_m2": -0.651,
+      "maximum_contour_rise_nm": 0.8830392117348818,
+      "maximum_contour_drop_nm": -3.620003945083272,
+      "peak_radius_nm": 216.25,
+      "contour_change_rmse_from_baseline_nm": 0.0,
+      "max_mass_drift": 6.902589235493281e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    },
+    "mobility_half": {
+      "diffusivity_factor": 0.05,
+      "wall_energy_J_m2": -0.651,
+      "maximum_contour_rise_nm": 0.7074569574080369,
+      "maximum_contour_drop_nm": -3.01129871801481,
+      "peak_radius_nm": 217.5,
+      "contour_change_rmse_from_baseline_nm": 0.1767131124575657,
+      "max_mass_drift": 8.127242164371121e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    },
+    "mobility_double": {
+      "diffusivity_factor": 0.2,
+      "wall_energy_J_m2": -0.651,
+      "maximum_contour_rise_nm": 1.12251981595618,
+      "maximum_contour_drop_nm": -4.3292831469184385,
+      "peak_radius_nm": 207.50000000000003,
+      "contour_change_rmse_from_baseline_nm": 0.2339937741007562,
+      "max_mass_drift": 7.793245911040801e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    },
+    "wall_weak": {
+      "diffusivity_factor": 0.1,
+      "wall_energy_J_m2": -0.3,
+      "maximum_contour_rise_nm": 0.2827848537455546,
+      "maximum_contour_drop_nm": -1.3268538341478786,
+      "peak_radius_nm": 216.25,
+      "contour_change_rmse_from_baseline_nm": 0.3932393043603809,
+      "max_mass_drift": 7.236585488822562e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    },
+    "wall_strong": {
+      "diffusivity_factor": 0.1,
+      "wall_energy_J_m2": -1.0,
+      "maximum_contour_rise_nm": 1.4982042115848082,
+      "maximum_contour_drop_nm": -6.10241151010621,
+      "peak_radius_nm": 216.25,
+      "contour_change_rmse_from_baseline_nm": 0.40642065266504473,
+      "max_mass_drift": 6.234596728832641e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    }
+  },
+  "time_scaling": {
+    "mobility_ratio": 2.0,
+    "max_nodal_phase_difference": 9.992007221626409e-16,
+    "max_contour_change_difference_nm": 5.551115123125783e-14,
+    "passed": true
+  },
+  "scope": "Parameter brackets are sensitivity hypotheses, not measured confidence intervals. Rate-rescaling is a numerical property of this isothermal, rate-independent local-history model; not physical validation."
+}

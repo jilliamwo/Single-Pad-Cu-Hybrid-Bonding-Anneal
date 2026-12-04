@@ -1,0 +1,29 @@
+{
+  "case": "nearest_cu_strain",
+  "dt_s": 0.0125,
+  "folder": "nearest_cu_strain_dt_half",
+  "summary": {
+    "final_time_s": 0.05,
+    "accepted_steps": 4,
+    "rejected_steps": 0,
+    "solver_rebuilds": 0,
+    "relative_mass_drift": -3.3406760382008207e-16,
+    "phi_min": -0.001922294020331891,
+    "phi_max": 1.0040067613038883,
+    "center_relative_to_dielectric_edge_nm": -4.172338007697951,
+    "missing_surface_fraction": 0.0,
+    "kinetic_rate_per_s": 0.0008279515180271653,
+    "coupling": "experimental staggered feedback; frozen column coordinates",
+    "mechanical_updates": 4,
+    "phase_energy_audit": "normalized frozen-W potential; not total physical FEA-plus-phase energy",
+    "height_reference": "initial deformed dielectric edge"
+  },
+  "phase_potential_initial": 0.0014826281590181296,
+  "phase_potential_final": 0.0014809216098646272,
+  "phase_dissipation_sum": 1.5763184061016583e-06,
+  "phase_refresh_change_sum": 4.4404176631224895e-09,
+  "phase_energy_defect_sum": -1.3467116506383978e-07,
+  "max_phase_potential_increase_frozen_W": -2.6312310404943626e-07,
+  "plastic_endpoint_work_sum_J": 6.140413509918469e-18,
+  "birth_elastic_energy_sum_J": 3.930680201422822e-18
+}

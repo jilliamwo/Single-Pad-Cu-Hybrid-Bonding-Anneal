@@ -1,0 +1,13 @@
+{
+  "source": "runs/feedback_visual_100s_20261101_202156/interval_2",
+  "updates": 200,
+  "cumulative_graph_gain_relative_to_initial_Cu_volume": 0.001823228080465013,
+  "cumulative_graph_loss_relative_to_initial_Cu_volume": 0.0018232280804650225,
+  "cumulative_refill_below_initial_graph_relative": 9.183722052461355e-05,
+  "first_refill_time_above_roundoff_s": 1.0,
+  "refill_events_above_roundoff": 199,
+  "refill_event_threshold_relative_volume": 1e-12,
+  "final_graph_gain_vs_initial_relative": 0.001478136666221789,
+  "final_graph_loss_vs_initial_relative": 0.0014781366662217988,
+  "scope": "Reference graph changes and refill of previously vacated initial volume, not unique atoms, local plasticity, cell-history dilution, or plastic dissipation. Intermediate quadrature history was not saved; its transfer/loading decomposition cannot be reconstructed."
+}

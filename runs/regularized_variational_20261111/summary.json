@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "accepted_steps": 4,
+  "rejected_steps": 0,
+  "elapsed_s": 2.215186833869666,
+  "initial_total_benchmark_energy_J": 5.982690834574824e-13,
+  "final_total_benchmark_energy_J": 5.982510214120749e-13,
+  "relative_mass_drift": 3.3406760382008207e-16,
+  "regularized": true,
+  "smoothing_half_width_nm": 0.2,
+  "scope": "C1 conservative occupancy; fixed spatial history/ratio fields; initially empty cells have virgin original-reference Cu. No plastic evolution or history transport.",
+  "force": "Derivative of total equilibrated FEA elastic energy, pulled through graph Jacobian and transpose column projection; consistent mass-matrix representation.",
+  "acceptance": "Energy-decreasing staggered updates checked against recomputed total benchmark energy; not an unconditional stability theorem.",
+  "initial_geometry": "Original nominal Cu graph with volume-preserving occupancy smoothing.",
+  "reference_C": 22.0,
+  "ANSYS_reference_verified": false
+}

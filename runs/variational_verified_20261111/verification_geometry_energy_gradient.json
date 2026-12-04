@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "fraction_jacobian_errors": [
+    5.1949746948665165e-08,
+    5.193869778707949e-10,
+    1.1459999615937022e-11
+  ],
+  "adjoint_virtual_work_error": -3.469446951953614e-17,
+  "checks": [
+    "exact clipped-graph derivative",
+    "transpose projection preserves virtual work",
+    "graph-edge kinks rejected"
+  ]
+}

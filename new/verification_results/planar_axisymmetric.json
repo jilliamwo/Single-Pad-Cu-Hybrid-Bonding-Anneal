@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "tolerance_nm": 0.02,
+  "cases": {
+    "right": {
+      "cell": "right",
+      "degree": 1,
+      "shape": "flat",
+      "time_s": 10.0,
+      "initial_radial_mu_gradient_norm": 0.08347795838081173,
+      "center_change_nm": -0.500867982197728,
+      "radial_height_range_nm": 0.8295844552084208,
+      "mass_drift": -3.4482620092949885e-15
+    },
+    "crossed": {
+      "cell": "crossed",
+      "degree": 1,
+      "shape": "flat",
+      "time_s": 10.0,
+      "initial_radial_mu_gradient_norm": 1.9900870056421456,
+      "center_change_nm": 0.0001959574438825662,
+      "radial_height_range_nm": 0.009137376670520503,
+      "mass_drift": -5.672947150869316e-15
+    },
+    "quad": {
+      "cell": "quad",
+      "degree": 1,
+      "shape": "flat",
+      "time_s": 10.0,
+      "initial_radial_mu_gradient_norm": 7.763144629002226e-14,
+      "center_change_nm": 0.00010011790729791414,
+      "radial_height_range_nm": 6.106226635438361e-13,
+      "mass_drift": -7.786398085504731e-16
+    },
+    "crossed_100s": {
+      "cell": "crossed",
+      "degree": 1,
+      "shape": "flat",
+      "time_s": 100.0,
+      "initial_radial_mu_gradient_norm": 1.9900870056421456,
+      "center_change_nm": 0.00019567726133873364,
+      "radial_height_range_nm": 0.009137471234155203,
+      "mass_drift": -1.0567254496717352e-14
+    }
+  },
+  "scope": "Flat neutral-wall interface, no mechanics, same 30x66 grid; Q1 quadrilateral is an independent tensor-product control. Crossed P1 is a bounded correction, not exact planar invariance or full mesh convergence."
+}

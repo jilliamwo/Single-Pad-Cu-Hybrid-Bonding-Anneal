@@ -1,0 +1,92 @@
+[
+  {
+    "time_s": 28.493442547559738,
+    "dt_s": 1.0,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 28.993442547559738,
+    "dt_s": 0.5,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.243442547559738,
+    "dt_s": 0.25,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.243442547559738,
+    "dt_s": 0.125,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.243442547559738,
+    "dt_s": 0.0625,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.274692547559738,
+    "dt_s": 0.03125,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.274692547559738,
+    "dt_s": 0.015625,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.274692547559738,
+    "dt_s": 0.0078125,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.278598797559738,
+    "dt_s": 0.00390625,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.278598797559738,
+    "dt_s": 0.001953125,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.279575360059738,
+    "dt_s": 0.0009765625,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.279575360059738,
+    "dt_s": 0.00048828125,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.279819500684738,
+    "dt_s": 0.000244140625,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.279941570997238,
+    "dt_s": 0.0001220703125,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.279941570997238,
+    "dt_s": 6.103515625e-05,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.279941570997238,
+    "dt_s": 3.0517578125e-05,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.279941570997238,
+    "dt_s": 1.52587890625e-05,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  },
+  {
+    "time_s": 29.279941570997238,
+    "dt_s": 7.62939453125e-06,
+    "reason": "Entire smoothing band must stay inside the Cu-column vertical domain"
+  }
+]

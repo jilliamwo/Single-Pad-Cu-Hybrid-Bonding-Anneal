@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "checks": [
+    "failure after mechanical trial does not commit phase or force",
+    "retry matches uninterrupted half-step run",
+    "eight accepted steps conserve mass and decrease benchmark energy"
+  ],
+  "normal": {
+    "completed": true,
+    "accepted_steps": 8,
+    "rejected_steps": 0,
+    "elapsed_s": 3.2585802089888602,
+    "initial_total_benchmark_energy_J": 6.004573045878367e-13,
+    "final_total_benchmark_energy_J": 6.004430063642639e-13,
+    "relative_mass_drift": 3.666599955792004e-15,
+    "scope": "Frozen intrinsic histories, retained cohort ratios, differentiable graph neighborhood; no birth, plastic evolution or transported history during phase steps.",
+    "force": "Derivative of total equilibrated FEA elastic energy, pulled through graph Jacobian and transpose column projection; consistent mass-matrix representation.",
+    "acceptance": "Energy-decreasing staggered updates checked against recomputed total benchmark energy; not an unconditional stability theorem.",
+    "initial_geometry": "Manufactured surface approximately 0.94 to 1.15 nm above original reference Cu top to avoid the initial graph/mesh-edge kink.",
+    "reference_C": 22.0,
+    "ANSYS_reference_verified": false
+  },
+  "retry": {
+    "completed": true,
+    "accepted_steps": 8,
+    "rejected_steps": 1,
+    "elapsed_s": 3.559869582997635,
+    "initial_total_benchmark_energy_J": 6.004573045878367e-13,
+    "final_total_benchmark_energy_J": 6.004430063642639e-13,
+    "relative_mass_drift": 3.666599955792004e-15,
+    "scope": "Frozen intrinsic histories, retained cohort ratios, differentiable graph neighborhood; no birth, plastic evolution or transported history during phase steps.",
+    "force": "Derivative of total equilibrated FEA elastic energy, pulled through graph Jacobian and transpose column projection; consistent mass-matrix representation.",
+    "acceptance": "Energy-decreasing staggered updates checked against recomputed total benchmark energy; not an unconditional stability theorem.",
+    "initial_geometry": "Manufactured surface approximately 0.94 to 1.15 nm above original reference Cu top to avoid the initial graph/mesh-edge kink.",
+    "reference_C": 22.0,
+    "ANSYS_reference_verified": false
+  }
+}

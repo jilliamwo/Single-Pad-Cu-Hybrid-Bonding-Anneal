@@ -1,0 +1,38 @@
+{
+  "description": "250 C Polyimide A shape interaction: fixed 3.5 nm rim, \u00b13.5 nm parabolic center offset. Extends the existing SiO2/Polyimide A flat cases; not an OFAT-only comparison.",
+  "common": {
+    "duration_s": 7000,
+    "max_dt_s": 5,
+    "save_interval_s": 100,
+    "phase_nr": 30,
+    "phase_nz": 66,
+    "surface_layers": 40,
+    "driving_mode": "two-way",
+    "reference_C": 22,
+    "diffusivity_factor": 0.1,
+    "wall_energy_J_m2": -0.651,
+    "temperature_C": 250,
+    "energy_normalization": "physical_v1",
+    "phase_diagonal": "crossed",
+    "max_steps": 40000,
+    "dielectric": "SiO2",
+    "recess_nm": 3.5,
+    "center_offset_nm": 0.0
+  },
+  "cases": [
+    {
+      "name": "PolyimideA_dished",
+      "parameters": {
+        "dielectric": "PolyimideA",
+        "center_offset_nm": -3.5
+      }
+    },
+    {
+      "name": "PolyimideA_protruded",
+      "parameters": {
+        "dielectric": "PolyimideA",
+        "center_offset_nm": 3.5
+      }
+    }
+  ]
+}

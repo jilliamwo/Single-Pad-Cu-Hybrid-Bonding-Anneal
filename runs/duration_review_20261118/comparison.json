@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "path": "runs/center_fixed_coupled_100s",
+      "time_s": 100.0,
+      "center_global_z_nm": 999.161012417808,
+      "center_above_nominal_nm": 2.661012417808024,
+      "center_change_since_thermal_nm": 0.11951182034530827,
+      "peak_radius_nm": 183.75,
+      "peak_global_z_nm": 1000.8267960679299,
+      "edge_change_nm": -7.689605165767555,
+      "max_mass_drift": 9.685887049808075e-15,
+      "energy_check_passed": true,
+      "rejected_steps": 0,
+      "elapsed_s": 88.17040433292277
+    },
+    {
+      "path": "runs/symmetric_300s_retry",
+      "time_s": 300.0,
+      "center_global_z_nm": 998.2039684379934,
+      "center_above_nominal_nm": 1.7039684379933533,
+      "center_change_since_thermal_nm": -0.8375321594041307,
+      "peak_radius_nm": 165.0,
+      "peak_global_z_nm": 1001.9518465295064,
+      "edge_change_nm": -10.114951400245209,
+      "max_mass_drift": 1.491849269740773e-14,
+      "energy_check_passed": true,
+      "rejected_steps": 0,
+      "elapsed_s": 198.2408437919803
+    }
+  ],
+  "shared_saved_times": 10,
+  "maximum_shared_contour_difference_nm": 1.283524397877045e-10,
+  "scope": "Numerical checks and duration sensitivity; not experimental validation, contact closure, or full spatial convergence."
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "case": "runs/symmetric_300s_retry",
+    "duration_s": 300.0,
+    "wall_difference_J_m2": -0.651,
+    "equivalent_Young_angle_deg": 112.51598531244113,
+    "center_change_nm": -0.8375321594041307,
+    "center_above_nominal_nm": 1.7039684379933533,
+    "edge_change_nm": -10.114951400245209,
+    "maximum_phase_rise_nm": 3.239198474592253,
+    "peak_radius_nm": 165.0,
+    "peak_above_center_nm": 3.74787809151303,
+    "max_mass_drift": 1.491849269740773e-14,
+    "rejected_steps": 0,
+    "driving_energy_check_passed": true
+  },
+  {
+    "case": "runs/neutral_wall_300s_control",
+    "duration_s": 300.0,
+    "wall_difference_J_m2": 0.0,
+    "equivalent_Young_angle_deg": 90.0,
+    "center_change_nm": -0.027492633321080095,
+    "center_above_nominal_nm": 2.514007964076427,
+    "edge_change_nm": 0.07490561450407274,
+    "maximum_phase_rise_nm": 0.07912081013677907,
+    "peak_radius_nm": 71.25000000000001,
+    "peak_above_center_nm": 0.01869722690969411,
+    "max_mass_drift": 1.7924457643900333e-14,
+    "rejected_steps": 0,
+    "driving_energy_check_passed": true
+  }
+]

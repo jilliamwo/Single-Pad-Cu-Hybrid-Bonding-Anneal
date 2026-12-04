@@ -1,0 +1,8 @@
+{
+  "pid": 45034,
+  "output": "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/full_anneal_ofat_20261124",
+  "log": "/Users/williamjo/VSCode/Single-Pad-Cu-Hybrid-Bonding-Anneal/runs/full_anneal_ofat_20261124_launcher.log",
+  "design": "studies/full_anneal_ofat.json",
+  "cases": 12,
+  "duration_s_per_case": 7000
+}

@@ -1,0 +1,41 @@
+{
+  "source_case": "runs/history_policy_10s_20261102_225436/history_virgin",
+  "mechanics_nr": 12,
+  "mechanics_nz_per_layer": 12,
+  "thermal_load_steps": 4,
+  "max_updates_requested": 4,
+  "source_updates": 20,
+  "replayed_updates": 4,
+  "phase_solves": 0,
+  "selected_source_times_s": [
+    0.5,
+    3.5,
+    6.5,
+    10.0
+  ],
+  "first_positive_local_assignment_source_time_s": 3.5,
+  "positive_local_assignment_steps": 3,
+  "max_displacement_difference_nm": 0.004410029677516351,
+  "max_equivalent_plastic_strain_difference": 0.0016469444444865452,
+  "max_abs_Cu_energy_relative_difference": 9.568185665526252e-06,
+  "final_comparison": {
+    "source_step": 40,
+    "source_time_s": 10.0,
+    "max_displacement_difference_nm": 0.004410029677516351,
+    "max_equivalent_plastic_strain_difference": 0.0016469444444865452,
+    "Cu_energy_relative_difference": -6.481587195455337e-06
+  },
+  "checks": [
+    "identical prescribed graph and occupancy for both rules",
+    "history budgets balance",
+    "nonnegative mechanical plastic loading",
+    "yield consistency",
+    "initial state unchanged"
+  ],
+  "limitations": [
+    "Diagnostic replay settings may differ from source mechanics mesh, thermal path and geometry sampling; not an automatic reproduction of the original history",
+    "Prescribed source geometry was generated using the virgin policy; no feedback to phase is recomputed",
+    "No surface evolution difference can be inferred; mechanical displacement is not added onto the prescribed surface",
+    "Neither policy is physically validated by this test"
+  ]
+}

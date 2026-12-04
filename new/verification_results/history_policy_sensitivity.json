@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "checks": [
+    "partial-growth dilution versus local inheritance",
+    "empty cells remain virgin",
+    "loss handling agrees",
+    "same volume-preserving geometry for both paths",
+    "history budgets balance",
+    "intrinsic yield consistency",
+    "input state unchanged"
+  ],
+  "records": [
+    {
+      "prescribed_amplitude_dimless": 0.001,
+      "max_displacement_difference_nm": 0.0,
+      "max_equivalent_plastic_strain_difference": 0.0,
+      "Cu_energy_relative_difference": 0.0,
+      "policy_diagnostics": {
+        "virgin_at_reference": {
+          "Cu_weighted_p_before_m3": 1.1115291893663878e-22,
+          "Cu_weighted_p_prepared_m3": 1.1112273426925482e-22,
+          "Cu_weighted_p_after_solve_m3": 1.113256766916969e-22,
+          "removed_Cu_weighted_p_m3": 3.0184667383939107e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "transfer_balance_residual_m3": -2.3360654335189014e-38,
+          "mechanical_loading_increment_m3": 2.0294242244206835e-25,
+          "gained_Cu_volume_m3": 1.4544410433279966e-23,
+          "lost_Cu_volume_m3": 1.4544410433291054e-23,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "local_inherit": {
+          "Cu_weighted_p_before_m3": 1.1115291893663878e-22,
+          "Cu_weighted_p_prepared_m3": 1.1112273426925482e-22,
+          "Cu_weighted_p_after_solve_m3": 1.113256766916969e-22,
+          "removed_Cu_weighted_p_m3": 3.0184667383939107e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "transfer_balance_residual_m3": -2.3360654335189014e-38,
+          "mechanical_loading_increment_m3": 2.0294242244206835e-25,
+          "gained_Cu_volume_m3": 1.4544410433279966e-23,
+          "lost_Cu_volume_m3": 1.4544410433291054e-23,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        }
+      }
+    },
+    {
+      "prescribed_amplitude_dimless": 0.0005,
+      "max_displacement_difference_nm": 6.333729980680797e-05,
+      "max_equivalent_plastic_strain_difference": 2.753360472704941e-06,
+      "Cu_energy_relative_difference": -4.2190986888787385e-06,
+      "policy_diagnostics": {
+        "virgin_at_reference": {
+          "Cu_weighted_p_before_m3": 1.113256766916969e-22,
+          "Cu_weighted_p_prepared_m3": 1.1132565182430078e-22,
+          "Cu_weighted_p_after_solve_m3": 1.1133644695222736e-22,
+          "removed_Cu_weighted_p_m3": 2.486739610825554e-29,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "transfer_balance_residual_m3": -3.298059631874817e-39,
+          "mechanical_loading_increment_m3": 1.0795127926583041e-26,
+          "gained_Cu_volume_m3": 7.272205216650297e-24,
+          "lost_Cu_volume_m3": 7.272205216640434e-24,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "local_inherit": {
+          "Cu_weighted_p_before_m3": 1.113256766916969e-22,
+          "Cu_weighted_p_prepared_m3": 1.113408275147986e-22,
+          "Cu_weighted_p_after_solve_m3": 1.1134494206062905e-22,
+          "removed_Cu_weighted_p_m3": 2.486739610825554e-29,
+          "assigned_to_gained_Cu_weighted_p_m3": 1.5175690497794586e-26,
+          "transfer_balance_residual_m3": 1.6871902559775948e-38,
+          "mechanical_loading_increment_m3": 4.114545830455277e-27,
+          "gained_Cu_volume_m3": 7.272205216650297e-24,
+          "lost_Cu_volume_m3": 7.272205216640434e-24,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        }
+      }
+    }
+  ],
+  "scope": "Synthetic prescribed shapes on 8x8-per-layer mesh; no phase evolution, physical validation, error bound, or production policy change"
+}

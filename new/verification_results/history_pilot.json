@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "checks": [
+    "identical initial energy and geometry",
+    "identical update times and counts",
+    "explicit per-case policy selected",
+    "history assignment budget balances",
+    "original fractional mechanics regression passes"
+  ],
+  "comparison": {
+    "study": "history",
+    "difference_convention": "history_virgin minus history_local",
+    "initial_profiles_and_energy_identical": true,
+    "wall_seconds": 4.476013250066899,
+    "surface_rms_difference_nm": 0.0,
+    "surface_max_difference_nm": 0.0,
+    "center_difference_nm": 0.0,
+    "edge_difference_nm": 0.0,
+    "nodal_energy_rms_difference_J_m3": 3.286911965324959,
+    "nodal_energy_relative_L2_difference": 7.763390401897911e-06,
+    "max_equivalent_plastic_strain_difference": 9.63744020593669e-05,
+    "run_summaries": [
+      {
+        "final_time_s": 0.1,
+        "accepted_steps": 4,
+        "rejected_steps": 0,
+        "solver_rebuilds": 0,
+        "relative_mass_drift": 5.343881732891098e-15,
+        "phi_min": -0.0023540219777405617,
+        "phi_max": 1.0079537797122982,
+        "center_relative_to_dielectric_edge_nm": -4.219708600595117,
+        "missing_surface_fraction": 0.0,
+        "kinetic_rate_per_s": 0.0008279515180271653,
+        "coupling": "experimental staggered feedback; frozen column coordinates",
+        "mechanical_updates": 2,
+        "height_reference": "initial deformed dielectric edge",
+        "phase_dt_s": 0.025,
+        "mechanics_interval_s": 0.05,
+        "wall_seconds": 2.123946125037037,
+        "max_relative_mechanics_volume_drift": 1.118049370216672e-16,
+        "max_mass_vs_contour_height_difference_nm": 0.8817691353743704
+      },
+      {
+        "final_time_s": 0.1,
+        "accepted_steps": 4,
+        "rejected_steps": 0,
+        "solver_rebuilds": 0,
+        "relative_mass_drift": 5.343881732891098e-15,
+        "phi_min": -0.0023540219777405617,
+        "phi_max": 1.0079537797122982,
+        "center_relative_to_dielectric_edge_nm": -4.219708600595117,
+        "missing_surface_fraction": 0.0,
+        "kinetic_rate_per_s": 0.0008279515180271653,
+        "coupling": "experimental staggered feedback; frozen column coordinates",
+        "mechanical_updates": 2,
+        "height_reference": "initial deformed dielectric edge",
+        "phase_dt_s": 0.025,
+        "mechanics_interval_s": 0.05,
+        "wall_seconds": 1.928785957978107,
+        "max_relative_mechanics_volume_drift": 1.118049370216672e-16,
+        "max_mass_vs_contour_height_difference_nm": 0.8817691353743704
+      }
+    ],
+    "interpretation": "Controlled pair on the same fixed time grid; no automatic accuracy/pass threshold"
+  }
+}

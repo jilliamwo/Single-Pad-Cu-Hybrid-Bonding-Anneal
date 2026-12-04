@@ -1,0 +1,300 @@
+{
+  "solve_time_s": 31.447408208041452,
+  "W_max_J_m3": 974531.4323055701,
+  "W_mean_J_m3": 368495.8123474141,
+  "UY_center_nm": 2.7520634113647717,
+  "UY_edge_nm": 1.3666384846211792,
+  "dielectric_edge_UY_nm": 1.3648155735309646,
+  "relative_edge_height_nm": -3.498177088909427,
+  "residual_void_E_Pa": 1000.0,
+  "Cu_volume_m3": 9.748754703170807e-20,
+  "Cu_stored_elastic_energy_J": 3.5923752837206e-14,
+  "total_stored_elastic_energy_J": 1.2747942732756825e-13,
+  "plasticity_enabled": true,
+  "history_continued": false,
+  "fractional_cu_occupancy": false,
+  "explicit_cu_occupancy": false,
+  "plastic_load_history": [
+    {
+      "load_factor": 0.025,
+      "newton_iterations": 1,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0,
+      "max_yield_violation_Pa": 0.0
+    },
+    {
+      "load_factor": 0.05,
+      "newton_iterations": 1,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0,
+      "max_yield_violation_Pa": 0.0
+    },
+    {
+      "load_factor": 0.07500000000000001,
+      "newton_iterations": 1,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0,
+      "max_yield_violation_Pa": 0.0
+    },
+    {
+      "load_factor": 0.1,
+      "newton_iterations": 1,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0,
+      "max_yield_violation_Pa": 0.0
+    },
+    {
+      "load_factor": 0.125,
+      "newton_iterations": 1,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0,
+      "max_yield_violation_Pa": 0.0
+    },
+    {
+      "load_factor": 0.15000000000000002,
+      "newton_iterations": 1,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0,
+      "max_yield_violation_Pa": 0.0
+    },
+    {
+      "load_factor": 0.17500000000000002,
+      "newton_iterations": 1,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0,
+      "max_yield_violation_Pa": 0.0
+    },
+    {
+      "load_factor": 0.2,
+      "newton_iterations": 1,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0,
+      "max_yield_violation_Pa": 0.0
+    },
+    {
+      "load_factor": 0.225,
+      "newton_iterations": 1,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0,
+      "max_yield_violation_Pa": 0.0
+    },
+    {
+      "load_factor": 0.25,
+      "newton_iterations": 3,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.00018116458558958246,
+      "max_yield_violation_Pa": 3.8533471524715424e-08
+    },
+    {
+      "load_factor": 0.275,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0003974213570134186,
+      "max_yield_violation_Pa": 5.472611519508064e-08
+    },
+    {
+      "load_factor": 0.30000000000000004,
+      "newton_iterations": 3,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0006980016366467468,
+      "max_yield_violation_Pa": 5.116453394293785e-08
+    },
+    {
+      "load_factor": 0.325,
+      "newton_iterations": 3,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.001048882307161457,
+      "max_yield_violation_Pa": 3.541936166584492e-08
+    },
+    {
+      "load_factor": 0.35000000000000003,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0014366055484870313,
+      "max_yield_violation_Pa": 4.1512976167723536e-08
+    },
+    {
+      "load_factor": 0.375,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0018576471515020759,
+      "max_yield_violation_Pa": 5.6224962463602424e-08
+    },
+    {
+      "load_factor": 0.4,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0022953225219354357,
+      "max_yield_violation_Pa": 6.658956408500671e-08
+    },
+    {
+      "load_factor": 0.42500000000000004,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.002749171829292284,
+      "max_yield_violation_Pa": 6.775371730327606e-08
+    },
+    {
+      "load_factor": 0.45,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.0032117674314888775,
+      "max_yield_violation_Pa": 6.798654794692993e-08
+    },
+    {
+      "load_factor": 0.47500000000000003,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.003679561828088481,
+      "max_yield_violation_Pa": 6.425398169085383e-08
+    },
+    {
+      "load_factor": 0.5,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.004157482080783122,
+      "max_yield_violation_Pa": 7.223570719361305e-08
+    },
+    {
+      "load_factor": 0.525,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.004636986100491768,
+      "max_yield_violation_Pa": 8.396364137297496e-08
+    },
+    {
+      "load_factor": 0.55,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.005125399450438761,
+      "max_yield_violation_Pa": 9.106588549911976e-08
+    },
+    {
+      "load_factor": 0.5750000000000001,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.005613800335765079,
+      "max_yield_violation_Pa": 9.182258509099483e-08
+    },
+    {
+      "load_factor": 0.6000000000000001,
+      "newton_iterations": 4,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.006108908520211165,
+      "max_yield_violation_Pa": 9.639188647270203e-08
+    },
+    {
+      "load_factor": 0.625,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.006601960669676388,
+      "max_yield_violation_Pa": 1.077714841812849e-07
+    },
+    {
+      "load_factor": 0.65,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.007098165876314109,
+      "max_yield_violation_Pa": 1.0800431482493877e-07
+    },
+    {
+      "load_factor": 0.675,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.007587956013886352,
+      "max_yield_violation_Pa": 1.1261727195233107e-07
+    },
+    {
+      "load_factor": 0.7000000000000001,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.008109066481375538,
+      "max_yield_violation_Pa": 1.2526288628578186e-07
+    },
+    {
+      "load_factor": 0.7250000000000001,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.00863772653222072,
+      "max_yield_violation_Pa": 1.179578248411417e-07
+    },
+    {
+      "load_factor": 0.75,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.009161489111268465,
+      "max_yield_violation_Pa": 1.1280644685029984e-07
+    },
+    {
+      "load_factor": 0.775,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.009897702272455969,
+      "max_yield_violation_Pa": 2.0116567611694336e-07
+    },
+    {
+      "load_factor": 0.8,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.01233696343551165,
+      "max_yield_violation_Pa": 1.909211277961731e-07
+    },
+    {
+      "load_factor": 0.8250000000000001,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.015121128852642439,
+      "max_yield_violation_Pa": 2.1420419216156006e-07
+    },
+    {
+      "load_factor": 0.8500000000000001,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.018160588939234754,
+      "max_yield_violation_Pa": 1.5459954738616943e-07
+    },
+    {
+      "load_factor": 0.875,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.021370072812621543,
+      "max_yield_violation_Pa": 2.8870999813079834e-07
+    },
+    {
+      "load_factor": 0.9,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.02474393688361824,
+      "max_yield_violation_Pa": 3.5390257835388184e-07
+    },
+    {
+      "load_factor": 0.925,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.028229795462065974,
+      "max_yield_violation_Pa": 3.2782554626464844e-07
+    },
+    {
+      "load_factor": 0.9500000000000001,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.03179980171622106,
+      "max_yield_violation_Pa": 3.129243850708008e-07
+    },
+    {
+      "load_factor": 0.9750000000000001,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.03543827999739228,
+      "max_yield_violation_Pa": 3.2223761081695557e-07
+    },
+    {
+      "load_factor": 1.0,
+      "newton_iterations": 5,
+      "snes_reason": 2,
+      "max_equivalent_plastic_strain": 0.039120677294975335,
+      "max_yield_violation_Pa": 2.942979335784912e-07
+    }
+  ],
+  "max_equivalent_plastic_strain": 0.039120677294975335
+}

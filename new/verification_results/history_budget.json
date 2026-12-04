@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "weighted history removal identity",
+    "nonnegative loading contribution",
+    "coupled failure rollback regression"
+  ],
+  "scope": "bookkeeping verification, not validation of the virgin-Cu assumption"
+}

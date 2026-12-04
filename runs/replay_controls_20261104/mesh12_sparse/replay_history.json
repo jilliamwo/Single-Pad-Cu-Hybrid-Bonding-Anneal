@@ -1,0 +1,214 @@
+[
+  {
+    "source_step": 2,
+    "source_time_s": 0.5,
+    "max_displacement_difference_nm": 0.0,
+    "max_equivalent_plastic_strain_difference": 0.0,
+    "Cu_energy_relative_difference": 0.0,
+    "policies": {
+      "virgin_at_reference": {
+        "history_budget": {
+          "Cu_weighted_p_before_m3": 1.4810161367669905e-22,
+          "Cu_weighted_p_prepared_m3": 1.4807043388840745e-22,
+          "Cu_weighted_p_after_solve_m3": 1.4811294856360857e-22,
+          "removed_Cu_weighted_p_m3": 3.1179788291606353e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "transfer_balance_residual_m3": 4.626213118958807e-39,
+          "mechanical_loading_increment_m3": 4.2514675201119885e-26,
+          "gained_Cu_volume_m3": 8.560285885829652e-24,
+          "lost_Cu_volume_m3": 8.560285885829192e-24,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "growth_overlap": {
+          "equivalent_plastic_strain_threshold": 1e-12,
+          "gained_volume_in_previously_empty_cells_m3": 8.560285885829652e-24,
+          "gained_volume_with_retained_p_above_threshold_m3": 0.0,
+          "gained_volume_with_retained_p_at_or_below_threshold_m3": 0.0,
+          "potential_local_history_assignment_m3": 0.0,
+          "interpretation": "Cellwise old-state overlap; not atom trajectories, recovery, or physical validation"
+        }
+      },
+      "local_inherit": {
+        "history_budget": {
+          "Cu_weighted_p_before_m3": 1.4810161367669905e-22,
+          "Cu_weighted_p_prepared_m3": 1.4807043388840745e-22,
+          "Cu_weighted_p_after_solve_m3": 1.4811294856360857e-22,
+          "removed_Cu_weighted_p_m3": 3.1179788291606353e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "transfer_balance_residual_m3": 4.626213118958807e-39,
+          "mechanical_loading_increment_m3": 4.2514675201119885e-26,
+          "gained_Cu_volume_m3": 8.560285885829652e-24,
+          "lost_Cu_volume_m3": 8.560285885829192e-24,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "growth_overlap": {
+          "equivalent_plastic_strain_threshold": 1e-12,
+          "gained_volume_in_previously_empty_cells_m3": 8.560285885829652e-24,
+          "gained_volume_with_retained_p_above_threshold_m3": 0.0,
+          "gained_volume_with_retained_p_at_or_below_threshold_m3": 0.0,
+          "potential_local_history_assignment_m3": 0.0,
+          "interpretation": "Cellwise old-state overlap; not atom trajectories, recovery, or physical validation"
+        }
+      }
+    }
+  },
+  {
+    "source_step": 14,
+    "source_time_s": 3.5,
+    "max_displacement_difference_nm": 0.00022192094663428443,
+    "max_equivalent_plastic_strain_difference": 0.00030109652257224355,
+    "Cu_energy_relative_difference": -9.568185665526252e-06,
+    "policies": {
+      "virgin_at_reference": {
+        "history_budget": {
+          "Cu_weighted_p_before_m3": 1.4811294856360857e-22,
+          "Cu_weighted_p_prepared_m3": 1.480506202700821e-22,
+          "Cu_weighted_p_after_solve_m3": 1.4809997271802848e-22,
+          "removed_Cu_weighted_p_m3": 6.232829352644502e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "transfer_balance_residual_m3": -1.8458934727756234e-38,
+          "mechanical_loading_increment_m3": 4.935244794637825e-26,
+          "gained_Cu_volume_m3": 1.7739817591457744e-23,
+          "lost_Cu_volume_m3": 1.77398175914575e-23,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "growth_overlap": {
+          "equivalent_plastic_strain_threshold": 1e-12,
+          "gained_volume_in_previously_empty_cells_m3": 6.3426146278539004e-24,
+          "gained_volume_with_retained_p_above_threshold_m3": 7.665606666529778e-24,
+          "gained_volume_with_retained_p_at_or_below_threshold_m3": 3.731596297074064e-24,
+          "potential_local_history_assignment_m3": 2.162179209571361e-26,
+          "interpretation": "Cellwise old-state overlap; not atom trajectories, recovery, or physical validation"
+        }
+      },
+      "local_inherit": {
+        "history_budget": {
+          "Cu_weighted_p_before_m3": 1.4811294856360857e-22,
+          "Cu_weighted_p_prepared_m3": 1.4807224206217784e-22,
+          "Cu_weighted_p_after_solve_m3": 1.4811313581637143e-22,
+          "removed_Cu_weighted_p_m3": 6.232829352644502e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 2.162179209571361e-26,
+          "transfer_balance_residual_m3": -4.304788882405838e-40,
+          "mechanical_loading_increment_m3": 4.0893754193596294e-26,
+          "gained_Cu_volume_m3": 1.7739817591457744e-23,
+          "lost_Cu_volume_m3": 1.77398175914575e-23,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "growth_overlap": {
+          "equivalent_plastic_strain_threshold": 1e-12,
+          "gained_volume_in_previously_empty_cells_m3": 6.3426146278539004e-24,
+          "gained_volume_with_retained_p_above_threshold_m3": 7.665606666529778e-24,
+          "gained_volume_with_retained_p_at_or_below_threshold_m3": 3.731596297074064e-24,
+          "potential_local_history_assignment_m3": 2.162179209571361e-26,
+          "interpretation": "Cellwise old-state overlap; not atom trajectories, recovery, or physical validation"
+        }
+      }
+    }
+  },
+  {
+    "source_step": 26,
+    "source_time_s": 6.5,
+    "max_displacement_difference_nm": 0.003063426609431789,
+    "max_equivalent_plastic_strain_difference": 0.001226435829285672,
+    "Cu_energy_relative_difference": -8.010464486542381e-07,
+    "policies": {
+      "virgin_at_reference": {
+        "history_budget": {
+          "Cu_weighted_p_before_m3": 1.4809997271802848e-22,
+          "Cu_weighted_p_prepared_m3": 1.4806003559054627e-22,
+          "Cu_weighted_p_after_solve_m3": 1.4808452783839597e-22,
+          "removed_Cu_weighted_p_m3": 3.993712748221043e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "transfer_balance_residual_m3": -6.394046420000138e-39,
+          "mechanical_loading_increment_m3": 2.4492247849705344e-26,
+          "gained_Cu_volume_m3": 1.2093787298186044e-23,
+          "lost_Cu_volume_m3": 1.2093787298188705e-23,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "growth_overlap": {
+          "equivalent_plastic_strain_threshold": 1e-12,
+          "gained_volume_in_previously_empty_cells_m3": 0.0,
+          "gained_volume_with_retained_p_above_threshold_m3": 1.178757129281299e-23,
+          "gained_volume_with_retained_p_at_or_below_threshold_m3": 3.0621600537305253e-25,
+          "potential_local_history_assignment_m3": 2.2884081092267106e-26,
+          "interpretation": "Cellwise old-state overlap; not atom trajectories, recovery, or physical validation"
+        }
+      },
+      "local_inherit": {
+        "history_budget": {
+          "Cu_weighted_p_before_m3": 1.4811313581637143e-22,
+          "Cu_weighted_p_prepared_m3": 1.4809564044407547e-22,
+          "Cu_weighted_p_after_solve_m3": 1.481009461010316e-22,
+          "removed_Cu_weighted_p_m3": 4.0408094191526513e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 2.2912721895619743e-26,
+          "transfer_balance_residual_m3": -5.24007601358988e-38,
+          "mechanical_loading_increment_m3": 5.305656956134531e-27,
+          "gained_Cu_volume_m3": 1.2093787298186044e-23,
+          "lost_Cu_volume_m3": 1.2093787298188705e-23,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "growth_overlap": {
+          "equivalent_plastic_strain_threshold": 1e-12,
+          "gained_volume_in_previously_empty_cells_m3": 0.0,
+          "gained_volume_with_retained_p_above_threshold_m3": 1.178757129281299e-23,
+          "gained_volume_with_retained_p_at_or_below_threshold_m3": 3.0621600537305253e-25,
+          "potential_local_history_assignment_m3": 2.2912721895619743e-26,
+          "interpretation": "Cellwise old-state overlap; not atom trajectories, recovery, or physical validation"
+        }
+      }
+    }
+  },
+  {
+    "source_step": 40,
+    "source_time_s": 10.0,
+    "max_displacement_difference_nm": 0.004410029677516351,
+    "max_equivalent_plastic_strain_difference": 0.0016469444444865452,
+    "Cu_energy_relative_difference": -6.481587195455337e-06,
+    "policies": {
+      "virgin_at_reference": {
+        "history_budget": {
+          "Cu_weighted_p_before_m3": 1.4808452783839597e-22,
+          "Cu_weighted_p_prepared_m3": 1.480485595952079e-22,
+          "Cu_weighted_p_after_solve_m3": 1.480729194375557e-22,
+          "removed_Cu_weighted_p_m3": 3.596824318814126e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 0.0,
+          "transfer_balance_residual_m3": 7.237785040951682e-38,
+          "mechanical_loading_increment_m3": 2.4359842347793257e-26,
+          "gained_Cu_volume_m3": 1.130293561426632e-23,
+          "lost_Cu_volume_m3": 1.1302935614263313e-23,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "growth_overlap": {
+          "equivalent_plastic_strain_threshold": 1e-12,
+          "gained_volume_in_previously_empty_cells_m3": 1.4202116203523563e-29,
+          "gained_volume_with_retained_p_above_threshold_m3": 1.0621677991249735e-23,
+          "gained_volume_with_retained_p_at_or_below_threshold_m3": 6.812434209003855e-25,
+          "potential_local_history_assignment_m3": 1.483931541138183e-26,
+          "interpretation": "Cellwise old-state overlap; not atom trajectories, recovery, or physical validation"
+        }
+      },
+      "local_inherit": {
+        "history_budget": {
+          "Cu_weighted_p_before_m3": 1.481009461010316e-22,
+          "Cu_weighted_p_prepared_m3": 1.4808662857367216e-22,
+          "Cu_weighted_p_after_solve_m3": 1.4809392509427893e-22,
+          "removed_Cu_weighted_p_m3": 3.635547392887384e-26,
+          "assigned_to_gained_Cu_weighted_p_m3": 2.2037946569399413e-26,
+          "transfer_balance_residual_m3": 2.7189046581275273e-38,
+          "mechanical_loading_increment_m3": 7.296520606772652e-27,
+          "gained_Cu_volume_m3": 1.130293561426632e-23,
+          "lost_Cu_volume_m3": 1.1302935614263313e-23,
+          "interpretation": "Occupancy-weighted equivalent plastic strain bookkeeping, not plastic work or material-history advection"
+        },
+        "growth_overlap": {
+          "equivalent_plastic_strain_threshold": 1e-12,
+          "gained_volume_in_previously_empty_cells_m3": 1.4202116203523563e-29,
+          "gained_volume_with_retained_p_above_threshold_m3": 1.0621677991249735e-23,
+          "gained_volume_with_retained_p_at_or_below_threshold_m3": 6.812434209003855e-25,
+          "potential_local_history_assignment_m3": 2.2037946569399413e-26,
+          "interpretation": "Cellwise old-state overlap; not atom trajectories, recovery, or physical validation"
+        }
+      }
+    }
+  }
+]

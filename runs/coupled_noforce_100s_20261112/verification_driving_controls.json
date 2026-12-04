@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "default two-way result matches saved benchmark",
+    "fixed and two-way forces share the first phase update",
+    "later feedback changes phase evolution",
+    "fixed force stays unchanged",
+    "no-force field is zero",
+    "control driving potentials decrease and mass is conserved"
+  ]
+}

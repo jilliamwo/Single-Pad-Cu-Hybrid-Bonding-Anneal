@@ -1,0 +1,16 @@
+{
+  "final_time_s": 0.1,
+  "accepted_steps": 4,
+  "rejected_steps": 0,
+  "solver_rebuilds": 0,
+  "relative_mass_drift": 7.794910755801915e-16,
+  "phi_min": -0.0023924954769474786,
+  "phi_max": 1.0066374075531808,
+  "center_relative_to_dielectric_edge_nm": -4.373947101633469,
+  "missing_surface_fraction": 0.0,
+  "kinetic_rate_per_s": 0.0008279515180271653,
+  "coupling": "experimental staggered feedback; frozen column coordinates",
+  "mechanical_updates": 4,
+  "height_reference": "initial deformed dielectric edge",
+  "cohort_count": 5
+}

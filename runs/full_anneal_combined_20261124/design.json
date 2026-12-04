@@ -1,0 +1,91 @@
+{
+  "description": "Combined OFAT analysis view; source runs preserved",
+  "common": {},
+  "cases": [
+    {
+      "name": "baseline",
+      "parameters": {}
+    },
+    {
+      "name": "t200",
+      "parameters": {
+        "temperature_C": 200,
+        "max_dt_s": 5
+      }
+    },
+    {
+      "name": "t300",
+      "parameters": {
+        "temperature_C": 300,
+        "max_dt_s": 0.9643539955700229
+      }
+    },
+    {
+      "name": "SiCOH",
+      "parameters": {
+        "dielectric": "SiCOH"
+      }
+    },
+    {
+      "name": "SiCN",
+      "parameters": {
+        "dielectric": "SiCN"
+      }
+    },
+    {
+      "name": "PolyimideA",
+      "parameters": {
+        "dielectric": "PolyimideA"
+      }
+    },
+    {
+      "name": "PolyimideB",
+      "parameters": {
+        "dielectric": "PolyimideB"
+      }
+    },
+    {
+      "name": "BCB",
+      "parameters": {
+        "dielectric": "BCB"
+      }
+    },
+    {
+      "name": "dished",
+      "parameters": {
+        "center_offset_nm": -3.5
+      }
+    },
+    {
+      "name": "protruded",
+      "parameters": {
+        "center_offset_nm": 3.5
+      }
+    },
+    {
+      "name": "recess1",
+      "parameters": {
+        "recess_nm": 1.0
+      }
+    },
+    {
+      "name": "recess7",
+      "parameters": {
+        "recess_nm": 7.0
+      }
+    },
+    {
+      "name": "Diamond",
+      "parameters": {
+        "dielectric": "Diamond"
+      }
+    },
+    {
+      "name": "t350",
+      "parameters": {
+        "temperature_C": 350,
+        "max_dt_s": 0.24391787426736242
+      }
+    }
+  ]
+}

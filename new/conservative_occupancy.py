@@ -98,9 +98,9 @@ def conservative_occupancy(mesh,g,radii,reference_height):
     if mesh.topology.dim!=2 or mesh.geometry.dofmap.shape[1]!=3:
         raise ValueError('Conservative occupancy requires affine triangles')
     radius=g.pad_radius_nm/g.L0_nm;base=g.base_thickness_nm/g.L0_nm
-    r,h=validate_surface(radii,reference_height,radius,base,g.top)
+    r,h=validate_surface(radii,reference_height,radius,base,g.mesh_top)
     triangles=mesh.geometry.x[mesh.geometry.dofmap,:2]
-    fraction,weights=triangle_fractions(triangles,r,h,radius=radius,base=base,top=g.top)
+    fraction,weights=triangle_fractions(triangles,r,h,radius=radius,base=base,top=g.mesh_top)
     V=fem.functionspace(mesh,('DG',0));field=fem.Function(V,name='Cu_axisymmetric_volume_fraction')
     for cell,value in enumerate(fraction):field.x.array[V.dofmap.cell_dofs(cell)[0]]=value
     field.x.scatter_forward()

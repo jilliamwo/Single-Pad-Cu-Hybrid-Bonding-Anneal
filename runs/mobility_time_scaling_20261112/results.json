@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "case": "scaled_baseline",
+      "status": "completed"
+    }
+  ],
+  "metrics": [
+    {
+      "case": "scaled_baseline",
+      "temperature_C": 250,
+      "diffusivity_factor": 0.05,
+      "wall_energy_J_m2": -0.651,
+      "duration_s": 20.0,
+      "kinetic_rate_per_s": 0.00041397575901358264,
+      "initial_center_thermomechanical_uz_nm": 2.547261241364072,
+      "initial_max_thermomechanical_uz_nm": 2.547261241364072,
+      "final_phase_contour_center_z_nm": 498.54093292155073,
+      "final_phase_contour_max_z_nm": 499.28720547313316,
+      "phase_contour_change_min_nm": -3.620003945083272,
+      "phase_contour_change_max_nm": 0.8830392117348818,
+      "reference_graph_change_min_nm": -3.7150824031505083,
+      "reference_graph_change_max_nm": 0.9466105685948821,
+      "maximum_mass_drift": 6.902589235493281e-15,
+      "accepted_steps": 37,
+      "rejected_steps": 0
+    }
+  ]
+}

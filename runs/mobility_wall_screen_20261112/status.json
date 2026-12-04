@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "cases": [
+    {
+      "case": "baseline",
+      "status": "completed"
+    },
+    {
+      "case": "mobility_half",
+      "status": "completed"
+    },
+    {
+      "case": "mobility_double",
+      "status": "completed"
+    },
+    {
+      "case": "wall_weak",
+      "status": "completed"
+    },
+    {
+      "case": "wall_strong",
+      "status": "completed"
+    }
+  ]
+}

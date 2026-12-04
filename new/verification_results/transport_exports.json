@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "archived phase residual and Jacobian preserved",
+    "paired small run completes",
+    "transport snapshot times align",
+    "initial chemical potential correctly marked as zero initializer",
+    "old phase exported separately from accepted phase"
+  ]
+}

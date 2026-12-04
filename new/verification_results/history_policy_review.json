@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "completed case review verifies initial equality",
+    "zero assignment correctly flagged as unexercised closure",
+    "budget totals recorded separately from surface differences"
+  ],
+  "source_run": "runs/history_policy_10s_20261102_225436"
+}

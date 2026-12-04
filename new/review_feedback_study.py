@@ -34,6 +34,23 @@ def main():
             'max_absolute_phase_mass_drift':float(np.max(np.abs(h['relative_mass_drift'])))}
             for label,a,b,h in zip(labels,initial,final,histories)},
         'scope':'Verification and plotting of saved results; no simulation or physical validation'}
+    if study.get('study')=='history':
+        budgets={}
+        for label in labels:
+            records=json.loads((folder/label/'coupling_history.json').read_text())
+            volume=records[0]['mechanics']['Cu_volume_m3']
+            selected=('gained_Cu_volume_m3','lost_Cu_volume_m3','removed_Cu_weighted_p_m3',
+                      'assigned_to_gained_Cu_weighted_p_m3','mechanical_loading_increment_m3')
+            sums={key:float(sum(row['history_budget'][key] for row in records)) for key in selected}
+            budgets[label]={'policy':records[0]['new_cu_history_policy'],
+                'sums_divided_by_initial_Cu_volume':{k:v/volume for k,v in sums.items()},
+                'positive_history_assignment_updates':sum(row['history_budget']['assigned_to_gained_Cu_weighted_p_m3']>0 for row in records),
+                'max_transfer_balance_residual_divided_by_volume':max(abs(row['history_budget']['transfer_balance_residual_m3']) for row in records)/volume}
+        local=[item for item in budgets.values() if item['policy']=='local_inherit']
+        activated=any(item['positive_history_assignment_updates']>0 for item in local)
+        report['history_policy_audit']={'cases':budgets,'local_history_assignment_exercised':activated,
+            'interpretation':('History assignment was nonzero; differences measure this prescribed policy sensitivity, not physical validity.' if activated else
+                              'No positive accumulated plastic history was assigned to gained Cu. This trajectory does not exercise the distinguishing closure; near-equal outputs do not validate policy equivalence.')}
     (folder/'review.json').write_text(json.dumps(report,indent=2)+'\n')
     import matplotlib
     matplotlib.use('Agg')

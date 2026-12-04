@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "wall_difference_J_m2": -0.651,
+      "young_angle_through_Cu_deg": 112.51598531244113,
+      "outward_surface_slope": -0.4145404646970156,
+      "boundary_residual_norm": 1.668001001810461e-19
+    },
+    {
+      "wall_difference_J_m2": 0.0,
+      "young_angle_through_Cu_deg": 90.0,
+      "outward_surface_slope": 0.0,
+      "boundary_residual_norm": 0.0
+    },
+    {
+      "wall_difference_J_m2": 0.651,
+      "young_angle_through_Cu_deg": 67.48401468755887,
+      "outward_surface_slope": 0.4145404646970156,
+      "boundary_residual_norm": 1.686646194200853e-19
+    }
+  ],
+  "scope": "Manufactured local planar interface at the vertical outer wall; checks energy/sign convention, not finite-mesh contact-angle convergence or a measured interface property."
+}

@@ -1,0 +1,33 @@
+{
+  "B_nm4_per_s": 4878.751107422539,
+  "wall_slope": 0.0,
+  "cases": [
+    {
+      "radial_cells": 100,
+      "innermost_radius_nm": 1.25,
+      "center_cell_change_nm": 0.03904043649549749,
+      "phase_center_cell_change_nm": -0.026259865075644484,
+      "final_contour_rmse_nm": 0.09901852993811147,
+      "peak_radius_nm": 1.25,
+      "maximum_mean_height_mass_error_nm": 6.169329935801216e-15
+    },
+    {
+      "radial_cells": 200,
+      "innermost_radius_nm": 0.625,
+      "center_cell_change_nm": 0.040248380231503234,
+      "phase_center_cell_change_nm": -0.02687624919838072,
+      "final_contour_rmse_nm": 0.09899716788343803,
+      "peak_radius_nm": 0.625,
+      "maximum_mean_height_mass_error_nm": 4.584308044286445e-15
+    }
+  ],
+  "reference_resolution_rmse_nm": 3.258833190162688e-05,
+  "flat_neutral_check_passed": true,
+  "analytical_radial_mode": {
+    "measured_amplitude_ratio": 0.9224123501916116,
+    "expected_amplitude_ratio": 0.922407792716732,
+    "relative_error": 4.940846028755885e-06,
+    "tolerance": 0.001
+  },
+  "scope": "Independent sharp-interface small-slope numerical model sharing the assumed diffusivity and wall preference. No FEA feedback, plasticity, phase thickness, experimental validation, or proof of full nonlinear spatial convergence. Moderate wall slopes make linearization approximate."
+}

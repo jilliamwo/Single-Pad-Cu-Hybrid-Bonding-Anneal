@@ -1,0 +1,20 @@
+{
+  "final_time_s": 100.0,
+  "accepted_steps": 800,
+  "rejected_steps": 0,
+  "solver_rebuilds": 0,
+  "relative_mass_drift": -3.004306625932638e-15,
+  "phi_min": -6.65462816387384e-05,
+  "phi_max": 1.0002078019436655,
+  "center_relative_to_dielectric_edge_nm": -2.3111556289049373,
+  "missing_surface_fraction": 0.0,
+  "kinetic_rate_per_s": 0.0008279515180271653,
+  "coupling": "experimental staggered feedback; frozen column coordinates",
+  "mechanical_updates": 200,
+  "height_reference": "initial deformed dielectric edge",
+  "phase_dt_s": 0.125,
+  "mechanics_interval_s": 0.5,
+  "wall_seconds": 1038.5044316250132,
+  "max_relative_mechanics_volume_drift": 7.826345591516718e-16,
+  "max_mass_vs_contour_height_difference_nm": 0.24103859477250886
+}

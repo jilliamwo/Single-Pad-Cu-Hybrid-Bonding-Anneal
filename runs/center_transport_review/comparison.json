@@ -1,0 +1,29 @@
+[
+  {
+    "case": "physical_baseline_20261112/cases/baseline_physical",
+    "center_change_nm": -0.5001819210929681,
+    "center_global_z_nm": 998.5413186762598,
+    "peak_radius_nm": 208.75,
+    "max_mass_drift": 5.3439400532843536e-15,
+    "rejected_steps": 0,
+    "elapsed_s": 15.039683792041615
+  },
+  {
+    "case": "center_fixed_coupled",
+    "center_change_nm": -0.00013824852151955724,
+    "center_global_z_nm": 999.0413623489412,
+    "peak_radius_nm": 211.25,
+    "max_mass_drift": 9.57455501475281e-15,
+    "rejected_steps": 0,
+    "elapsed_s": 17.55414866702631
+  },
+  {
+    "case": "center_fixed_coupled_100s",
+    "center_change_nm": 0.11951182034530827,
+    "center_global_z_nm": 999.161012417808,
+    "peak_radius_nm": 183.75,
+    "max_mass_drift": 9.685887049808075e-15,
+    "rejected_steps": 0,
+    "elapsed_s": 88.17040433292277
+  }
+]

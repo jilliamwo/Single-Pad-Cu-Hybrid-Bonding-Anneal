@@ -1,0 +1,24 @@
+{
+  "source": "runs/feedback_time_100s_20261102_001431",
+  "cases": [
+    "dt_base",
+    "dt_half"
+  ],
+  "initial_surface_and_energy_equal": true,
+  "surface_rms_difference_nm": 0.0005323617222212233,
+  "surface_max_difference_nm": 0.0010810785587409555,
+  "maximum_difference_radius_nm": 245.0,
+  "evolution": {
+    "dt_base": {
+      "center_change_nm": -0.19033428657485274,
+      "edge_change_nm": -7.09781451982542,
+      "max_absolute_phase_mass_drift": 1.669059236629243e-14
+    },
+    "dt_half": {
+      "center_change_nm": -0.189748769274388,
+      "edge_change_nm": -7.098885766031117,
+      "max_absolute_phase_mass_drift": 1.891600468179809e-14
+    }
+  },
+  "scope": "Verification and plotting of saved results; no simulation or physical validation"
+}

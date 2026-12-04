@@ -1,0 +1,510 @@
+{
+  "passed": true,
+  "checks": [
+    "axial force equilibrium",
+    "analytic original-reference growth response",
+    "stress-free birth preserves equilibrium at attachment",
+    "correct added incremental stiffness",
+    "analytic constrained thermal response",
+    "elastic energy derivative equals force density",
+    "plastic loading/unloading with unmodified Newton/root trial histories",
+    "failed equilibrium leaves accepted state intact"
+  ],
+  "initial_equilibrium": {
+    "axial_strain": 6.715214157074623e-05,
+    "force_residual_Pa": 9.313225746154785e-10,
+    "constitutive_evaluations": 7,
+    "stress_Pa": [
+      [
+        4121212.1212121216,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        8000000.000000001,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4121212.1212121216
+      ]
+    ],
+    "stored_elastic_energy_J_m3": 268.60856628298495,
+    "weighted_p": 0.0,
+    "cohorts": [
+      {
+        "fraction": 0.6,
+        "p": 0.0,
+        "dp": 0.0,
+        "yield_violation_Pa": -165835353.53535354,
+        "elastic_energy_J_m3": 447.6809438049749,
+        "stress_Pa": [
+          [
+            6868686.86868687,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            13333333.333333336,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            6868686.86868687
+          ]
+        ]
+      }
+    ]
+  },
+  "original_reference_growth": {
+    "axial_strain": 5.036410617805966e-05,
+    "force_residual_Pa": 0.0,
+    "constitutive_evaluations": 6,
+    "stress_Pa": [
+      [
+        4121212.121212121,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        8000000.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4121212.121212121
+      ]
+    ],
+    "stored_elastic_energy_J_m3": 201.45642471223866,
+    "weighted_p": 0.0,
+    "cohorts": [
+      {
+        "fraction": 0.6,
+        "p": 0.0,
+        "dp": 0.0,
+        "yield_violation_Pa": -167451515.15151516,
+        "elastic_energy_J_m3": 251.8205308902983,
+        "stress_Pa": [
+          [
+            5151515.151515151,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            10000000.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5151515.151515151
+          ]
+        ]
+      },
+      {
+        "fraction": 0.2,
+        "p": 0.0,
+        "dp": 0.0,
+        "yield_violation_Pa": -167451515.15151516,
+        "elastic_energy_J_m3": 251.8205308902983,
+        "stress_Pa": [
+          [
+            5151515.151515151,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            10000000.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5151515.151515151
+          ]
+        ]
+      }
+    ]
+  },
+  "stress_free_growth": {
+    "axial_strain": 6.715214157074623e-05,
+    "force_residual_Pa": 9.313225746154785e-10,
+    "constitutive_evaluations": 7,
+    "stress_Pa": [
+      [
+        4121212.1212121216,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        8000000.000000001,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4121212.1212121216
+      ]
+    ],
+    "stored_elastic_energy_J_m3": 268.60856628298495,
+    "weighted_p": 0.0,
+    "cohorts": [
+      {
+        "fraction": 0.6,
+        "p": 0.0,
+        "dp": 0.0,
+        "yield_violation_Pa": -165835353.53535354,
+        "elastic_energy_J_m3": 447.6809438049749,
+        "stress_Pa": [
+          [
+            6868686.86868687,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            13333333.333333336,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            6868686.86868687
+          ]
+        ]
+      },
+      {
+        "fraction": 0.2,
+        "p": 0.0,
+        "dp": 0.0,
+        "yield_violation_Pa": -172300000.0,
+        "elastic_energy_J_m3": 0.0,
+        "stress_Pa": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "plastic_path": [
+    {
+      "axial_strain": 0.0009611150262313053,
+      "force_residual_Pa": 0.0,
+      "constitutive_evaluations": 6,
+      "stress_Pa": [
+        [
+          77272727.27272728,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          150000000.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          77272727.27272728
+        ]
+      ],
+      "stored_elastic_energy_J_m3": 70891.67645446716,
+      "weighted_p": 0.0,
+      "cohorts": [
+        {
+          "fraction": 0.6,
+          "p": 0.0,
+          "dp": 0.0,
+          "yield_violation_Pa": -79774747.47474748,
+          "elastic_energy_J_m3": 91706.39208623706,
+          "stress_Pa": [
+            [
+              98308080.80808082,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              190833333.33333334,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              98308080.80808082
+            ]
+          ]
+        },
+        {
+          "fraction": 0.2,
+          "p": 0.0,
+          "dp": 0.0,
+          "yield_violation_Pa": -86239393.93939395,
+          "elastic_energy_J_m3": 79339.20601362461,
+          "stress_Pa": [
+            [
+              91439393.93939395,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              177500000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              91439393.93939395
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "axial_strain": 0.002416736470012595,
+      "force_residual_Pa": 9.000301361083984e-05,
+      "constitutive_evaluations": 8,
+      "stress_Pa": [
+        [
+          211991685.08241525,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          350000000.00009,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          211991685.08241525
+        ]
+      ],
+      "stored_elastic_energy_J_m3": 392067.6574282558,
+      "weighted_p": 0.00032425600239323153,
+      "cohorts": [
+        {
+          "fraction": 0.6,
+          "p": 0.0004164719391130614,
+          "dp": 0.0004164719391130614,
+          "yield_violation_Pa": -1.6385456547141075e-08,
+          "elastic_energy_J_m3": 495467.6401482806,
+          "stress_Pa": [
+            [
+              267243569.0252939,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              439759751.42323965,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              267243569.0252939
+            ]
+          ]
+        },
+        {
+          "fraction": 0.2,
+          "p": 0.0003718641946269734,
+          "dp": 0.0003718641946269734,
+          "yield_violation_Pa": -9.720679372549057e-09,
+          "elastic_energy_J_m3": 473935.3666964374,
+          "stress_Pa": [
+            [
+              258227718.33619463,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              430720745.7307313,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              258227718.33619463
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "axial_strain": 0.00021330682472191779,
+      "force_residual_Pa": -9.313225746154785e-10,
+      "constitutive_evaluations": 7,
+      "stress_Pa": [
+        [
+          31688654.77933854,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -9.313225746154785e-10,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          31688654.77933854
+        ]
+      ],
+      "stored_elastic_energy_J_m3": 6467.469502288162,
+      "weighted_p": 0.00032425600239323153,
+      "cohorts": [
+        {
+          "fraction": 0.6,
+          "p": 0.0004164719391130614,
+          "dp": 0.0,
+          "yield_violation_Pa": -132911152.67462488,
+          "elastic_energy_J_m3": 8488.201964114982,
+          "stress_Pa": [
+            [
+              41864781.146448,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2259751.423127111,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              41864781.146448
+            ]
+          ]
+        },
+        {
+          "fraction": 0.2,
+          "p": 0.0003718641946269734,
+          "dp": 0.0,
+          "yield_violation_Pa": -132864842.66780667,
+          "elastic_energy_J_m3": 6872.741619095868,
+          "stress_Pa": [
+            [
+              32848930.45734869,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -6779254.269381337,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              32848930.45734869
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "axial_strain": -0.0007310201661167009,
+      "force_residual_Pa": 0.0,
+      "constitutive_evaluations": 7,
+      "stress_Pa": [
+        [
+          -45584072.49338874,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -150000000.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -45584072.49338874
+        ]
+      ],
+      "stored_elastic_energy_J_m3": 77291.99381518457,
+      "weighted_p": 0.00032425600239323153,
+      "cohorts": [
+        {
+          "fraction": 0.6,
+          "p": 0.0004164719391130614,
+          "dp": 0.0,
+          "yield_violation_Pa": -42002061.76553398,
+          "elastic_energy_J_m3": 94884.91309379057,
+          "stress_Pa": [
+            [
+              -54726127.94446109,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -185240248.5768729,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -54726127.94446109
+            ]
+          ]
+        },
+        {
+          "fraction": 0.2,
+          "p": 0.0003718641946269734,
+          "dp": 0.0,
+          "yield_violation_Pa": -41955751.75871574,
+          "elastic_energy_J_m3": 101805.22979455114,
+          "stress_Pa": [
+            [
+              -63741978.633560434,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -194279254.26938137,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -63741978.633560434
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "One affine element, zero lateral strain and prescribed axial force. Not a free-lateral uniaxial test, spatial FEA verification, phase evolution, or physical attachment validation."
+}

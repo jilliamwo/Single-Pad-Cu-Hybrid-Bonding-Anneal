@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "planar_surface_energy_J_m2": 1.6999999999999995,
+  "wall_energy_jump_J_m2": 0.651,
+  "mobility_integral_over_eps": 1.8856180831641272,
+  "kinetic_checks": [
+    {
+      "T_C": 200.0,
+      "width_nm": 2.5,
+      "B_m4_s": 6.578450075121192e-34
+    },
+    {
+      "T_C": 200.0,
+      "width_nm": 5.0,
+      "B_m4_s": 6.578450075121192e-34
+    },
+    {
+      "T_C": 200.0,
+      "width_nm": 10.0,
+      "B_m4_s": 6.578450075121192e-34
+    },
+    {
+      "T_C": 250.0,
+      "width_nm": 2.5,
+      "B_m4_s": 4.878751107422538e-33
+    },
+    {
+      "T_C": 250.0,
+      "width_nm": 5.0,
+      "B_m4_s": 4.878751107422538e-33
+    },
+    {
+      "T_C": 250.0,
+      "width_nm": 10.0,
+      "B_m4_s": 4.878751107422538e-33
+    },
+    {
+      "T_C": 300.0,
+      "width_nm": 2.5,
+      "B_m4_s": 2.5295436788949853e-32
+    },
+    {
+      "T_C": 300.0,
+      "width_nm": 5.0,
+      "B_m4_s": 2.5295436788949853e-32
+    },
+    {
+      "T_C": 300.0,
+      "width_nm": 10.0,
+      "B_m4_s": 2.5295436788949853e-32
+    }
+  ],
+  "checks": [
+    "planar gamma equals input 1.7",
+    "wall jump equals negative configured wall-energy difference",
+    "integrated kinetic coefficient equals Ds*factor*delta*gamma*Omega/kBT for three temperatures/widths",
+    "pure phase trajectory unchanged",
+    "initial mechanical chemical potential halved",
+    "legacy benchmark reproduced"
+  ]
+}

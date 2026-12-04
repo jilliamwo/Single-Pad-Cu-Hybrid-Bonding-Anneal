@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<!DOCTYPE Xdmf SYSTEM "Xdmf.dtd" []>
+<Xdmf Version="3.0" xmlns:xi="https://www.w3.org/2001/XInclude">
+  <Domain>
+    <Grid Name="mesh" GridType="Uniform">
+      <Topology TopologyType="Triangle" NumberOfElements="288" NodesPerElement="3">
+        <DataItem Dimensions="288 3" NumberType="Int" Format="HDF">final_mechanics.h5:/Mesh/mesh/topology</DataItem>
+      </Topology>
+      <Geometry GeometryType="XY">
+        <DataItem Dimensions="171 2" Format="HDF">final_mechanics.h5:/Mesh/mesh/geometry</DataItem>
+      </Geometry>
+    </Grid>
+    <Grid Name="displacement_m" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="displacement_m" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="displacement_m" AttributeType="Vector" Center="Node">
+          <DataItem Dimensions="171 3" Format="HDF">final_mechanics.h5:/Function/displacement_m/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="W_Cu_J_m3" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="W_Cu_J_m3" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="W_Cu_J_m3" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="288 1" Format="HDF">final_mechanics.h5:/Function/W_Cu_J_m3/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Cu_fraction_cohort_0" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Cu_fraction_cohort_0" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="Cu_fraction_cohort_0" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="288 1" Format="HDF">final_mechanics.h5:/Function/Cu_fraction_cohort_0/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Cu_fraction_cohort_1" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Cu_fraction_cohort_1" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="Cu_fraction_cohort_1" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="288 1" Format="HDF">final_mechanics.h5:/Function/Cu_fraction_cohort_1/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Cu_fraction_cohort_2" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Cu_fraction_cohort_2" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="Cu_fraction_cohort_2" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="288 1" Format="HDF">final_mechanics.h5:/Function/Cu_fraction_cohort_2/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Cu_fraction_cohort_3" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Cu_fraction_cohort_3" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="Cu_fraction_cohort_3" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="288 1" Format="HDF">final_mechanics.h5:/Function/Cu_fraction_cohort_3/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+    <Grid Name="Cu_fraction_cohort_4" GridType="Collection" CollectionType="Temporal">
+      <Grid Name="Cu_fraction_cohort_4" GridType="Uniform">
+        <xi:include xpointer="xpointer(/Xdmf/Domain/Grid[@GridType='Uniform'][1]/*[self::Topology or self::Geometry])" />
+        <Time Value="0.10000000000000001" />
+        <Attribute Name="Cu_fraction_cohort_4" AttributeType="Scalar" Center="Cell">
+          <DataItem Dimensions="288 1" Format="HDF">final_mechanics.h5:/Function/Cu_fraction_cohort_4/0_10000000000000001</DataItem>
+        </Attribute>
+      </Grid>
+    </Grid>
+  </Domain>
+</Xdmf>

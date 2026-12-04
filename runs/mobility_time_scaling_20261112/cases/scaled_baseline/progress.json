@@ -1,0 +1,8 @@
+{
+  "time_s": 20.0,
+  "duration_s": 20,
+  "accepted_steps": 37,
+  "rejected_steps": 0,
+  "dt_s": 0.7841621799469003,
+  "relative_mass_drift": 2.7833021110860005e-15
+}

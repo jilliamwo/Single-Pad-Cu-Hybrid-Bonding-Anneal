@@ -1,0 +1,12 @@
+{
+  "reference": "coupled_1000s_dt2_20261123",
+  "candidate": "coupled_7000s_dt5_20261123",
+  "time_s": 1000,
+  "interpolation_bracket_s": [
+    902.6250841470212,
+    1002.6250841470212
+  ],
+  "rms_nm": 0.02932635298322502,
+  "max_nm": 0.054602842398594476,
+  "scope": "Candidate contour linearly interpolated in time from saved frames; includes temporal output interpolation error, not exact-step convergence."
+}

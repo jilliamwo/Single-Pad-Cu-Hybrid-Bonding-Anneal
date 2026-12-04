@@ -1,0 +1,19 @@
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0 s | mass drift = 0.000e+00 | center relative to dielectric edge = -3.10043 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.025 s | mass drift = -2.116e-15 | center relative to dielectric edge = -3.8514 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.05 s | mass drift = -3.341e-16 | center relative to dielectric edge = -4.13252 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.075 s | mass drift = 2.116e-15 | center relative to dielectric edge = -4.28058 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.1 s | mass drift = 7.795e-16 | center relative to dielectric edge = -4.37395 nm
+t = 0 s | mass drift = 0.000e+00 | center relative to dielectric edge = -3.10043 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.025 s | mass drift = -2.116e-15 | center relative to dielectric edge = -3.8514 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.05 s | mass drift = 6.681e-16 | center relative to dielectric edge = -4.13252 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.075 s | mass drift = 1.225e-15 | center relative to dielectric edge = -4.28058 nm
+[Thermal] Steady-state: T = 523.15 K (250.0 °C) uniform
+t = 0.1 s | mass drift = 1.559e-15 | center relative to dielectric edge = -4.37395 nm

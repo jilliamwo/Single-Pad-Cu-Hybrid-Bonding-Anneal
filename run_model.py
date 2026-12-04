@@ -64,6 +64,7 @@ def run(args):
     if args.no_plasticity:data['plasticity']=False
     if args.no_fields:data['write_fields']=False
     config=ModelConfig(**data).validate()
+    if config.energy_normalization!='legacy_half_energy':raise ValueError('Physical normalization is implemented in the coupled driver; use run_model.py coupled')
     csv=Path(config.ansys_csv)
     if not csv.is_absolute():config.ansys_csv=str(ROOT/csv)
     out=Path(args.output).resolve()
@@ -156,6 +157,8 @@ def main():
     p.add_argument('--ansys-csv');p.add_argument('--ansys-interpolation',choices=['linear','nearest'])
     p.add_argument('--no-plasticity',action='store_true');p.add_argument('--no-fields',action='store_true')
     p.add_argument('--output',required=True)
+    from run_coupled import add_arguments
+    add_arguments(sub.add_parser('coupled',help='Run small-mesh two-way plastic FEA/phase evolution with browser playback'))
     p=sub.add_parser('compare',help='Compare matching native and ANSYS-driven phase runs')
     p.add_argument('left');p.add_argument('right');p.add_argument('--output',required=True)
     p.add_argument('--study',choices=['inputs','time','mesh','energy'],default='inputs',
@@ -164,6 +167,9 @@ def main():
     p.add_argument('folder')
     args=parser.parse_args()
     try:
+        if args.command=='coupled':
+            from run_coupled import run as coupled_run
+            return coupled_run(args)
         if args.command=='run':return run(args)
         if args.command=='compare':return compare(args)
         if args.command=='package':print(package(args.folder));return 0

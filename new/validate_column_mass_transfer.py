@@ -11,8 +11,8 @@ from thermoelastic_solver import ReferenceGeometry
 from validate_baseline import create_baseline_mesh
 
 
-def main():
-    mesh=dm.create_rectangle(MPI.COMM_WORLD,[[0.,0.],[.5,1.1]],[8,12],cell_type=dm.CellType.triangle)
+def main(diagonal='right'):
+    mesh=dm.create_rectangle(MPI.COMM_WORLD,[[0.,0.],[.5,1.1]],[8,12],cell_type=dm.CellType.triangle,diagonal=getattr(dm.DiagonalType,diagonal))
     V=fem.functionspace(mesh,('Lagrange',1));initial=fem.Function(V);current=fem.Function(V)
     initial.interpolate(lambda x:.5*(1-np.tanh((x[1]-.993)/.02)))
     radii=np.array([0.,.037,.12,.26,.39,.5]) # Deliberately cross phase cell boundaries.
@@ -51,7 +51,12 @@ def main():
         'independent FE mass integral agrees','fractional mechanics volume matches phase mass change',
         'initial phase snapshot immutable','nonfinite input rejected'],'example':diag,
         'scope':'mass-equivalent column projection; not the phi=0.5 contour or physical validation'}
-    Path('new/verification_results/column_mass_transfer.json').write_text(json.dumps(report,indent=2)+'\n')
+    report['phase_diagonal']=diagonal
+    suffix='' if diagonal=='right' else '_'+diagonal
+    Path('new/verification_results/column_mass_transfer'+suffix+'.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--diagonal',choices=['right','crossed'],default='right')
+    main(parser.parse_args().diagonal)
